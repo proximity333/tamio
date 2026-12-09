@@ -13,6 +13,10 @@ the user. To release, rename that heading to the version and date
 
 ## [Unreleased]
 
+### Changed
+- **The terminal runs on a newer Ghostty core.** libghostty moves from the
+  2026-10-07 build to 2026-12-07, and the updater to Sparkle 2.10.1.
+
 ### Fixed
 - **Server status no longer holds on to every reading it took.** Each round
   of status left its finished command, and everything that command printed,
