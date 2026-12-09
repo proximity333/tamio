@@ -12,7 +12,10 @@ public struct OpenSSHSourceLocation: Sendable, Equatable {
 }
 
 public struct OpenSSHHostCandidate: Identifiable, Sendable, Equatable {
-    public var id: String { alias }
+    public var id: String {
+        alias
+    }
+
     public let alias: String
     public let source: OpenSSHSourceLocation
 
@@ -108,8 +111,13 @@ public struct OpenSSHScan: Sendable {
 
 public struct OpenSSHConfigError: LocalizedError, Sendable {
     public let message: String
-    public init(_ message: String) { self.message = message }
-    public var errorDescription: String? { message }
+    public init(_ message: String) {
+        self.message = message
+    }
+
+    public var errorDescription: String? {
+        message
+    }
 }
 
 private struct OpenSSHSnapshotFile: Sendable {
@@ -202,7 +210,7 @@ public enum OpenSSHConfigScanner {
                     for pattern in patterns {
                         let paths = try includePaths(pattern, location: location)
                         for child in paths {
-                            children.append(try visit(child, depth: depth + 1))
+                            try children.append(visit(child, depth: depth + 1))
                         }
                     }
                     lines.append(.include(children))
@@ -264,9 +272,13 @@ public enum OpenSSHConfigScanner {
             while true {
                 try Task.checkCancellation()
                 let count = Darwin.read(fd, &buffer, buffer.count)
-                if count == 0 { break }
+                if count == 0 {
+                    break
+                }
                 if count < 0 {
-                    if errno == EINTR { continue }
+                    if errno == EINTR {
+                        continue
+                    }
                     throw OpenSSHConfigError(String(localized: "Could not read SSH configuration file \(path)."))
                 }
                 bytesRead += count
@@ -304,7 +316,9 @@ public enum OpenSSHConfigScanner {
                     if component.contains("*") || component.contains("?") || component.contains("[") {
                         let directory = opendir(parent)
                         guard let directory else {
-                            if errno == ENOENT || errno == ENOTDIR { continue }
+                            if errno == ENOENT || errno == ENOTDIR {
+                                continue
+                            }
                             throw OpenSSHConfigError(String(localized: "Could not inspect Include directory \(parent)."))
                         }
                         defer { closedir(directory) }
@@ -343,7 +357,9 @@ public enum OpenSSHConfigScanner {
         }
 
         mutating func warn(_ message: String) {
-            if !warnings.contains(message) { warnings.append(message) }
+            if !warnings.contains(message) {
+                warnings.append(message)
+            }
         }
 
         func syntaxError(_ location: OpenSSHSourceLocation) -> OpenSSHConfigError {
@@ -352,13 +368,17 @@ public enum OpenSSHConfigScanner {
 
         func directive(_ line: String, location: OpenSSHSourceLocation) throws -> (String?, Substring) {
             var rest = line.drop(while: { $0 == " " || $0 == "\t" })
-            if rest.isEmpty || rest.first == "#" { return (nil, rest) }
+            if rest.isEmpty || rest.first == "#" {
+                return (nil, rest)
+            }
             let keyword = rest.prefix(while: { $0 != " " && $0 != "\t" && $0 != "=" })
             guard !keyword.isEmpty, keyword.utf8.allSatisfy({ ($0 >= 65 && $0 <= 90) || ($0 >= 97 && $0 <= 122) || ($0 >= 48 && $0 <= 57) }) else {
                 throw syntaxError(location)
             }
             rest = rest.dropFirst(keyword.count).drop(while: { $0 == " " || $0 == "\t" })
-            if rest.first == "=" { rest = rest.dropFirst().drop(while: { $0 == " " || $0 == "\t" }) }
+            if rest.first == "=" {
+                rest = rest.dropFirst().drop(while: { $0 == " " || $0 == "\t" })
+            }
             return (keyword.lowercased(), rest)
         }
 
@@ -381,12 +401,18 @@ public enum OpenSSHConfigScanner {
                     cursor = text.index(after: cursor)
                     started = true
                 } else if let active = quote {
-                    if character == active { quote = nil } else { token.append(character) }
+                    if character == active {
+                        quote = nil
+                    } else {
+                        token.append(character)
+                    }
                 } else if character == "\"" || character == "'" {
                     quote = character
                     started = true
                 } else if character == " " || character == "\t" {
-                    if started { tokens.append(token); token = ""; started = false }
+                    if started {
+                        tokens.append(token); token = ""; started = false
+                    }
                 } else if character == "#", !started {
                     break
                 } else {
@@ -395,7 +421,9 @@ public enum OpenSSHConfigScanner {
                 }
             }
             guard quote == nil else { throw syntaxError(location) }
-            if started { tokens.append(token) }
+            if started {
+                tokens.append(token)
+            }
             return tokens
         }
     }

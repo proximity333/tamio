@@ -69,9 +69,13 @@ public struct AgentHost: Codable, Equatable, Sendable {
             .map { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "." ? $0 : "-" }
             .reduce(into: "") { $0.append($1) }
         var lines = ["Host \(alias.isEmpty ? address : alias)", "    HostName \(address)"]
-        if port != 22 { lines.append("    Port \(port)") }
+        if port != 22 {
+            lines.append("    Port \(port)")
+        }
         lines.append("    User \(username)")
-        if !proxyCommand.isEmpty { lines.append("    ProxyCommand \(proxyCommand)") }
+        if !proxyCommand.isEmpty {
+            lines.append("    ProxyCommand \(proxyCommand)")
+        }
         return lines.joined(separator: "\n")
     }
 }

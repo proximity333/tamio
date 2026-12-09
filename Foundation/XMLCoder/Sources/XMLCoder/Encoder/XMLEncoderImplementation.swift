@@ -18,12 +18,12 @@ class XMLEncoderImplementation: Encoder {
     let options: XMLEncoder.Options
 
     /// The path to the current point in encoding.
-    public var codingPath: [CodingKey]
+    var codingPath: [CodingKey]
 
-    public var nodeEncodings: [(CodingKey) -> XMLEncoder.NodeEncoding?]
+    var nodeEncodings: [(CodingKey) -> XMLEncoder.NodeEncoding?]
 
     /// Contextual user-provided information for use during encoding.
-    public var userInfo: [CodingUserInfoKey: Any] {
+    var userInfo: [CodingUserInfoKey: Any] {
         options.userInfo
     }
 
@@ -63,7 +63,7 @@ class XMLEncoderImplementation: Encoder {
 
     // MARK: - Encoder Methods
 
-    public func container<Key>(keyedBy _: Key.Type) -> KeyedEncodingContainer<Key> {
+    func container<Key>(keyedBy _: Key.Type) -> KeyedEncodingContainer<Key> {
         guard canEncodeNewValue else {
             return mergeWithExistingKeyedContainer(keyedBy: Key.self)
         }
@@ -74,7 +74,7 @@ class XMLEncoderImplementation: Encoder {
         }
     }
 
-    public func unkeyedContainer() -> UnkeyedEncodingContainer {
+    func unkeyedContainer() -> UnkeyedEncodingContainer {
         // If an existing unkeyed container was already requested, return that one.
         let topContainer: SharedBox<UnkeyedBox>
         if canEncodeNewValue {
@@ -96,7 +96,7 @@ class XMLEncoderImplementation: Encoder {
         return XMLUnkeyedEncodingContainer(referencing: self, codingPath: codingPath, wrapping: topContainer)
     }
 
-    public func singleValueContainer() -> SingleValueEncodingContainer {
+    func singleValueContainer() -> SingleValueEncodingContainer {
         self
     }
 
@@ -163,11 +163,11 @@ extension XMLEncoderImplementation {
         DecimalBox(value)
     }
 
-    func box<T: BinaryInteger & SignedInteger & Encodable>(_ value: T) -> SimpleBox {
+    func box(_ value: some BinaryInteger & SignedInteger & Encodable) -> SimpleBox {
         IntBox(value)
     }
 
-    func box<T: BinaryInteger & UnsignedInteger & Encodable>(_ value: T) -> SimpleBox {
+    func box(_ value: some BinaryInteger & UnsignedInteger & Encodable) -> SimpleBox {
         UIntBox(value)
     }
 

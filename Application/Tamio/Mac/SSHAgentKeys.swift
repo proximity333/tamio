@@ -19,7 +19,9 @@ enum SSHAgentKeys {
         /// "MacBook key · ed25519", or the end of the key when it has no comment.
         var title: String {
             let kind = type.replacingOccurrences(of: "ssh-", with: "").replacingOccurrences(of: "ecdsa-sha2-nistp", with: "ecdsa-")
-            if !comment.isEmpty { return "\(comment) · \(kind)" }
+            if !comment.isEmpty {
+                return "\(comment) · \(kind)"
+            }
             let body = line.split(separator: " ").dropFirst().first.map(String.init) ?? ""
             return "\(kind) …\(body.suffix(8))"
         }
@@ -35,7 +37,9 @@ enum SSHAgentKeys {
 
     struct Failure: LocalizedError {
         let message: String
-        var errorDescription: String? { message }
+        var errorDescription: String? {
+            message
+        }
     }
 
     /// The agent at `socket` ("~/…" allowed), or SSH_AUTH_SOCK's when nil.
@@ -56,7 +60,9 @@ enum SSHAgentKeys {
             try process.run()
             // An agent that hangs must not hang the editor.
             let deadline = Date().addingTimeInterval(5)
-            while process.isRunning, Date() < deadline { try await Task.sleep(nanoseconds: 50_000_000) }
+            while process.isRunning, Date() < deadline {
+                try await Task.sleep(nanoseconds: 50_000_000)
+            }
             if process.isRunning {
                 process.terminate()
                 throw Failure(message: String(localized: "The SSH agent did not answer."))

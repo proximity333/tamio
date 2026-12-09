@@ -5,7 +5,7 @@
 //  Created by Lakr Aream on 2022/3/14.
 //
 
-import SwiftUI
+import Foundation
 
 /// Written from whichever thread logs; the handle serialises the writes.
 final class LogRedirect: @unchecked Sendable {
@@ -35,7 +35,7 @@ final class LogRedirect: @unchecked Sendable {
     }
 
     func checkPipe() {
-        guard let handler = handler, let path = path?.path else {
+        guard let handler, let path = path?.path else {
             return
         }
         #if DEBUG

@@ -33,8 +33,13 @@ public struct CardGrid: Layout {
         var rowHeight: CGFloat?
     }
 
-    public func makeCache(subviews _: Subviews) -> Cache { Cache() }
-    public func updateCache(_ cache: inout Cache, subviews _: Subviews) { cache.rowHeight = nil }
+    public func makeCache(subviews _: Subviews) -> Cache {
+        Cache()
+    }
+
+    public func updateCache(_ cache: inout Cache, subviews _: Subviews) {
+        cache.rowHeight = nil
+    }
 
     private func columns(for width: CGFloat) -> (count: Int, width: CGFloat) {
         // Asked for its ideal size, the grid is proposed an infinite width,
@@ -46,7 +51,9 @@ public struct CardGrid: Layout {
     }
 
     private func rowHeight(_ subviews: Subviews, cache: inout Cache) -> CGFloat {
-        if let height = cache.rowHeight { return height }
+        if let height = cache.rowHeight {
+            return height
+        }
         let height = subviews.first?.sizeThatFits(ProposedViewSize(width: minimumWidth, height: nil)).height ?? 0
         cache.rowHeight = height
         return height

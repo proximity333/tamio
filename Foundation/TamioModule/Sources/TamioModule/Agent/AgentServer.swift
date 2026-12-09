@@ -101,7 +101,9 @@ public final class AgentServer {
         let result: Result<JSONValue, RPCError>
         switch method {
         case "initialize":
-            if let name = params["clientInfo"]?["name"]?.string { session.clientName = name }
+            if let name = params["clientInfo"]?["name"]?.string {
+                session.clientName = name
+            }
             let requested = params["protocolVersion"]?.string ?? Self.protocolVersion
             result = .success([
                 "protocolVersion": .string(requested),
@@ -130,7 +132,7 @@ public final class AgentServer {
         case "tools/call":
             let name = params["name"]?.string ?? ""
             let arguments = params["arguments"] ?? [:]
-            result = .success(await callTool(name, arguments: arguments, client: session.clientName))
+            result = await .success(callTool(name, arguments: arguments, client: session.clientName))
         case "resources/list":
             result = .success(["resources": [
                 ["uri": "tamio://hosts", "name": "Servers", "description": "Every server Tamio can reach, without secrets", "mimeType": "application/json"],
@@ -148,7 +150,9 @@ public final class AgentServer {
         default:
             result = .failure(RPCError(code: -32601, message: "Method not found: \(method)"))
         }
-        if isNotification { return nil }
+        if isNotification {
+            return nil
+        }
         switch result {
         case let .success(value):
             return (["jsonrpc": "2.0", "id": id, "result": value] as JSONValue).encodedString()
@@ -173,7 +177,9 @@ public final class AgentServer {
     // MARK: - Tools
 
     /// Tool schemas exposed by the MCP server, shared with in-app AI assistants.
-    public static var toolDefinitions: [JSONValue] { AgentTools.definitions }
+    public static var toolDefinitions: [JSONValue] {
+        AgentTools.definitions
+    }
 
     /// Runs one MCP tool directly inside the app, enforcing the same approval,
     /// activity logging, and secret-redaction guarantees as external MCP clients.
@@ -230,8 +236,12 @@ public final class AgentServer {
         }
         request.task = pendingTask
         pendingActivity = request
-        if alwaysAllowed.contains(request.client) { return }
-        if let until = allowedUntil[request.client], until > Date() { return }
+        if alwaysAllowed.contains(request.client) {
+            return
+        }
+        if let until = allowedUntil[request.client], until > Date() {
+            return
+        }
         guard let environment else { throw AgentToolError("Tamio is not ready to ask the user.") }
         guard await environment.approve(request) else {
             throw AgentToolError("declined by the user: \(request.title)")
@@ -258,12 +268,18 @@ public final class AgentServer {
     /// A server by id, name or address.
     func machine(named reference: String) throws -> RDMachine {
         let machines = TamioStore.shared.machineGroup.machines
-        if let id = UUID(uuidString: reference), let machine = machines.first(where: { $0.id == id }) { return machine }
+        if let id = UUID(uuidString: reference), let machine = machines.first(where: { $0.id == id }) {
+            return machine
+        }
         let matches = machines.filter {
             $0.name.caseInsensitiveCompare(reference) == .orderedSame || $0.remoteAddress == reference
         }
-        if matches.count == 1 { return matches[0] }
-        if matches.count > 1 { throw AgentToolError("\(matches.count) servers match \(reference); use its id.") }
+        if matches.count == 1 {
+            return matches[0]
+        }
+        if matches.count > 1 {
+            throw AgentToolError("\(matches.count) servers match \(reference); use its id.")
+        }
         throw AgentToolError("No server named \(reference). list_hosts shows them.")
     }
 
@@ -275,7 +291,7 @@ public final class AgentServer {
             result = TamioStore.shared.machineGroup.machines
         }
         for reference in (spec["hosts"]?.strings ?? []) + (spec["host"]?.strings ?? []) {
-            result.append(try machine(named: reference))
+            try result.append(machine(named: reference))
         }
         if let group = spec["group"]?.string, !group.isEmpty {
             result += TamioStore.shared.machineGroup.machines.filter { $0.group.caseInsensitiveCompare(group) == .orderedSame }
@@ -295,7 +311,9 @@ public final class AgentServer {
 /// descriptions they work from are English too.
 public struct AgentToolError: Error {
     public let message: String
-    public init(_ message: String) { self.message = message }
+    public init(_ message: String) {
+        self.message = message
+    }
 }
 
 /// One client connection: what it said it is.

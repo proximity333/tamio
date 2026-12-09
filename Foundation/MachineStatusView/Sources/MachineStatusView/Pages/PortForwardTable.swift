@@ -86,7 +86,9 @@ private struct PortForwardRow<Context: View>: View {
     @ObservedObject var backend = PortForwardBackend.shared
     @State private var hovered = false
 
-    var running: Bool { backend.sessionExists(withPortForwardID: forward.id) }
+    var running: Bool {
+        backend.sessionExists(withPortForwardID: forward.id)
+    }
 
     var body: some View {
         let status = PortForwardPresentation(state: backend.lastStatus[forward.id], running: running)
@@ -102,7 +104,11 @@ private struct PortForwardRow<Context: View>: View {
         .rxRowBackground(selected: selected, hovered: hovered)
         .contentShape(Rectangle())
         .onHover { hovered = $0 }
-        .gesture(TapGesture(count: 2).onEnded { if !running { edit() } })
+        .gesture(TapGesture(count: 2).onEnded {
+            if !running {
+                edit()
+            }
+        })
         .simultaneousGesture(TapGesture(count: 1).onEnded(select))
         .contextMenu { context() }
     }

@@ -1,6 +1,6 @@
 import CoreText
-import TamioDesign
 import SwiftUI
+import TamioDesign
 
 /// The fonts installed on this device, read once through CoreText so the same
 /// code serves macOS and iOS.
@@ -14,7 +14,10 @@ enum FontLibrary {
     }
 
     struct Family: Identifiable, Hashable {
-        var id: String { name }
+        var id: String {
+            name
+        }
+
         let name: String
         let monospaced: Bool
     }
@@ -37,7 +40,9 @@ enum FontLibrary {
 
     static let families: [Family] = {
         var monospaced: [String: Bool] = [:]
-        for face in faces { monospaced[face.family] = (monospaced[face.family] ?? false) || face.monospaced }
+        for face in faces {
+            monospaced[face.family] = (monospaced[face.family] ?? false) || face.monospaced
+        }
         return monospaced
             .map { Family(name: $0.key, monospaced: $0.value) }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
@@ -63,7 +68,9 @@ enum FontLibrary {
 
     static func styles(of family: String) -> [String] {
         guard !family.isEmpty else { return builtInStyles }
-        if let cached = stylesCache[family] { return cached }
+        if let cached = stylesCache[family] {
+            return cached
+        }
         var seen = Set<String>()
         let result = members(of: family).map(\.style).filter { seen.insert($0).inserted }
         stylesCache[family] = result
@@ -78,7 +85,10 @@ enum FontLibrary {
     }
 
     struct Axis: Identifiable {
-        var id: String { tag }
+        var id: String {
+            tag
+        }
+
         let tag: String
         let name: String
         let minimum: Double
@@ -88,7 +98,9 @@ enum FontLibrary {
 
     /// Variable-font axes (weight, width, slant…).
     static func axes(of family: String) -> [Axis] {
-        if let cached = axesCache[family] { return cached }
+        if let cached = axesCache[family] {
+            return cached
+        }
         var result: [Axis] = []
         if let font = font(of: family),
            let raw = CTFontCopyVariationAxes(font) as? [[CFString: Any]]
@@ -111,7 +123,10 @@ enum FontLibrary {
     }
 
     struct Feature: Identifiable, Hashable {
-        var id: String { tag }
+        var id: String {
+            tag
+        }
+
         let tag: String
         let name: String
         let group: String
@@ -121,7 +136,9 @@ enum FontLibrary {
     /// OpenType features the family's font actually has, named by the font.
     static func features(of family: String) -> [Feature] {
         guard !family.isEmpty else { return builtInFeatures }
-        if let cached = featuresCache[family] { return cached }
+        if let cached = featuresCache[family] {
+            return cached
+        }
         var result: [String: Feature] = [:]
         var order: [String] = []
         if let font = font(of: family), let types = CTFontCopyFeatures(font) as? [[CFString: Any]] {
@@ -139,7 +156,9 @@ enum FontLibrary {
                     let name = generic ? typeName : selectorName
                     let group = featureGroup(tag: tag, fallback: typeName)
                     let existing = result[tag]
-                    if existing == nil { order.append(tag) }
+                    if existing == nil {
+                        order.append(tag)
+                    }
                     result[tag] = Feature(
                         tag: tag,
                         name: value != 0 ? name : existing?.name ?? name,
@@ -157,8 +176,12 @@ enum FontLibrary {
     /// "cv01"–"cv99" and "ss01"–"ss99" get their own groups.
     private static func featureGroup(tag: String, fallback: String) -> String {
         guard tag.count == 4, tag.dropFirst(2).allSatisfy({ $0.isASCII && $0.isNumber }) else { return fallback }
-        if tag.hasPrefix("cv") { return "Character Variants" }
-        if tag.hasPrefix("ss") { return "Stylistic Sets" }
+        if tag.hasPrefix("cv") {
+            return "Character Variants"
+        }
+        if tag.hasPrefix("ss") {
+            return "Stylistic Sets"
+        }
         return fallback
     }
 
@@ -185,8 +208,8 @@ struct ConfigFontPicker: View {
     /// Outer width shared by the font and style pickers so they line up.
     static let width: CGFloat = 224
 
-    /// macOS opens the list above the button; iPad below it, where the screen
-    /// has room for the list.
+    // macOS opens the list above the button; iPad below it, where the screen
+    // has room for the list.
     #if os(macOS) || targetEnvironment(macCatalyst)
         private static let arrowEdge: Edge = .bottom
     #else
@@ -259,7 +282,11 @@ private struct FontFamilyList: View {
                     }
                 }
                 .listStyle(.plain)
-                .onAppear { if !selection.isEmpty { proxy.scrollTo(selection, anchor: .center) } }
+                .onAppear {
+                    if !selection.isEmpty {
+                        proxy.scrollTo(selection, anchor: .center)
+                    }
+                }
             }
             if families.isEmpty {
                 HelpText(ConfigLayout.tr("font.no_matching_fonts", default: "No installed font matches."))
@@ -267,11 +294,11 @@ private struct FontFamilyList: View {
         }
         .padding(RX.Space.s3)
         #if os(macOS) || targetEnvironment(macCatalyst)
-        .frame(width: 320, height: 420)
+            .frame(width: 320, height: 420)
         #else
-        // A List has no height of its own; give the iPad popover one (on iPhone
-        // this is a sheet, which ignores the ideal size).
-        .frame(minWidth: 320, idealWidth: 360, minHeight: 420, idealHeight: 560)
+            // A List has no height of its own; give the iPad popover one (on iPhone
+            // this is a sheet, which ignores the ideal size).
+            .frame(minWidth: 320, idealWidth: 360, minHeight: 420, idealHeight: 560)
         #endif
     }
 
@@ -304,7 +331,9 @@ struct ConfigFontFamilyEditor: View {
     /// A fallback row being chosen; it reaches the document once a font is picked.
     @State private var addingFallback = false
 
-    private var families: [String] { model.document.overrides[key] ?? [] }
+    private var families: [String] {
+        model.document.overrides[key] ?? []
+    }
 
     private func write(_ values: [String]) {
         model.setOrRemove(key, values.filter { !$0.isEmpty })
@@ -315,7 +344,11 @@ struct ConfigFontFamilyEditor: View {
             ConfigFontPicker(
                 family: Binding(get: { families.first ?? "" }, set: { name in
                     var next = families
-                    if next.isEmpty { next = [name] } else { next[0] = name }
+                    if next.isEmpty {
+                        next = [name]
+                    } else {
+                        next[0] = name
+                    }
                     write(next)
                 }),
                 placeholder: placeholder
@@ -350,7 +383,9 @@ struct ConfigFontFamilyEditor: View {
                     ConfigFontPicker(
                         family: Binding(get: { "" }, set: { name in
                             addingFallback = false
-                            if !name.isEmpty { write(families + [name]) }
+                            if !name.isEmpty {
+                                write(families + [name])
+                            }
                         }),
                         placeholder: ConfigLayout.tr("font.choose_placeholder", default: "Choose…")
                     )
@@ -380,13 +415,15 @@ struct ConfigFontStylePicker: View {
     let key: String
 
     /// The family this style applies to: its own family key, else the main font.
-    private var family: String { configFamily(for: key, prefix: "font-style", in: model.document) }
+    private var family: String {
+        configFamily(for: key, prefix: "font-style", in: model.document)
+    }
 
     private func name(_ value: String) -> String {
         switch value {
-        case "default", "": return ConfigLayout.tr("option.default", default: "Default")
-        case "false": return ConfigLayout.tr("font.style_disabled", default: "Disabled (use regular)")
-        default: return value
+        case "default", "": ConfigLayout.tr("option.default", default: "Default")
+        case "false": ConfigLayout.tr("font.style_disabled", default: "Disabled (use regular)")
+        default: value
         }
     }
 
@@ -435,14 +472,23 @@ struct ConfigFontFeatureEditor: View {
     @Environment(\.configRevision) private var revision
     @State private var custom = ""
 
-    private var family: String { model.document.overrides["font-family"]?.first ?? "" }
-    private var entries: [String] { model.document.overrides["font-feature"] ?? [] }
+    private var family: String {
+        model.document.overrides["font-family"]?.first ?? ""
+    }
+
+    private var entries: [String] {
+        model.document.overrides["font-feature"] ?? []
+    }
 
     /// `tag`, `+tag`, `tag=1`, `tag=on` turn a feature on; `-tag`, `tag=0`, `tag=off` turn it off.
     private func parse(_ entry: String) -> (tag: String, on: Bool) {
         let trimmed = entry.trimmingCharacters(in: .whitespaces)
-        if trimmed.hasPrefix("-") { return (String(trimmed.dropFirst()), false) }
-        if trimmed.hasPrefix("+") { return (String(trimmed.dropFirst()), true) }
+        if trimmed.hasPrefix("-") {
+            return (String(trimmed.dropFirst()), false)
+        }
+        if trimmed.hasPrefix("+") {
+            return (String(trimmed.dropFirst()), true)
+        }
         if let eq = trimmed.firstIndex(of: "=") {
             let value = trimmed[trimmed.index(after: eq)...].lowercased()
             return (String(trimmed[..<eq]), !["0", "off", "false"].contains(value))
@@ -456,7 +502,9 @@ struct ConfigFontFeatureEditor: View {
 
     private func set(_ feature: FontLibrary.Feature, on: Bool) {
         var next = entries.filter { parse($0).tag != feature.tag }
-        if on != feature.defaultOn { next.append(on ? feature.tag : "-" + feature.tag) }
+        if on != feature.defaultOn {
+            next.append(on ? feature.tag : "-" + feature.tag)
+        }
         write(next)
     }
 
@@ -468,7 +516,11 @@ struct ConfigFontFeatureEditor: View {
         let features = FontLibrary.features(of: family)
         let known = Set(features.map(\.tag))
         let groups = Dictionary(grouping: features, by: \.group)
-        let groupOrder = features.map(\.group).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
+        let groupOrder = features.map(\.group).reduce(into: [String]()) {
+            if !$0.contains($1) {
+                $0.append($1)
+            }
+        }
         VStack(alignment: .leading, spacing: RX.Space.s3) {
             if features.isEmpty {
                 HelpText(String(format: ConfigLayout.tr("font.no_features_help", default: "%@ has no OpenType features to switch."), family))
@@ -527,20 +579,29 @@ struct ConfigFontVariationEditor: View {
     @Environment(\.configRevision) private var revision
     let key: String
 
-    private var family: String { configFamily(for: key, prefix: "font-variation", in: model.document) }
-    private var entries: [String] { model.document.overrides[key] ?? [] }
+    private var family: String {
+        configFamily(for: key, prefix: "font-variation", in: model.document)
+    }
+
+    private var entries: [String] {
+        model.document.overrides[key] ?? []
+    }
 
     private func value(_ axis: FontLibrary.Axis) -> Double {
         for entry in entries.reversed() {
             let parts = entry.split(separator: "=", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
-            if parts.count == 2, parts[0] == axis.tag, let number = Double(parts[1]) { return number }
+            if parts.count == 2, parts[0] == axis.tag, let number = Double(parts[1]) {
+                return number
+            }
         }
         return axis.defaultValue
     }
 
     private func set(_ axis: FontLibrary.Axis, _ number: Double) {
         var next = entries.filter { !$0.hasPrefix(axis.tag + "=") }
-        if abs(number - axis.defaultValue) > 0.0001 { next.append("\(axis.tag)=\(number.formatted(.number.grouping(.never)))") }
+        if abs(number - axis.defaultValue) > 0.0001 {
+            next.append("\(axis.tag)=\(number.formatted(.number.grouping(.never)))")
+        }
         model.setOrRemove(key, next)
     }
 
@@ -578,7 +639,9 @@ struct ConfigByteInput: View {
     /// Inputs are clamped far below Int.max so the Int conversion can never trap.
     private static let maxMegabytes: Double = 1e12
 
-    private var megabytes: Double { (Double(value.isEmpty ? fallback : value) ?? 0) / 1_000_000 }
+    private var megabytes: Double {
+        (Double(value.isEmpty ? fallback : value) ?? 0) / 1_000_000
+    }
 
     private func set(megabytes: Double) {
         let clamped = min(max(0, megabytes), Self.maxMegabytes)

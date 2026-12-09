@@ -33,37 +33,65 @@ enum SyncedSettings {
             SyncedPreference(
                 "sb.moe.tamio.ghosttyConfiguration",
                 read: { TerminalConfigurationSync.value.map { .data($0) } },
-                write: { if case let .data(data) = $0 { TerminalConfigurationSync.adopt(data) } }
+                write: {
+                    if case let .data(data) = $0 {
+                        TerminalConfigurationSync.adopt(data)
+                    }
+                }
             ),
             .int(
                 "sb.moe.tamio.terminalFontSize",
                 get: { store.terminalFontSize },
-                set: { if store.terminalFontSize != $0 { store.terminalFontSize = $0 } }
+                set: {
+                    if store.terminalFontSize != $0 {
+                        store.terminalFontSize = $0
+                    }
+                }
             ),
             .bool(
                 "sb.moe.tamio.openInterfaceAutomatically",
                 get: { store.openInterfaceAutomatically },
-                set: { if store.openInterfaceAutomatically != $0 { store.openInterfaceAutomatically = $0 } }
+                set: {
+                    if store.openInterfaceAutomatically != $0 {
+                        store.openInterfaceAutomatically = $0
+                    }
+                }
             ),
             .bool(
                 "sb.moe.tamio.disableConformation",
                 get: { store.disableConformation },
-                set: { if store.disableConformation != $0 { store.disableConformation = $0 } }
+                set: {
+                    if store.disableConformation != $0 {
+                        store.disableConformation = $0
+                    }
+                }
             ),
             .int(
                 "sb.moe.tamio.timeout",
                 get: { store.timeout },
-                set: { if store.timeout != $0 { store.timeout = $0 } }
+                set: {
+                    if store.timeout != $0 {
+                        store.timeout = $0
+                    }
+                }
             ),
             .bool(
                 LiveStatusCenter.enabledKey,
                 get: { LiveStatusCenter.shared.isEnabled },
-                set: { if LiveStatusCenter.shared.isEnabled != $0 { LiveStatusCenter.shared.isEnabled = $0 } }
+                set: {
+                    if LiveStatusCenter.shared.isEnabled != $0 {
+                        LiveStatusCenter.shared.isEnabled = $0
+                    }
+                }
             ),
             .int(
                 "sb.moe.tamio.monitorInterval",
                 get: { store.monitorInterval },
-                set: { if store.monitorInterval != $0 { store.monitorInterval = $0 } }
+                set: {
+                    if store.monitorInterval != $0 {
+                        store.monitorInterval = $0
+                    }
+                }
             ),
         ]
     }

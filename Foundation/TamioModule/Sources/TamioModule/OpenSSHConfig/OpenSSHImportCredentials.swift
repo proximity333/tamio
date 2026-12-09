@@ -3,8 +3,13 @@ import Foundation
 
 struct OpenSSHImportError: LocalizedError {
     let message: String
-    init(_ message: String) { self.message = message }
-    var errorDescription: String? { message }
+    init(_ message: String) {
+        self.message = message
+    }
+
+    var errorDescription: String? {
+        message
+    }
 }
 
 enum OpenSSHImportCredentials {
@@ -30,11 +35,16 @@ enum OpenSSHImportCredentials {
         let canonical = Set(paths.map(canonicalPath))
         for path in paths {
             if let text = try? readRegularFile(canonicalPath(path) + ".pub", limit: 64 * 1024),
-               let key = publicMaterial(text) { publicKeys.insert(key) }
+               let key = publicMaterial(text)
+            {
+                publicKeys.insert(key)
+            }
         }
         return identities.filter { identity in
             guard !identity.isPrivate, identity.hasCredentials else { return false }
-            if let path = identity.attachment[sourceKey], canonical.contains(canonicalPath(path)) { return true }
+            if let path = identity.attachment[sourceKey], canonical.contains(canonicalPath(path)) {
+                return true
+            }
             return publicMaterial(identity.publicKey).map { publicKeys.contains($0) } ?? false
         }
     }
@@ -43,7 +53,9 @@ enum OpenSSHImportCredentials {
     /// path under the home folder with "~" so it holds on each of the user's
     /// Macs. Nil for a value with tokens or variables that cannot be resolved.
     static func agentSocket(_ value: String) -> String? {
-        if value == "SSH_AUTH_SOCK" || value == "$SSH_AUTH_SOCK" { return "" }
+        if value == "SSH_AUTH_SOCK" || value == "$SSH_AUTH_SOCK" {
+            return ""
+        }
         guard value.hasPrefix("/") || value.hasPrefix("~"), !value.contains("%"), !value.contains("$") else { return nil }
         let path = (value as NSString).expandingTildeInPath
         let home = NSHomeDirectory()
@@ -97,7 +109,9 @@ enum OpenSSHImportCredentials {
         if let existing = identities.first(where: {
             !$0.isPrivate && !$0.privateKey.isEmpty &&
                 ($0.privateKey == privateKey || publicMaterial($0.publicKey) == material)
-        }) { return existing }
+        }) {
+            return existing
+        }
         var identity = RDIdentity(password: passphrase, privateKey: privateKey, publicKey: publicKey, authenticAutomatically: false,
                                   attachment: [sourceKey: source])
         identity.name = URL(fileURLWithPath: source).lastPathComponent
@@ -151,7 +165,9 @@ enum OpenSSHImportCredentials {
             }
             if process.isRunning {
                 process.terminate()
-                if process.isRunning { kill(process.processIdentifier, SIGKILL) }
+                if process.isRunning {
+                    kill(process.processIdentifier, SIGKILL)
+                }
                 process.waitUntilExit()
                 try Task.checkCancellation()
                 throw OpenSSHImportError(String(localized: "Private-key validation was cancelled or timed out."))

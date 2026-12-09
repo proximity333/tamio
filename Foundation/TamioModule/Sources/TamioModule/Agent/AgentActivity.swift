@@ -59,7 +59,9 @@ public struct AgentActivity: Codable, Identifiable, Equatable, Sendable {
         public var results: [Result]
     }
 
-    public var lastChange: Date { updated ?? date }
+    public var lastChange: Date {
+        updated ?? date
+    }
 
     /// The entry as a step of a task.
     var asStep: Step {
@@ -104,7 +106,9 @@ public final class AgentActivityLog: ObservableObject {
     public static var deviceName: String {
         #if DEBUG
             // Screenshots and tests name the Mac themselves.
-            if let name = ProcessInfo.processInfo.environment["TAMIO_DEVICE_NAME"] { return name }
+            if let name = ProcessInfo.processInfo.environment["TAMIO_DEVICE_NAME"] {
+                return name
+            }
         #endif
         let name = ProcessInfo.processInfo.hostName
         return name.hasSuffix(".local") ? String(name.dropLast(6)) : name
@@ -175,7 +179,9 @@ public final class AgentActivityLog: ObservableObject {
     private func insert(_ entry: AgentActivity) {
         entries.append(entry)
         entries.sort { $0.date < $1.date }
-        if entries.count > Self.limit { entries.removeFirst(entries.count - Self.limit) }
+        if entries.count > Self.limit {
+            entries.removeFirst(entries.count - Self.limit)
+        }
         save()
     }
 

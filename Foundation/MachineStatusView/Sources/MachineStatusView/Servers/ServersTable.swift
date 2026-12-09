@@ -47,7 +47,9 @@ public struct ServersTable<Context: View>: View {
         // again only when it changes, not at every point the sidebar slides
         // or the window is resized.
         .onGeometryChange(for: Bool.self) { min($0.size.width, openWidth - RX.Space.s2 * 2) < ServerColumns.compactWidth } action: { new in
-            if new != compact { compact = new }
+            if new != compact {
+                compact = new
+            }
         }
         .rxCard(padding: RX.Space.s2)
         .transformEnvironment(\.rxOpenWidth) { $0 -= RX.Space.s2 * 2 }
@@ -85,9 +87,13 @@ public struct ServersTable<Context: View>: View {
                 var under: Int?
                 if case let .active(location) = phase, location.y >= 0 {
                     let index = Int((location.y / RX.tableRowHeight).rounded(.down))
-                    if index < count { under = index }
+                    if index < count {
+                        under = index
+                    }
                 }
-                if under != hover.index { hover.index = under }
+                if under != hover.index {
+                    hover.index = under
+                }
             }
             .environment(\.rxButtonsTrackHover, false)
         }
@@ -157,7 +163,7 @@ struct ServerColumnsLayout: Layout {
             (columns.lastUsed, columns.showLastUsed),
             (columns.actions, true),
         ]
-        let taken = fixed.compactMap { $0 }.filter(\.shown).map(\.width).reduce(0, +)
+        let taken = fixed.compactMap(\.self).filter(\.shown).map(\.width).reduce(0, +)
         let name = max(0, bounds.width - taken)
         var x = bounds.minX
         for (index, subview) in subviews.enumerated() where index < fixed.count {
@@ -194,7 +200,9 @@ public struct ServerColumns: Equatable {
     public let showIdentity: Bool
     public let showLastUsed: Bool
 
-    public static var compactWidth: CGFloat { 600 }
+    public static var compactWidth: CGFloat {
+        600
+    }
 
     public init(width: CGFloat) {
         compact = width < Self.compactWidth
@@ -339,7 +347,9 @@ private struct ServerRow<Context: View>: View, Equatable {
             // The group follows the name, so every name starts at the
             // same edge.
             HStack(spacing: 6) {
-                if let flag = read.countryFlag { Text(flag).font(.system(size: 13)).fixedSize() }
+                if let flag = read.countryFlag {
+                    Text(flag).font(.system(size: 13)).fixedSize()
+                }
                 RedactableText(read.name, redacted: store.machineRedacted == .all)
                     .font(.rxBody)
                     .foregroundStyle(.rxInk)
@@ -367,28 +377,26 @@ private struct ServerRow<Context: View>: View, Equatable {
         }
     }
 
+    @ViewBuilder
     func networkText(_ state: ServerLiveState) -> some View {
-        Group {
-            if let up = state.transmit, let down = state.receive {
-                Text("\(RXFormat.rateString(up))  \(RXFormat.rateString(down))")
-                    .font(.system(size: 12).monospacedDigit())
-                    .foregroundStyle(.rxInk)
-                    .lineLimit(1)
-            } else {
-                Text("—").foregroundStyle(.rxInkSecondary)
-            }
+        if let up = state.transmit, let down = state.receive {
+            Text("\(RXFormat.rateString(up))  \(RXFormat.rateString(down))")
+                .font(.system(size: 12).monospacedDigit())
+                .foregroundStyle(.rxInk)
+                .lineLimit(1)
+        } else {
+            Text("—").foregroundStyle(.rxInkSecondary)
         }
     }
 
+    @ViewBuilder
     func percentText(_ value: Double?) -> some View {
-        Group {
-            if let value {
-                Text("\(RXFormat.percent(value))%")
-                    .font(.rxBody.monospacedDigit())
-                    .foregroundStyle(rxUsageColor(value, base: .rxInk))
-            } else {
-                Text("—").foregroundStyle(.rxInkSecondary)
-            }
+        if let value {
+            Text("\(RXFormat.percent(value))%")
+                .font(.rxBody.monospacedDigit())
+                .foregroundStyle(rxUsageColor(value, base: .rxInk))
+        } else {
+            Text("—").foregroundStyle(.rxInkSecondary)
         }
     }
 
@@ -460,7 +468,7 @@ public struct RedactionMenu: View {
         .help(store.machineRedacted.tooltip)
     }
 
-    private func item(_ title: LocalizedStringKey, systemImage: String, level: RDMachine.RedactedLevel) -> some View {
+    private func item(_ title: LocalizedStringKey, systemImage _: String, level: RDMachine.RedactedLevel) -> some View {
         Button {
             store.machineRedacted = level
         } label: {

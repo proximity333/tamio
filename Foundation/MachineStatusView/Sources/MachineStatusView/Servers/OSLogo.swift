@@ -40,23 +40,47 @@ public struct OSLogo: View {
     }
 
     #if canImport(AppKit)
-        nonisolated(unsafe) private static var images: [String: NSImage] = [:]
+        private nonisolated(unsafe) static var images: [String: NSImage] = [:]
 
         @MainActor static func image(_ asset: String) -> Image {
-            if let image = images[asset] { return Image(nsImage: image) }
+            Image(nsImage: cachedNSImage(asset))
+        }
+
+        @MainActor static func cachedNSImage(_ asset: String) -> NSImage {
+            if let image = images[asset] {
+                return image
+            }
             let image = Bundle.module.image(forResource: asset) ?? NSImage()
             image.isTemplate = true
             images[asset] = image
-            return Image(nsImage: image)
+            return image
+        }
+
+        /// Returns the cached template `NSImage` for a server release name (pure AppKit).
+        @MainActor public static func nsImage(for release: String) -> NSImage? {
+            guard let asset = asset(for: release) else { return nil }
+            return cachedNSImage(asset)
         }
     #else
-        nonisolated(unsafe) private static var images: [String: UIImage] = [:]
+        private nonisolated(unsafe) static var images: [String: UIImage] = [:]
 
-        @MainActor static func image(_ asset: String) -> Image {
-            if let image = images[asset] { return Image(uiImage: image) }
+        @MainActor static func cachedUIImage(_ asset: String) -> UIImage {
+            if let image = images[asset] {
+                return image
+            }
             let image = UIImage(named: asset, in: .module, with: nil)?.withRenderingMode(.alwaysTemplate) ?? UIImage()
             images[asset] = image
-            return Image(uiImage: image)
+            return image
+        }
+
+        @MainActor static func image(_ asset: String) -> Image {
+            Image(uiImage: cachedUIImage(asset))
+        }
+
+        /// Returns the cached template `UIImage` for a server release name (pure UIKit).
+        @MainActor public static func uiImage(for release: String) -> UIImage? {
+            guard let asset = asset(for: release) else { return nil }
+            return cachedUIImage(asset)
         }
     #endif
 
@@ -72,7 +96,9 @@ public struct OSLogo: View {
             ("rocky", "os-rockylinux"), ("centos", "os-centos"), ("freebsd", "os-freebsd"),
             ("windows", "os-windows"),
         ]
-        for (mark, asset) in marks where name.contains(mark) { return asset }
+        for (mark, asset) in marks where name.contains(mark) {
+            return asset
+        }
         return "os-linux"
     }
 }

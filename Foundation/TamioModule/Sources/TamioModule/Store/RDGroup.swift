@@ -29,7 +29,9 @@ public protocol RDGroup {
 }
 
 public extension RDGroup {
-    var count: Int { items.count }
+    var count: Int {
+        items.count
+    }
 
     mutating func insert(_ value: Item) {
         guard Self.accepts(value) else { return }
@@ -57,7 +59,7 @@ public extension RDGroup {
     mutating func delete(_ value: Item.ID) {
         let index = items
             .firstIndex { $0.id == value }
-        if let index = index {
+        if let index {
             items.remove(at: index)
         }
     }

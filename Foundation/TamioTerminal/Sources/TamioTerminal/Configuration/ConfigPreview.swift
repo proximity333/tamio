@@ -1,21 +1,33 @@
-import TamioDesign
 import SwiftUI
+import TamioDesign
 
 struct ConfigPreview: View {
     @ObservedObject var model: ConfigEditorModel
     @StateObject private var shell = ConfigSandbox()
     @State private var minimized = false
     @State private var dark = true
-    private var document: ConfigDocument { model.document }
-    private var foreground: Color { Color(configHex: document.effectiveColor("foreground", dark: dark)) }
-    private var size: CGFloat { min(32, max(8, Double(document.text("font-size")) ?? 14)) }
-    private var family: String { document.values("font-family").first ?? "Menlo" }
+    private var document: ConfigDocument {
+        model.document
+    }
+
+    private var foreground: Color {
+        Color(configHex: document.effectiveColor("foreground", dark: dark))
+    }
+
+    private var size: CGFloat {
+        min(32, max(8, Double(document.text("font-size")) ?? 14))
+    }
+
+    private var family: String {
+        document.values("font-family").first ?? "Menlo"
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             CardHead(ConfigLayout.tr("preview.title", default: "Preview")) {
                 RXSegmented(selection: $dark, options: [
                     .init(false, ConfigLayout.tr("preview.mode.light", default: "Light")),
-                    .init(true, ConfigLayout.tr("preview.mode.dark", default: "Dark"))
+                    .init(true, ConfigLayout.tr("preview.mode.dark", default: "Dark")),
                 ], caps: false)
             }
             VStack(alignment: .leading, spacing: 0) {
@@ -41,7 +53,7 @@ struct ConfigPreview: View {
                                 HStack(spacing: 2) {
                                     Text(shell.prompt).foregroundStyle(Color(configHex: document.effectivePalette(2, dark: dark)))
                                     ConfigCommandInput(shell: shell, color: foreground, fontName: family, size: size).frame(minWidth: 70)
-                                    }.id("input")
+                                }.id("input")
                             }.font(.custom(family, size: size)).padding(12).frame(maxWidth: .infinity, alignment: .leading)
                         }.frame(minHeight: 200, idealHeight: 280, maxHeight: 420)
                             .background(Color(configHex: document.effectiveColor("background", dark: dark)))
@@ -51,7 +63,7 @@ struct ConfigPreview: View {
             }.clipShape(RoundedRectangle(cornerRadius: RX.Radius.md, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: RX.Radius.md, style: .continuous).strokeBorder(Color.rxHairline))
             HStack(spacing: 2) {
-                ForEach(0..<16, id: \.self) { i in
+                ForEach(0 ..< 16, id: \.self) { i in
                     Rectangle().fill(Color(configHex: document.effectivePalette(i, dark: dark))).frame(height: 14)
                         .help(String(format: ConfigLayout.tr("preview.palette.format", default: "Palette %d"), i))
                 }
@@ -67,11 +79,14 @@ struct ConfigPreview: View {
         }.padding(18)
     }
 }
+
 struct ConfigCursorPreview: View {
     let document: ConfigDocument
     let dark: Bool
 
-    private var blink: Bool { document.text("cursor-style-blink") == "true" }
+    private var blink: Bool {
+        document.text("cursor-style-blink") == "true"
+    }
 
     private func cursor(visible: Bool) -> some View {
         let style = document.text("cursor-style")

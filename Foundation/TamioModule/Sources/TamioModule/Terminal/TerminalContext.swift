@@ -34,9 +34,9 @@ open class TerminalContext: ObservableObject, Identifiable, Equatable {
 
     public var navigationTitle: String {
         switch remoteType {
-        case .machine: return machine.shortDescription(withComment: false)
-        case .command: return command?.command ?? String(localized: "Unknown Command")
-        case .local: return String(localized: "This Mac")
+        case .machine: machine.shortDescription(withComment: false)
+        case .command: command?.command ?? String(localized: "Unknown Command")
+        case .local: String(localized: "This Mac")
         }
     }
 
@@ -58,7 +58,7 @@ open class TerminalContext: ObservableObject, Identifiable, Equatable {
     /// before the terminal is left closed with Reconnect.
     public static let reconnectAttempts = 3
     /// A variable so a test need not wait ten seconds an attempt.
-    nonisolated(unsafe) public static var reconnectDelay: TimeInterval = 10
+    public nonisolated(unsafe) static var reconnectDelay: TimeInterval = 10
     private var reconnectAttempt = 0
     /// Set once the user has closed the session: a drop after that is not
     /// reconnected.
@@ -105,7 +105,9 @@ open class TerminalContext: ObservableObject, Identifiable, Equatable {
 
     // MARK: - SHELL CONTEXT
 
-    public var closed: Bool { !continueDecision }
+    public var closed: Bool {
+        !continueDecision
+    }
 
     @Published public var interfaceToken: UUID = .init()
     @Published public var interfaceDisabled: Bool = false
@@ -429,7 +431,9 @@ open class TerminalContext: ObservableObject, Identifiable, Equatable {
     }
 
     public func processShutdown(exitFromShell: Bool = false) {
-        if !exitFromShell { closedByUser = true }
+        if !exitFromShell {
+            closedByUser = true
+        }
         if remoteType == .local {
             // Nothing to disconnect: the surface owns the shell, and ends it
             // with the terminal.

@@ -9,14 +9,13 @@
 //
 
 #if DEBUG
+    import AppKit
     import Combine
     import MachineStatusView
     import NSRemoteShell
     import TamioDesign
     import TamioModule
     import TamioTerminal
-import SwiftUI
-    import AppKit
 
     extension Notification.Name {
         /// userInfo: "select" (Int, an index into the sorted list) or "filter" (String).
@@ -38,7 +37,12 @@ import SwiftUI
     @MainActor
     enum Bench {
         static func runIfRequested() {
-            if ProcessInfo.processInfo.environment["TAMIO_BENCH_ICONS"] != nil { NSLog("BENCH icons %@", RXIcon.diagnosis) }
+            if ProcessInfo.processInfo.environment["TAMIO_BENCH_ICONS"] != nil {
+                NSLog("BENCH icons %@", RXIcon.diagnosis)
+            }
+            if let demoRaw = ProcessInfo.processInfo.environment["TAMIO_PREVIEW_DEMO"], let count = Int(demoRaw) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { installDemoData(count: count) }
+            }
             if ProcessInfo.processInfo.environment["TAMIO_PREVIEW_FILES"] != nil {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2) { Task { await previewFiles() } }
             }
@@ -57,6 +61,11 @@ import SwiftUI
                     case "snippets": AppRouter.shared.route = .snippets
                     case "portForward": AppRouter.shared.route = .portForward
                     case "newServer": AppRouter.shared.presentNewServer = true
+                    case "monitor":
+                        if let machine = TamioStore.shared.machineGroup.machines.first {
+                            let session = MonitorCenter.shared.installPreview(for: machine)
+                            AppRouter.shared.route = .monitor(session.id)
+                        }
                     case "terminal":
                         // A terminal on the first server, for its toolbar.
                         if let machine = TamioStore.shared.machineGroup.machines.first {
@@ -67,7 +76,9 @@ import SwiftUI
                         }
                     default: AppRouter.shared.route = .home
                     }
-                    if ProcessInfo.processInfo.environment["TAMIO_BENCH_LIVE"] != nil { LiveStatusCenter.shared.installPreviews() }
+                    if ProcessInfo.processInfo.environment["TAMIO_BENCH_LIVE"] != nil {
+                        LiveStatusCenter.shared.installPreviews()
+                    }
                 }
             }
             // TAMIO_PREVIEW_SNAPSHOT=<path.png>: the main window's contents,
@@ -80,6 +91,14 @@ import SwiftUI
                         var frame = window.frame
                         frame.size.width = width
                         frame.size.height = Double(ProcessInfo.processInfo.environment["TAMIO_BENCH_HEIGHT"] ?? "") ?? frame.height
+                        window.setFrame(frame, display: true)
+                    }
+                }
+                if let width2 = Double(ProcessInfo.processInfo.environment["TAMIO_BENCH_RESIZE_WIDTH"] ?? "") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + max(1.6, delay - 0.8)) {
+                        guard let window = Mac.mainWindow else { return }
+                        var frame = window.frame
+                        frame.size.width = width2
                         window.setFrame(frame, display: true)
                     }
                 }
@@ -146,11 +165,15 @@ import SwiftUI
             let activities = CFRunLoopActivity.afterWaiting.rawValue | CFRunLoopActivity.beforeWaiting.rawValue
             let observer = CFRunLoopObserverCreateWithHandler(nil, activities, true, CFIndex.max) { _, activity in
                 let now = CACurrentMediaTime()
-                if activity == .afterWaiting { load.woke = now } else {
+                if activity == .afterWaiting {
+                    load.woke = now
+                } else {
                     let ran = now - load.woke
                     load.busy += ran
                     load.stretch = max(load.stretch, ran)
-                    if ran > 0.012 { load.long.append((load.woke - load.start, ran)) }
+                    if ran > 0.012 {
+                        load.long.append((load.woke - load.start, ran))
+                    }
                     load.woke = now
                 }
             }
@@ -188,7 +211,9 @@ import SwiftUI
                 }
             }
             // TAMIO_BENCH_LIVE=1 gives every card made-up live readings.
-            if environment["TAMIO_BENCH_LIVE"] != nil { LiveStatusCenter.shared.installPreviews() }
+            if environment["TAMIO_BENCH_LIVE"] != nil {
+                LiveStatusCenter.shared.installPreviews()
+            }
             for machine in TamioStore.shared.machineGroup.machines.prefix(Int(environment["TAMIO_BENCH_TERMINALS"] ?? "") ?? 0) {
                 TerminalManager.shared.createSession(withMachineID: machine.id)
             }
@@ -217,7 +242,7 @@ import SwiftUI
                 var collapse: [Double] = [], expand: [Double] = []
                 var collapseHitch: [Double] = [], expandHitch: [Double] = []
                 for _ in 0 ..< 5 {
-                    collapse.append(await settle(for: 0.8) { toggleSidebar() })
+                    await collapse.append(settle(for: 0.8) { toggleSidebar() })
                     collapseHitch.append(longest)
                     NSLog("BENCH %@ collapse stretches %@", page, stretches)
                     let collapsed = sidebarWidth()
@@ -236,15 +261,19 @@ import SwiftUI
                     let watch = router.$sidebarOpen.dropFirst().sink { value in
                         bindingChanged += String(format: " +%.0fms:%@", (CACurrentMediaTime() - began) * 1000, value ? "open" : "hidden")
                     }
-                    expand.append(await settle(for: 0.8) { toggleSidebar() })
+                    await expand.append(settle(for: 0.8) { toggleSidebar() })
                     sampler.invalidate(); watch.cancel()
                     expandHitch.append(longest)
                     NSLog("BENCH %@ expand stretches %@", page, stretches)
                     var steps: [String] = []
                     var jumps: [String] = []
                     for (a, b) in zip(widths, widths.dropFirst()) {
-                        if b.1 != a.1 { steps.append(String(format: "+%.0f:%.0f", b.0 * 1000, b.1)) }
-                        if abs(b.1 - a.1) > 30 { jumps.append(String(format: "+%.0fms %.0f→%.0f", b.0 * 1000, a.1, b.1)) }
+                        if b.1 != a.1 {
+                            steps.append(String(format: "+%.0f:%.0f", b.0 * 1000, b.1))
+                        }
+                        if abs(b.1 - a.1) > 30 {
+                            jumps.append(String(format: "+%.0fms %.0f→%.0f", b.0 * 1000, a.1, b.1))
+                        }
                     }
                     NSLog("BENCH %@ expand widths %@", page, steps.joined(separator: " "))
                     NSLog("BENCH %@ expand jumps %@ | binding changed%@", page, jumps.isEmpty ? "none" : jumps.joined(separator: " "), bindingChanged.isEmpty ? " never" : bindingChanged)
@@ -275,7 +304,9 @@ import SwiftUI
                 self.link = link
             }
 
-            @objc private func tick(_ link: CADisplayLink) { stamps.append(link.timestamp) }
+            @objc private func tick(_ link: CADisplayLink) {
+                stamps.append(link.timestamp)
+            }
 
             /// "interval / gaps over 1.5 intervals, as +start:length ms".
             func stop() -> String {
@@ -289,23 +320,21 @@ import SwiftUI
             }
         }
 
-        /// The width of the split view's first pane, 0 when the sidebar is away.
+        /// The sidebar's visible width on screen (0 when collapsed).
         private static func sidebarWidth() -> CGFloat {
-            func split(in view: NSView) -> NSSplitView? {
-                if let split = view as? NSSplitView { return split }
-                for child in view.subviews { if let found = split(in: child) { return found } }
-                return nil
-            }
-            guard let content = Mac.mainWindow?.contentView, let split = split(in: content),
-                  let first = split.arrangedSubviews.first
-            else { return -1 }
-            return split.isSubviewCollapsed(first) ? 0 : first.frame.width
+            MainWindowController.shared.currentSidebarWidth
         }
 
         private static func logPanes(_ delay: Double) {
             func split(in view: NSView) -> NSSplitView? {
-                if let split = view as? NSSplitView { return split }
-                for child in view.subviews { if let found = split(in: child) { return found } }
+                if let split = view as? NSSplitView {
+                    return split
+                }
+                for child in view.subviews {
+                    if let found = split(in: child) {
+                        return found
+                    }
+                }
                 return nil
             }
             guard let content = Mac.mainWindow?.contentView, let split = split(in: content) else { return }
@@ -331,7 +360,7 @@ import SwiftUI
                         }
                         var line = "\(visible.count) of \(toolbar.items.count): " + visible.joined(separator: " ")
                         if ProcessInfo.processInfo.environment["TAMIO_BENCH_TOOLBAR"] == "frames", let window = Mac.mainWindow {
-                            // Where each item sits in the window, and the room the toolbar has.
+                            /// Where each item sits in the window, and the room the toolbar has.
                             func frame(_ item: NSToolbarItem) -> String {
                                 guard let view = item.view, let superview = view.superview else { return "-" }
                                 let rect = superview.convert(view.frame, to: nil)
@@ -359,6 +388,75 @@ import SwiftUI
             }
         }
 
+        /// Populates an isolated demo store with realistic servers, live status
+        /// previews, identities, snippets, and port forwards for interactive UI review.
+        static func installDemoData(count: Int) {
+            let store = TamioStore.shared
+            LiveStatusCenter.shared.isEnabled = true
+
+            if store.identityGroup.shared.isEmpty {
+                var id1 = RDIdentity(username: "root", privateKey: "-----BEGIN OPENSSH PRIVATE KEY-----\ndemo\n-----END OPENSSH PRIVATE KEY-----", publicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDemoProdKey prod@tamio", comment: "Production deploy key", group: "Production", authenticAutomatically: true)
+                id1.name = "prod-ed25519"
+                var id2 = RDIdentity(username: "ubuntu", privateKey: "-----BEGIN OPENSSH PRIVATE KEY-----\ndemo\n-----END OPENSSH PRIVATE KEY-----", publicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDemoStageKey staging@tamio", comment: "Staging access key", group: "Staging", authenticAutomatically: true)
+                id2.name = "staging-key"
+                var id3 = RDIdentity(username: "admin", password: "demo-password", comment: "Edge jump host", group: "Edge", authenticAutomatically: false)
+                id3.name = "edge-admin"
+                store.identityGroup.insert(id1)
+                store.identityGroup.insert(id2)
+                store.identityGroup.insert(id3)
+            }
+
+            if store.machineGroup.machines.isEmpty {
+                let templates: [(String, String, String, String)] = [
+                    ("prod-web-01", "10.0.1.11", "Production", "Primary nginx ingress (Tokyo)"),
+                    ("prod-web-02", "10.0.1.12", "Production", "Secondary nginx ingress (Tokyo)"),
+                    ("prod-db-01", "10.0.2.21", "Production", "PostgreSQL 17 primary"),
+                    ("prod-redis-01", "10.0.2.31", "Production", "Redis cluster node 1"),
+                    ("gpu-train-01", "10.0.4.10", "Production", "8x H100 training node"),
+                    ("staging-api-01", "10.1.1.15", "Staging", "API preview environment"),
+                    ("staging-worker", "10.1.1.22", "Staging", "Background job runner"),
+                    ("staging-db", "10.1.2.10", "Staging", "Staging PostgreSQL"),
+                    ("edge-sg-01", "198.51.100.14", "Edge", "Singapore WireGuard relay"),
+                    ("edge-fra-01", "198.51.100.28", "Edge", "Frankfurt CDN node"),
+                    ("edge-sjc-01", "198.51.100.42", "Edge", "San Jose PoP"),
+                    ("build-mac-01", "192.168.10.50", "Edge", "CI macOS runner"),
+                ]
+                let identities = store.identityGroup.shared
+                for idx in 0 ..< max(1, count) {
+                    let t = templates[idx % templates.count]
+                    let name = idx < templates.count ? t.0 : "\(t.0)-\(idx + 1)"
+                    let addr = idx < templates.count ? t.1 : "10.2.\(idx / 250).\(idx % 250 + 1)"
+                    var m = RDMachine(remoteAddress: addr, remotePort: "22", name: name, group: t.2, comment: t.3)
+                    if let firstID = identities.first?.id {
+                        m.associatedIdentity = firstID.uuidString
+                    }
+                    store.machineGroup.insert(m)
+                }
+            }
+
+            if store.snippetGroup.snippets.isEmpty {
+                let sampleSnippets: [(String, String, String, String, String)] = [
+                    ("Disk Usage", "Checks", "Show mounted filesystems", "df -hT | grep -v tmpfs", "externaldrive"),
+                    ("Docker Status", "Ops", "List running containers & resource usage", "docker ps --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'", "shippingbox"),
+                    ("Nginx Reload", "Ops", "Test config and reload gracefully", "sudo nginx -t && sudo systemctl reload nginx", "arrow.clockwise"),
+                    ("Tail Syslog", "Checks", "Follow recent system journal entries", "journalctl -n 100 -f --no-pager", "doc.text"),
+                ]
+                for (name, group, comment, code, sym) in sampleSnippets {
+                    var s = RDSnippet(name: name, group: group, code: code, comment: comment)
+                    s.setSFAvatar(sfSymbol: sym)
+                    store.snippetGroup.insert(s)
+                }
+            }
+
+            if store.portForwardGroup.forwards.isEmpty, let first = store.machineGroup.machines.first {
+                store.portForwardGroup.insert(RDPortForward(forwardOrientation: .listenLocal, bindPort: 5432, targetHost: "127.0.0.1", targetPort: 5432, usingMachine: first.id))
+                store.portForwardGroup.insert(RDPortForward(forwardOrientation: .listenLocal, bindPort: 6379, targetHost: "127.0.0.1", targetPort: 6379, usingMachine: first.id))
+                store.portForwardGroup.insert(RDPortForward(forwardOrientation: .listenRemote, bindPort: 8080, targetHost: "127.0.0.1", targetPort: 3000, usingMachine: first.id))
+            }
+
+            LiveStatusCenter.shared.installPreviews()
+        }
+
         static func report(_ name: String, _ samples: [Double]) {
             let sorted = samples.sorted()
             let median = sorted[sorted.count / 2]
@@ -373,7 +471,9 @@ import SwiftUI
             AppRouter.shared.route = .transfer(context.id)
             // Once the connection attempt has given up.
             try? await Task.sleep(nanoseconds: 1_500_000_000)
-            while context.processConnection { try? await Task.sleep(nanoseconds: 200_000_000) }
+            while context.processConnection {
+                try? await Task.sleep(nanoseconds: 200_000_000)
+            }
             try? await Task.sleep(nanoseconds: 500_000_000)
             context.connected = true
             context.isProgressRunning = false
@@ -416,12 +516,12 @@ import SwiftUI
                 let name = "file-\(Int.random(in: 0 ..< 10_000_000, using: &generator)).log"
                 return FileTransferContext.RemoteFile(base: base, name: name, fstat: NSRemoteFile(filename: name))
             }
-            report("show \(count)", [await settle { context.currentFileList = list }])
+            await report("show \(count)", [settle { context.currentFileList = list }])
             try? await Task.sleep(nanoseconds: 500_000_000)
 
             var samples: [Double] = []
             for index in 0 ..< 6 {
-                samples.append(await settle {
+                await samples.append(settle {
                     context.currentDir = "/var/log/\(index)"
                     context.currentFileList = list.shuffled()
                 })
@@ -430,7 +530,7 @@ import SwiftUI
 
             samples = []
             for index in 0 ..< 20 {
-                samples.append(await settle {
+                await samples.append(settle {
                     NotificationCenter.default.post(name: .benchFiles, object: nil, userInfo: ["select": index % 12])
                 })
             }
@@ -438,20 +538,20 @@ import SwiftUI
 
             samples = []
             for index in 0 ..< 20 {
-                samples.append(await settle { context.currentSpeed = 1000 + index })
+                await samples.append(settle { context.currentSpeed = 1000 + index })
             }
             report("progress tick", samples)
 
             samples = []
-            for text in Array(repeating: ["1", "12", "123", "12", "1", ""], count: Int(ProcessInfo.processInfo.environment["TAMIO_BENCH_REPEAT"] ?? "1") ?? 1).flatMap({ $0 }) {
-                samples.append(await settle {
+            for text in Array(repeating: ["1", "12", "123", "12", "1", ""], count: Int(ProcessInfo.processInfo.environment["TAMIO_BENCH_REPEAT"] ?? "1") ?? 1).flatMap(\.self) {
+                await samples.append(settle {
                     NotificationCenter.default.post(name: .benchFiles, object: nil, userInfo: ["filter": text])
                 })
             }
             report("filter keystroke", samples)
 
             try? await Task.sleep(nanoseconds: 1_000_000_000)
-            report("idle 0.4 s", [await settle {}, await settle {}, await settle {}])
+            await report("idle 0.4 s", [settle {}, settle {}, settle {}])
             await scroll()
             NSLog("BENCH done")
         }
@@ -460,14 +560,14 @@ import SwiftUI
         static func settings() async {
             let router = AppRouter.shared
             router.settingsSelection = "general"
-            report("open settings", [await settle { router.route = .settings }])
+            await report("open settings", [settle { router.route = .settings }])
             report("open settings hitch", [longest])
             try? await Task.sleep(nanoseconds: 500_000_000)
             let ids = ["general", "connection", "text", "colors", "cursor", "window", "input", "keyboard", "advanced", "about"]
             var samples: [Double] = []
             var hitches: [Double] = []
             let rounds = Int(ProcessInfo.processInfo.environment["TAMIO_BENCH_REPEAT"] ?? "2") ?? 2
-            for id in Array(repeating: ids, count: rounds).flatMap({ $0 }) {
+            for id in Array(repeating: ids, count: rounds).flatMap(\.self) {
                 let sample = await settle { router.settingsSelection = id }
                 NSLog("BENCH category %@ %.2f ms  hitch %.2f ms", id, sample, longest)
                 samples.append(sample)
@@ -484,19 +584,21 @@ import SwiftUI
             var leaveHitch: [Double] = []
             var reopenHitch: [Double] = []
             for _ in 0 ..< (Int(ProcessInfo.processInfo.environment["TAMIO_BENCH_REOPEN"] ?? "3") ?? 3) {
-                leave.append(await settle { router.route = away })
+                await leave.append(settle { router.route = away })
                 leaveHitch.append(longest)
-                reopen.append(await settle { router.route = .settings })
+                await reopen.append(settle { router.route = .settings })
                 reopenHitch.append(longest)
             }
-            if ProcessInfo.processInfo.environment["TAMIO_BENCH_NOPLACES"] == nil { await places() }
+            if ProcessInfo.processInfo.environment["TAMIO_BENCH_NOPLACES"] == nil {
+                await places()
+            }
             report("leave settings", leave)
             report("leave settings hitch", leaveHitch)
             report("reopen settings", reopen)
             report("reopen settings hitch", reopenHitch)
             router.settingsSelection = "advanced"
             try? await Task.sleep(nanoseconds: 800_000_000)
-            report("idle 0.4 s", [await settle {}, await settle {}, await settle {}])
+            await report("idle 0.4 s", [settle {}, settle {}, settle {}])
             await scroll()
             router.settingsSelection = "colors"
             try? await Task.sleep(nanoseconds: 800_000_000)
@@ -532,7 +634,7 @@ import SwiftUI
             let count = Int(ProcessInfo.processInfo.environment["TAMIO_BENCH_EDITS"] ?? "12") ?? 12
             for step in 0 ..< count {
                 let value = String(format: "%.2f", 0.4 + Double(step % 6) * 0.1)
-                samples.append(await settle { ConfigBenchmark.edit(key, value) })
+                await samples.append(settle { ConfigBenchmark.edit(key, value) })
                 hitches.append(longest)
             }
             report("edit a setting", samples)
@@ -579,7 +681,9 @@ import SwiftUI
                     ))
                 }
             }
-            if environment["TAMIO_BENCH_LIVE"] != nil { LiveStatusCenter.shared.installPreviews() }
+            if environment["TAMIO_BENCH_LIVE"] != nil {
+                LiveStatusCenter.shared.installPreviews()
+            }
             MainWindow.show()
             for page in pages.split(separator: ",").map(String.init) {
                 AppRouter.shared.route = page == "servers" ? .servers : .home
@@ -662,7 +766,11 @@ import SwiftUI
         @objc private func tick(_: CADisplayLink) {
             // Wall time between callbacks: a stalled main thread shows as a long frame.
             let now = CACurrentMediaTime()
-            if begin == 0 { begin = now } else { frames.append((now - last) * 1000) }
+            if begin == 0 {
+                begin = now
+            } else {
+                frames.append((now - last) * 1000)
+            }
             last = now
             step?(min(1, (now - begin) / duration))
         }

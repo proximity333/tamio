@@ -73,5 +73,7 @@ public struct RDSnippet: Codable, Identifiable, Equatable, Sendable {
 }
 
 extension RDSnippet: RDGroupItem, RDGroupSectionedItem {
-    public init() { self.init(id: UUID()) }
+    public init() {
+        self.init(id: UUID())
+    }
 }

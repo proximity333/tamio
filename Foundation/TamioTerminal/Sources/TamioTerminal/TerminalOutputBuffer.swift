@@ -8,16 +8,22 @@ final class TerminalOutputBuffer: @unchecked Sendable {
     private var attached = false
     private let receive: @Sendable (Data) -> Void
 
-    init(receive: @escaping @Sendable (Data) -> Void) { self.receive = receive }
+    init(receive: @escaping @Sendable (Data) -> Void) {
+        self.receive = receive
+    }
 
     func write(_ data: Data) {
         guard !data.isEmpty else { return }
         let deliverNow = lock.withLock {
-            if attached { return true }
+            if attached {
+                return true
+            }
             pending.append(data)
             return false
         }
-        if deliverNow { receive(data) }
+        if deliverNow {
+            receive(data)
+        }
     }
 
     func setAttached(_ value: Bool) {
@@ -27,6 +33,8 @@ final class TerminalOutputBuffer: @unchecked Sendable {
             defer { pending.removeAll(keepingCapacity: false) }
             return pending
         }
-        for data in replay { receive(data) }
+        for data in replay {
+            receive(data)
+        }
     }
 }

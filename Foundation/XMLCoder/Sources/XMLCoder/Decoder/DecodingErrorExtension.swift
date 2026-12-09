@@ -30,25 +30,25 @@ extension DecodingError {
     static func _typeDescription(of box: Box) -> String {
         switch box {
         case is NullBox:
-            return "a null value"
+            "a null value"
         case is BoolBox:
-            return "a boolean value"
+            "a boolean value"
         case is DecimalBox:
-            return "a decimal value"
+            "a decimal value"
         case is IntBox:
-            return "a signed integer value"
+            "a signed integer value"
         case is UIntBox:
-            return "an unsigned integer value"
+            "an unsigned integer value"
         case is FloatBox:
-            return "a floating-point value"
+            "a floating-point value"
         case is DoubleBox:
-            return "a double floating-point value"
+            "a double floating-point value"
         case is UnkeyedBox:
-            return "a array value"
+            "a array value"
         case is KeyedBox:
-            return "a dictionary value"
+            "a dictionary value"
         case _:
-            return "\(type(of: box))"
+            "\(type(of: box))"
         }
     }
 }

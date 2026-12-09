@@ -7,8 +7,8 @@
 //
 
 import MachineStatus
-import TamioModule
 import SwiftUI
+import TamioModule
 
 // MARK: - System
 
@@ -19,7 +19,9 @@ public struct SystemCard: View {
         self.session = session
     }
 
-    var system: ServerStatus.SystemInfo { session.status.system }
+    var system: ServerStatus.SystemInfo {
+        session.status.system
+    }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -47,7 +49,9 @@ public struct ProcessorCard: View {
         self.session = session
     }
 
-    var processor: ServerStatus.ProcessorInfo { session.status.processor }
+    var processor: ServerStatus.ProcessorInfo {
+        session.status.processor
+    }
 
     var title: String {
         let count = processor.cores.count
@@ -123,7 +127,9 @@ public struct MemoryCard: View {
         self.session = session
     }
 
-    var memory: ServerStatus.MemoryInfo { session.status.memory }
+    var memory: ServerStatus.MemoryInfo {
+        session.status.memory
+    }
 
     public var body: some View {
         let status = session.status
@@ -182,11 +188,7 @@ public struct MemoryCard: View {
 
 /// Wraps short items onto a second line when the card is narrow.
 struct FlowRow<Content: View>: View {
-    let content: Content
-    init(@ViewBuilder content: () -> Content) {
-        self.content = content()
-    }
-
+    @ViewBuilder let content: Content
     var body: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: RX.Space.s4) { content }
@@ -238,14 +240,7 @@ struct UsageListRow<Bar: View>: View {
     let name: String
     let value: String
     let detail: String
-    let bar: Bar
-
-    init(name: String, value: String, detail: String, @ViewBuilder bar: () -> Bar) {
-        self.name = name
-        self.value = value
-        self.detail = detail
-        self.bar = bar()
-    }
+    @ViewBuilder let bar: Bar
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {

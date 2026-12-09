@@ -58,11 +58,25 @@ public final class CloudSync: ObservableObject {
         }
     }
 
-    @Published public var syncsSnippets: Bool { didSet { kindChanged(syncsSnippets, oldValue, Key.snippets) { $0.snippets = [:] } } }
-    @Published public var syncsPortForwards: Bool { didSet { kindChanged(syncsPortForwards, oldValue, Key.portForwards) { $0.portForwards = [:] } } }
-    @Published public var syncsKnownHosts: Bool { didSet { kindChanged(syncsKnownHosts, oldValue, Key.knownHosts) { $0.knownHosts = [:] } } }
-    @Published public var syncsActivity: Bool { didSet { kindChanged(syncsActivity, oldValue, Key.activity) { _ in } } }
-    @Published public var syncsSettings: Bool { didSet { kindChanged(syncsSettings, oldValue, Key.settings) { $0.preferences = [:] } } }
+    @Published public var syncsSnippets: Bool {
+        didSet { kindChanged(syncsSnippets, oldValue, Key.snippets) { $0.snippets = [:] } }
+    }
+
+    @Published public var syncsPortForwards: Bool {
+        didSet { kindChanged(syncsPortForwards, oldValue, Key.portForwards) { $0.portForwards = [:] } }
+    }
+
+    @Published public var syncsKnownHosts: Bool {
+        didSet { kindChanged(syncsKnownHosts, oldValue, Key.knownHosts) { $0.knownHosts = [:] } }
+    }
+
+    @Published public var syncsActivity: Bool {
+        didSet { kindChanged(syncsActivity, oldValue, Key.activity) { _ in } }
+    }
+
+    @Published public var syncsSettings: Bool {
+        didSet { kindChanged(syncsSettings, oldValue, Key.settings) { $0.preferences = [:] } }
+    }
 
     /// The preferences in Settings that sync, handed over by the app before
     /// `start`.
@@ -86,12 +100,16 @@ public final class CloudSync: ObservableObject {
 
     /// Why sync cannot be turned on here, if it cannot.
     public var problem: String? {
-        if !TamioStore.savesChanges { return String(localized: "Tamio could not read its key from the keychain, so nothing is saved or synced.") }
+        if !TamioStore.savesChanges {
+            return String(localized: "Tamio could not read its key from the keychain, so nothing is saved or synced.")
+        }
         return transport.problem
     }
 
     /// Whether iCloud already holds data, from this or another device.
-    public var hasStoredData: Bool { transport.read() != nil }
+    public var hasStoredData: Bool {
+        transport.read() != nil
+    }
 
     public static let minimumPassphraseLength = 8
 
@@ -160,7 +178,9 @@ public final class CloudSync: ObservableObject {
             transport = CloudKeyValueTransport()
         #endif
         passphrase = store.readEncryptedDefault(from: .syncPassphrase, Secret(passphrase: ""))?.passphrase
-        if let saved = store.readEncryptedDefault(from: .syncState, SyncState()) { state = saved }
+        if let saved = store.readEncryptedDefault(from: .syncState, SyncState()) {
+            state = saved
+        }
     }
 
     /// Call once the app has launched: syncs, and from then on syncs after
@@ -232,7 +252,9 @@ public final class CloudSync: ObservableObject {
                 return
             }
         #endif
-        if adoptSharedPassphrase() { return }
+        if adoptSharedPassphrase() {
+            return
+        }
         turnOnByDefault()
         sync()
     }
@@ -261,7 +283,9 @@ public final class CloudSync: ObservableObject {
         Task { [weak self] in
             try? await Task.sleep(nanoseconds: Self.firstSyncWait)
             guard let self, !isOn, problem == nil, !defaults.bool(forKey: Key.optedOut) else { return }
-            if adoptSharedPassphrase() { return }
+            if adoptSharedPassphrase() {
+                return
+            }
             if let shared = SyncKeychain.read(), !shared.isEmpty {
                 turnOn(passphrase: shared)
             } else if hasStoredData {
@@ -284,7 +308,9 @@ public final class CloudSync: ObservableObject {
 
     /// The passphrase in use here, for the user to type on a device without
     /// iCloud Keychain.
-    public var currentPassphrase: String? { passphrase }
+    public var currentPassphrase: String? {
+        passphrase
+    }
 
     /// Turns sync on with the passphrase another device shared in iCloud
     /// Keychain, when iCloud holds data and the user has not turned sync off
@@ -401,7 +427,9 @@ public final class CloudSync: ObservableObject {
             return
         }
         running = true
-        if case .synced = status {} else { status = .syncing }
+        if case .synced = status {} else {
+            status = .syncing
+        }
 
         var input = SyncInput(
             machines: store.machineGroup.machines,
@@ -539,10 +567,14 @@ public final class CloudSync: ObservableObject {
                 else { continue }
                 preference.write(item.value)
             }
-            if !done.preferences.isEmpty { preferenceValues = readPreferences() }
+            if !done.preferences.isEmpty {
+                preferenceValues = readPreferences()
+            }
             // Another device's activity is added, not recorded: it is not
             // sent on as this device's own.
-            for entry in done.activity { AgentServer.shared.log.merge(entry) }
+            for entry in done.activity {
+                AgentServer.shared.log.merge(entry)
+            }
             state = done.state
             if let upload = done.upload {
                 do {

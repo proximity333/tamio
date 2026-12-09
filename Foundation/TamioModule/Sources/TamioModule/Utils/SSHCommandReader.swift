@@ -82,7 +82,9 @@ public extension SSHCommandReader {
     init?(quickConnect input: String) {
         var trimmed = input.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return nil }
-        if !trimmed.lowercased().hasPrefix("ssh ") { trimmed = "ssh " + trimmed }
+        if !trimmed.lowercased().hasPrefix("ssh ") {
+            trimmed = "ssh " + trimmed
+        }
         self.init(command: trimmed)
     }
 

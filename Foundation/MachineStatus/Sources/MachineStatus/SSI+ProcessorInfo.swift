@@ -90,7 +90,9 @@ public extension ServerStatus {
     /// 服务器 CPU 信息 这里全部是百分比
     struct ProcessPercentInfo: Codable, Equatable, Identifiable {
         /// Stable across refreshes: the kernel names cores cpu0…cpuN.
-        public var id: String { name }
+        public var id: String {
+            name
+        }
 
         public var name: String
 

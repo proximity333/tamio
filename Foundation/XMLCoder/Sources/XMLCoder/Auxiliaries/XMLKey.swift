@@ -10,18 +10,18 @@ import Foundation
 
 /// Shared Key Types
 struct XMLKey: CodingKey {
-    public let stringValue: String
-    public let intValue: Int?
+    let stringValue: String
+    let intValue: Int?
 
-    public init?(stringValue: String) {
+    init?(stringValue: String) {
         self.init(key: stringValue)
     }
 
-    public init?(intValue: Int) {
+    init?(intValue: Int) {
         self.init(index: intValue)
     }
 
-    public init(stringValue: String, intValue: Int?) {
+    init(stringValue: String, intValue: Int?) {
         self.stringValue = stringValue
         self.intValue = intValue
     }

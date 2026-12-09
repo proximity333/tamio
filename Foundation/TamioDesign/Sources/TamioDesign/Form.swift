@@ -56,18 +56,16 @@ public struct RXFormRow<Control: View>: View {
         self.control = control()
     }
 
-
     @_disfavoredOverload
-    public init<S: StringProtocol>(_ title: S, description: LocalizedStringKey? = nil, alignTop: Bool = false, @ViewBuilder control: () -> Control) {
+    public init(_ title: some StringProtocol, description: LocalizedStringKey? = nil, alignTop: Bool = false, @ViewBuilder control: () -> Control) {
         self.title = Text(verbatim: String(title))
         self.description = description.map { HelpText($0) }
         self.alignTop = alignTop
         self.control = control()
     }
 
-
     init(titleText: Text, description: HelpText?, alignTop: Bool = false, @ViewBuilder control: () -> Control) {
-        self.title = titleText
+        title = titleText
         self.description = description
         self.alignTop = alignTop
         self.control = control()
@@ -195,9 +193,8 @@ public struct SwitchRow: View {
         _isOn = isOn
     }
 
-
     @_disfavoredOverload
-    public init<S: StringProtocol>(_ title: S, description: LocalizedStringKey? = nil, isOn: Binding<Bool>) {
+    public init(_ title: some StringProtocol, description: LocalizedStringKey? = nil, isOn: Binding<Bool>) {
         self.title = Text(verbatim: String(title))
         self.description = description.map { HelpText($0) }
         _isOn = isOn
@@ -209,9 +206,9 @@ public struct SwitchRow: View {
                 .labelsHidden()
                 .rxSwitchToggle()
                 .tint(.rxAccent)
-                #if os(macOS) || targetEnvironment(macCatalyst)
+            #if os(macOS) || targetEnvironment(macCatalyst)
                 .controlSize(.small)
-                #endif
+            #endif
         }
     }
 }
@@ -236,7 +233,9 @@ public struct RXSlider: View {
         self.unit = unit
     }
 
-    private var current: Double { draft ?? value }
+    private var current: Double {
+        draft ?? value
+    }
 
     /// Decimals shown in the field: as many as the step needs.
     private var decimals: Int {
@@ -270,7 +269,9 @@ public struct RXSlider: View {
             .trimmingCharacters(in: CharacterSet(charactersIn: unit ?? "").union(.whitespaces))
         if let typed = Double(cleaned) {
             let next = clamp(typed)
-            if next != value { value = next }
+            if next != value {
+                value = next
+            }
             text = format(next)
         } else {
             text = format(value)
@@ -284,14 +285,16 @@ public struct RXSlider: View {
                 in: range
             ) { editing in
                 guard !editing, let draft else { return }
-                if draft != value { value = draft }
+                if draft != value {
+                    value = draft
+                }
                 self.draft = nil
             }
             .labelsHidden()
             .tint(.rxAccent)
             .frame(width: 180)
             #if os(macOS) || targetEnvironment(macCatalyst)
-            .controlSize(.small)
+                .controlSize(.small)
             #endif
             TextField("Value", text: $text)
                 .labelsHidden()
@@ -302,7 +305,9 @@ public struct RXSlider: View {
                 .focused($fieldFocused)
                 .onSubmit(commitText)
                 .onChange(of: fieldFocused) { focused in
-                    if !focused { commitText() }
+                    if !focused {
+                        commitText()
+                    }
                 }
             if let unit {
                 Text(LocalizedStringKey(unit))
@@ -312,7 +317,9 @@ public struct RXSlider: View {
         }
         .onAppear { text = format(value) }
         .onChange(of: value) { newValue in
-            if !fieldFocused { text = format(newValue) }
+            if !fieldFocused {
+                text = format(newValue)
+            }
         }
     }
 }
@@ -338,7 +345,7 @@ public struct NumberFieldRow: View {
     }
 
     @_disfavoredOverload
-    public init<S: StringProtocol>(_ title: S, description: LocalizedStringKey? = nil, value: Binding<Int>, in range: ClosedRange<Int>, unit: LocalizedStringKey? = nil) {
+    public init(_ title: some StringProtocol, description: LocalizedStringKey? = nil, value: Binding<Int>, in range: ClosedRange<Int>, unit: LocalizedStringKey? = nil) {
         self.title = Text(verbatim: String(title))
         self.description = description.map { HelpText($0) }
         _value = value
@@ -350,7 +357,9 @@ public struct NumberFieldRow: View {
         let cleaned = text.trimmingCharacters(in: .whitespaces)
         if let typed = Int(cleaned) {
             let next = min(range.upperBound, max(range.lowerBound, typed))
-            if next != value { value = next }
+            if next != value {
+                value = next
+            }
             text = String(next)
         } else {
             text = String(value)
@@ -367,7 +376,9 @@ public struct NumberFieldRow: View {
                     .focused($fieldFocused)
                     .onSubmit(commitText)
                     .onChange(of: fieldFocused) { focused in
-                        if !focused { commitText() }
+                        if !focused {
+                            commitText()
+                        }
                     }
                 Stepper(value: $value, in: range) { title }
                     .labelsHidden()
@@ -380,7 +391,9 @@ public struct NumberFieldRow: View {
         }
         .onAppear { text = String(value) }
         .onChange(of: value) { newValue in
-            if !fieldFocused { text = String(newValue) }
+            if !fieldFocused {
+                text = String(newValue)
+            }
         }
     }
 }
@@ -398,7 +411,7 @@ public struct SectionTitle<Trailing: View>: View {
     }
 
     @_disfavoredOverload
-    public init<S: StringProtocol>(_ title: S, count: Int? = nil, @ViewBuilder trailing: () -> Trailing) {
+    public init(_ title: some StringProtocol, count: Int? = nil, @ViewBuilder trailing: () -> Trailing) {
         self.title = Text(verbatim: String(title))
         self.count = count
         self.trailing = trailing()
@@ -425,7 +438,7 @@ public extension SectionTitle where Trailing == EmptyView {
     }
 
     @_disfavoredOverload
-    init<S: StringProtocol>(_ title: S, count: Int? = nil) {
+    init(_ title: some StringProtocol, count: Int? = nil) {
         self.init(title, count: count) { EmptyView() }
     }
 }

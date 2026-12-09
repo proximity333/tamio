@@ -60,7 +60,9 @@ public struct ValueText: View {
 
 public struct BytesText: View {
     let bytes: Double
-    public init(_ bytes: Double) { self.bytes = bytes }
+    public init(_ bytes: Double) {
+        self.bytes = bytes
+    }
 
     public var body: some View {
         let pair = RXFormat.bytes(bytes)

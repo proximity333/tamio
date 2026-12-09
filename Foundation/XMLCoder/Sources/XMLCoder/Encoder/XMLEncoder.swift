@@ -208,10 +208,9 @@ open class XMLEncoder {
                 searchRange = lowerCaseRange.upperBound ..< searchRange.upperBound
             }
             words.append(wordStart ..< searchRange.upperBound)
-            let result = words.map { range in
+            return words.map { range in
                 stringKey[range].lowercased()
             }.joined(separator: separator)
-            return result
         }
 
         static func _convertToCapitalized(_ stringKey: String) -> String {
@@ -245,13 +244,13 @@ open class XMLEncoder {
             forType codableType: Encodable.Type,
             with encoder: Encoder
         ) -> ((CodingKey) -> NodeEncoding?) {
-            return encoderClosure(codableType, encoder)
+            encoderClosure(codableType, encoder)
         }
 
         var encoderClosure: XMLEncodingClosure {
             switch self {
-            case .deferredToEncoder: return NodeEncodingStrategy.defaultEncoder
-            case let .custom(closure): return closure
+            case .deferredToEncoder: NodeEncodingStrategy.defaultEncoder
+            case let .custom(closure): closure
             }
         }
 
@@ -411,7 +410,7 @@ open class XMLEncoder {
     // MARK: - TopLevelEncoder
 
     #if canImport(Combine) || canImport(OpenCombine)
-        open func encode<T>(_ value: T) throws -> Data where T: Encodable {
+        open func encode(_ value: some Encodable) throws -> Data {
             try encode(value, withRootKey: nil, rootAttributes: nil, header: nil)
         }
     #endif
@@ -421,19 +420,19 @@ private extension String {
     func convert(for encodingStrategy: XMLEncoder.KeyEncodingStrategy) -> String {
         switch encodingStrategy {
         case .useDefaultKeys:
-            return self
+            self
         case .convertToSnakeCase:
-            return XMLEncoder.KeyEncodingStrategy._convertToSnakeCase(self)
+            XMLEncoder.KeyEncodingStrategy._convertToSnakeCase(self)
         case .convertToKebabCase:
-            return XMLEncoder.KeyEncodingStrategy._convertToKebabCase(self)
+            XMLEncoder.KeyEncodingStrategy._convertToKebabCase(self)
         case .custom:
-            return self
+            self
         case .capitalized:
-            return XMLEncoder.KeyEncodingStrategy._convertToCapitalized(self)
+            XMLEncoder.KeyEncodingStrategy._convertToCapitalized(self)
         case .uppercased:
-            return XMLEncoder.KeyEncodingStrategy._convertToUppercased(self)
+            XMLEncoder.KeyEncodingStrategy._convertToUppercased(self)
         case .lowercased:
-            return XMLEncoder.KeyEncodingStrategy._convertToLowercased(self)
+            XMLEncoder.KeyEncodingStrategy._convertToLowercased(self)
         }
     }
 }

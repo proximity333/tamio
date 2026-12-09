@@ -1,5 +1,5 @@
 //
-//  ServerInfo.swift
+//  ServerStatusInfo.swift
 //  Tamio
 //
 //  Created by Lakr Aream on 2022/2/12.
@@ -96,10 +96,12 @@ public class ServerStatus: ObservableObject, Equatable {
         }
         let net = "\(darwin) /usr/sbin/netstat -ibn; else /bin/cat /proc/net/dev; fi"
         let disk = "\(linux) /bin/cat /proc/diskstats 2>/dev/null; fi"
-        var sections: [(String, String)] = [("platform", "echo \"$TAMIO_KERNEL\"")]
+        var sections = [("platform", "echo \"$TAMIO_KERNEL\"")]
         if !sampled {
             sections += [("cpu-a", cpu), ("net-a", net)]
-            if scope == .full { sections.append(("disk-a", disk)) }
+            if scope == .full {
+                sections.append(("disk-a", disk))
+            }
         }
         // top's first sample is the average since boot; the second is live.
         sections += [
@@ -109,7 +111,9 @@ public class ServerStatus: ObservableObject, Equatable {
             sections.append(("wait", "\(linux) /bin/sleep 1; fi"))
         }
         sections += [("cpu-b", cpu)]
-        if scope == .full { sections.append(("disk-b", disk)) }
+        if scope == .full {
+            sections.append(("disk-b", disk))
+        }
         sections += [
             ("net-b", net),
             ("mem", "\(darwin) /usr/sbin/sysctl hw.memsize hw.pagesize vm.swapusage; /usr/bin/vm_stat; else /bin/cat /proc/meminfo; fi"),
@@ -171,8 +175,8 @@ public class ServerStatus: ObservableObject, Equatable {
     /// Each interface's first IPv4 address; Linux only.
     public var addresses: [String: String] = [:]
 
-    // not all server have gpu, bro
-    public var graphics: GraphicsInfo? = nil
+    /// not all server have gpu, bro
+    public var graphics: GraphicsInfo?
 
     public static func == (lhs: ServerStatus, rhs: ServerStatus) -> Bool {
         lhs.processor == rhs.processor &&
@@ -288,7 +292,9 @@ public class ServerStatus: ObservableObject, Equatable {
             let hostname = (sections["hostname"] ?? "").replacingOccurrences(of: "\n", with: "")
             let releasePayload = (sections["os-release"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             staticsLock.lock()
-            if !hostname.isEmpty { sessionHostname = hostname }
+            if !hostname.isEmpty {
+                sessionHostname = hostname
+            }
             if !releasePayload.isEmpty {
                 sessionReleaseName = isDarwin
                     ? ProcParsers.parseDarwinReleaseName(releasePayload)

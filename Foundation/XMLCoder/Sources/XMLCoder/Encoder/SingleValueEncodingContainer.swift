@@ -96,7 +96,7 @@ extension XMLEncoderImplementation: SingleValueEncodingContainer {
         try storage.push(container: box(value))
     }
 
-    public func encode<T: Encodable>(_ value: T) throws {
+    public func encode(_ value: some Encodable) throws {
         assertCanEncodeNewValue()
         try storage.push(container: box(value))
     }

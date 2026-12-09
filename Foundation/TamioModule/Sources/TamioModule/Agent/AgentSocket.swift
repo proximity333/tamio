@@ -69,14 +69,18 @@ public final class AgentSocket: @unchecked Sendable {
             close(fd)
             unlink(Self.path)
         }
-        for client in open { shutdown(client, SHUT_RDWR); close(client) }
+        for client in open {
+            shutdown(client, SHUT_RDWR); close(client)
+        }
     }
 
     private func acceptLoop(_ fd: Int32) {
         while true {
             let client = accept(fd, nil, nil)
             if client < 0 {
-                if errno == EINTR { continue }
+                if errno == EINTR {
+                    continue
+                }
                 return
             }
             // Only this user's processes; root and other users are turned away.
@@ -107,7 +111,9 @@ public final class AgentSocket: @unchecked Sendable {
         }
         while true {
             let count = read(client, &buffer, buffer.count)
-            if count <= 0 { return }
+            if count <= 0 {
+                return
+            }
             pending.append(buffer, count: count)
             while let newline = pending.firstIndex(of: 0x0A) {
                 let line = String(decoding: pending[pending.startIndex ..< newline], as: UTF8.self)
@@ -122,7 +128,9 @@ public final class AgentSocket: @unchecked Sendable {
                         var offset = 0
                         while offset < raw.count {
                             let written = write(client, raw.baseAddress!.advanced(by: offset), raw.count - offset)
-                            if written <= 0 { return }
+                            if written <= 0 {
+                                return
+                            }
                             offset += written
                         }
                     }

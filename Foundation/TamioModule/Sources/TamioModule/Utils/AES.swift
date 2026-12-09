@@ -76,7 +76,7 @@ public struct AES: Sendable {
                        kCFAllocatorDefault,
                        0
                    )
-                   .takeUnretainedValue() as? String
+                   .takeRetainedValue() as? String
                )
             {
                 keyBuilder = serialNumber
@@ -131,7 +131,9 @@ public struct AES: Sendable {
             .comment("Tamio requires a master crypto key to access your encrypted data on disk and protects your accounts")
 
         func stored() throws -> String? {
-            if let master = try keychain.getString(masterKeyID), master.count > 2 { return master }
+            if let master = try keychain.getString(masterKeyID), master.count > 2 {
+                return master
+            }
             return nil
         }
         func store(_ new: String) -> Bool {
@@ -159,7 +161,9 @@ public struct AES: Sendable {
                 debugPrint("AES: keychain access failed: \(error.localizedDescription)")
             }
         }
-        if let key { return makeEngine(key: key) }
+        if let key {
+            return makeEngine(key: key)
+        }
 
         // The key of an earlier build, kept where this one cannot look.
         if let legacy = legacyKeyStore {
@@ -167,7 +171,9 @@ public struct AES: Sendable {
             case let .found(master) where master.count > 2:
                 // Copied so later launches need not ask for it again. If the
                 // copy fails the key is still good, and is fetched again.
-                if !readFailed { _ = store(master) }
+                if !readFailed {
+                    _ = store(master)
+                }
                 return makeEngine(key: master)
             case .unavailable:
                 // A key exists and was not handed over. Making a new one
@@ -207,7 +213,7 @@ public struct AES: Sendable {
     /// - Parameters:
     ///   - initKey: 要求足够长 大于或等于 32
     ///   - initIV: 要求足够长 大于或等于 16
-    internal init?(key initKey: String, iv initIV: String) {
+    init?(key initKey: String, iv initIV: String) {
         // 初始化密钥 核查长度要求
         if initKey.count < kCCKeySizeAES128 || initIV.count < kCCBlockSizeAES128 {
             return nil
@@ -257,14 +263,22 @@ public struct AES: Sendable {
     public func decrypt(data: Data) -> Data? {
         if data.starts(with: Self.currentFormatPrefix) {
             // GCM refuses a wrong key on its own, so the new key goes first.
-            if let plain = open(data: data) { return plain }
-            if let plain = fallbackOpen(data: data) { return plain }
+            if let plain = open(data: data) {
+                return plain
+            }
+            if let plain = fallbackOpen(data: data) {
+                return plain
+            }
         } else {
             // CBC has no integrity: a wrong key still "decrypts" when the
             // last byte happens to pad out. What DEBUG builds stored in this
             // format is under the constant key, so that one goes first.
-            if let plain = fallbackOpen(data: data) { return plain }
-            if let plain = open(data: data) { return plain }
+            if let plain = fallbackOpen(data: data) {
+                return plain
+            }
+            if let plain = open(data: data) {
+                return plain
+            }
         }
         debugPrint("Error: Failed to decrypt data.")
         return nil

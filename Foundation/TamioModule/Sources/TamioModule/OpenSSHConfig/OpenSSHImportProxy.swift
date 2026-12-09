@@ -9,15 +9,23 @@ enum OpenSSHImportProxy {
         guard !jumps.isEmpty, jumps.count <= 32, safeHost(host), !source.contains("\0") else {
             throw OpenSSHImportError(String(localized: "The proxy jump cannot be represented safely."))
         }
-        for jump in jumps { try validateJump(jump) }
+        for jump in jumps {
+            try validateJump(jump)
+        }
         let destination = host.contains(":") && !host.hasPrefix("[") ? "[\(host)]:\(port)" : "\(host):\(port)"
         var arguments = ["/usr/bin/ssh", "-F", source, "-W", destination]
-        if jumps.count > 1 { arguments += ["-J", jumps.dropLast().joined(separator: ",")] }
+        if jumps.count > 1 {
+            arguments += ["-J", jumps.dropLast().joined(separator: ",")]
+        }
         // -l and -p are explicit so IPv6 and a jump user's name never become
         // ambiguous positional syntax. -- protects the final destination.
         let last = try parseJump(jumps[jumps.count - 1])
-        if let user = last.user { arguments += ["-l", user] }
-        if let port = last.port { arguments += ["-p", port] }
+        if let user = last.user {
+            arguments += ["-l", user]
+        }
+        if let port = last.port {
+            arguments += ["-p", port]
+        }
         arguments += ["--", last.host]
         return arguments.map(quote).joined(separator: " ").replacingOccurrences(of: "%", with: "%%")
     }
@@ -46,11 +54,15 @@ enum OpenSSHImportProxy {
         "'" + value.replacingOccurrences(of: "'", with: "'\\''") + "'"
     }
 
-    private static func validateJump(_ value: String) throws { _ = try parseJump(value) }
+    private static func validateJump(_ value: String) throws {
+        _ = try parseJump(value)
+    }
 
     private static func parseJump(_ value: String) throws -> (user: String?, host: String, port: String?) {
-        func invalid() -> OpenSSHImportError { OpenSSHImportError(String(localized: "The proxy jump has an unsupported host, user or port.")) }
-        guard !value.isEmpty, !value.contains(where: { $0.isWhitespace }), !value.contains("%") else { throw invalid() }
+        func invalid() -> OpenSSHImportError {
+            OpenSSHImportError(String(localized: "The proxy jump has an unsupported host, user or port."))
+        }
+        guard !value.isEmpty, !value.contains(where: \.isWhitespace), !value.contains("%") else { throw invalid() }
         let userParts = value.split(separator: "@", omittingEmptySubsequences: false)
         guard userParts.count <= 2 else { throw invalid() }
         let user = userParts.count == 2 ? String(userParts[0]) : nil
@@ -64,7 +76,7 @@ enum OpenSSHImportProxy {
         var port: String?
         if address.hasPrefix("[") {
             guard let end = address.firstIndex(of: "]") else { throw invalid() }
-            host = String(address[address.index(after: address.startIndex)..<end])
+            host = String(address[address.index(after: address.startIndex) ..< end])
             guard host.contains(":"), !host.contains("["), !host.contains("]") else { throw invalid() }
             let suffix = address[address.index(after: end)...]
             if !suffix.isEmpty {
@@ -75,7 +87,9 @@ enum OpenSSHImportProxy {
             let parts = address.split(separator: ":", omittingEmptySubsequences: false)
             guard parts.count <= 2 else { throw invalid() }
             host = String(parts[0])
-            if parts.count == 2 { port = String(parts[1]) }
+            if parts.count == 2 {
+                port = String(parts[1])
+            }
         }
         guard safeHost(host), !host.contains("["), !host.contains("]") else { throw invalid() }
         if let port {

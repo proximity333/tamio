@@ -126,7 +126,7 @@ struct XMLCoderElement: Equatable {
         formatting: XMLEncoder.OutputFormatting,
         indentation: XMLEncoder.PrettyPrintIndentation
     ) -> String {
-        if let header = header, let headerXML = header.toXML() {
+        if let header, let headerXML = header.toXML() {
             return headerXML + _toXMLString(escapedCharacters, formatting, indentation)
         }
         return _toXMLString(escapedCharacters, formatting, indentation)
@@ -265,14 +265,13 @@ struct XMLCoderElement: Equatable {
         _ indentation: XMLEncoder.PrettyPrintIndentation
     ) -> String {
         let prettyPrinted = formatting.contains(.prettyPrinted)
-        let prefix: String
-        switch indentation {
+        let prefix = switch indentation {
         case let .spaces(count) where prettyPrinted:
-            prefix = String(repeating: " ", count: level * count)
+            String(repeating: " ", count: level * count)
         case let .tabs(count) where prettyPrinted:
-            prefix = String(repeating: "\t", count: level * count)
+            String(repeating: "\t", count: level * count)
         default:
-            prefix = ""
+            ""
         }
         var string = prefix
 
@@ -288,7 +287,9 @@ struct XMLCoderElement: Equatable {
             }
             formatXMLElements(escapedCharacters, formatting, indentation, &string, level, prettyPrintElements)
 
-            if prettyPrintElements { string += prefix }
+            if prettyPrintElements {
+                string += prefix
+            }
             if !key.isEmpty {
                 string += "</\(key)>"
             }

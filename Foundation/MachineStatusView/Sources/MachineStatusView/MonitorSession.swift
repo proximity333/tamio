@@ -33,7 +33,9 @@ public struct MonitorHistory: Equatable {
 
     private static func push(_ value: Double, to list: inout [Double]) {
         list.append(value.isFinite ? value : 0)
-        if list.count > capacity { list.removeFirst(list.count - capacity) }
+        if list.count > capacity {
+            list.removeFirst(list.count - capacity)
+        }
     }
 }
 
@@ -62,7 +64,9 @@ public extension ServerStatus {
 
     /// CPUs: the reported count, else the per-core rows, else one.
     var cores: Int {
-        if cpuCount > 0 { return cpuCount }
+        if cpuCount > 0 {
+            return cpuCount
+        }
         return max(1, processor.cores.count)
     }
 
@@ -91,10 +95,13 @@ public final class MonitorSession: ObservableObject, Identifiable, Equatable {
     @Published public private(set) var phase: Phase = .connecting {
         didSet {
             #if DEBUG
-                if phase != oldValue { Self.trace("\(machine.name) phase \(phase)") }
+                if phase != oldValue {
+                    Self.trace("\(machine.name) phase \(phase)")
+                }
             #endif
         }
     }
+
     @Published public private(set) var history = MonitorHistory()
     @Published public private(set) var lastUpdate: Date?
     @Published public private(set) var isRefreshing = false
@@ -167,7 +174,7 @@ public final class MonitorSession: ObservableObject, Identifiable, Equatable {
                                   runningProcs: 3, totalProcs: 412, load1: 0.82, load5: 0.64, load15: 0.51)
             status.network = .init(elements: [
                 .init(device: "eth0", rxBytesPerSec: 2_400_000, txBytesPerSec: 640_000),
-                .init(device: "docker0", rxBytesPerSec: 81_000, txBytesPerSec: 96_000),
+                .init(device: "docker0", rxBytesPerSec: 81000, txBytesPerSec: 96000),
             ])
             status.fileSystem = .init(elements: [
                 .init(mountPoint: "/", size: "98G", used: "41G", free: "52G", percent: 44),
@@ -176,8 +183,8 @@ public final class MonitorSession: ObservableObject, Identifiable, Equatable {
             phase = .connected
             for step in 0 ..< 40 {
                 status.network = .init(elements: [
-                    .init(device: "eth0", rxBytesPerSec: 1_600_000 + (step % 7) * 260_000, txBytesPerSec: 400_000 + (step % 5) * 90_000),
-                    .init(device: "docker0", rxBytesPerSec: 81_000, txBytesPerSec: 96_000),
+                    .init(device: "eth0", rxBytesPerSec: 1_600_000 + (step % 7) * 260_000, txBytesPerSec: 400_000 + (step % 5) * 90000),
+                    .init(device: "docker0", rxBytesPerSec: 81000, txBytesPerSec: 96000),
                 ])
                 history.record(status)
             }
@@ -196,18 +203,24 @@ public final class MonitorSession: ObservableObject, Identifiable, Equatable {
 
     private func updateLoop() async {
         var failures = 0
-        /// Rounds in a row that read nothing; a server that never answers
-        /// is not reconnected every second.
+        // Rounds in a row that read nothing; a server that never answers
+        // is not reconnected every second.
         var emptyRounds = 0
         while !Task.isCancelled {
             if !(shell.isConnected && shell.isAuthenticated) {
                 // Statics belong to the connection; a reconnect may land on
                 // a reimaged or different host.
                 status.resetSessionStatics()
-                onMainThread { if self.phase != .connected { self.phase = .connecting } }
+                onMainThread {
+                    if self.phase != .connected {
+                        self.phase = .connecting
+                    }
+                }
                 await blocking { self.connectAndAuthenticate() }
             }
-            if Task.isCancelled { break }
+            if Task.isCancelled {
+                break
+            }
             if shell.isConnected, shell.isAuthenticated {
                 failures = 0
                 onMainThread {
@@ -333,7 +346,7 @@ public final class MonitorCenter: ObservableObject {
 
         public var errorDescription: String? {
             switch self {
-            case .malformedMachine: return String(localized: "This server's details could not be read.")
+            case .malformedMachine: String(localized: "This server's details could not be read.")
             }
         }
     }
@@ -349,7 +362,9 @@ public final class MonitorCenter: ObservableObject {
     /// Returns the running monitor for the server, or starts one.
     @discardableResult
     public func begin(for machineID: RDMachine.ID) throws -> MonitorSession {
-        if let existing = session(for: machineID) { return existing }
+        if let existing = session(for: machineID) {
+            return existing
+        }
         let machine = TamioStore.shared.machineGroup[machineID]
         guard machine.isNotPlaceholder() else { throw BeginError.malformedMachine }
         let session = MonitorSession(machine: machine, identity: TamioStore.shared.associatedIdentity(for: machine))
@@ -364,13 +379,26 @@ public final class MonitorCenter: ObservableObject {
         session.shutdown()
     }
 
+    #if DEBUG
+        @discardableResult
+        public func installPreview(for machine: RDMachine) -> MonitorSession {
+            if let existing = session(for: machine.id) {
+                return existing
+            }
+            let preview = MonitorSession.preview(machine: machine)
+            sessions.append(preview)
+            return preview
+        }
+    #endif
+
     public func closeAll() {
         guard !sessions.isEmpty else { return }
         let open = sessions
         sessions = []
-        for session in open { session.shutdown() }
+        for session in open {
+            session.shutdown()
+        }
     }
-
 }
 
 /// Published state changes on the main thread only and the shell is used on

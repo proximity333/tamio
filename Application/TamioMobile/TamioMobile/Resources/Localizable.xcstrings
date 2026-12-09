@@ -474,6 +474,22 @@
         }
       }
     },
+    "%@ — type it on your other devices.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — type it on your other devices."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — 请在你的其它设备上输入。"
+          }
+        }
+      }
+    },
     "%@ → %@": {
       "shouldTranslate": false
     },
@@ -1202,6 +1218,22 @@
         }
       }
     },
+    "Active terminals, monitors, and file transfers will be stopped.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active terminals, monitors, and file transfers will be stopped."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在运行的终端、监控和文件传输将被停止。"
+          }
+        }
+      }
+    },
     "Activity": {
       "localizations": {
         "en": {
@@ -1916,6 +1948,22 @@
         }
       }
     },
+    "Automatic upload": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic upload"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动上传"
+          }
+        }
+      }
+    },
     "Available Identities": {
       "localizations": {
         "zh-Hans": {
@@ -2212,6 +2260,22 @@
         }
       }
     },
+    "Change": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改"
+          }
+        }
+      }
+    },
     "Change server %@": {
       "localizations": {
         "en": {
@@ -2240,6 +2304,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "更改代码片段 %@"
+          }
+        }
+      }
+    },
+    "Change the Passphrase": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the Passphrase"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改口令"
           }
         }
       }
@@ -2320,6 +2400,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "测试连接、保存并打开终端 (↩)"
+          }
+        }
+      }
+    },
+    "Checking the server…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking the server…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查服务器…"
           }
         }
       }
@@ -2458,6 +2554,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择密钥，或点击“新建密钥…”添加"
+          }
+        }
+      }
+    },
+    "Choose a passphrase to encrypt what is stored.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a passphrase to encrypt what is stored."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请设置一个用于加密存储内容的口令。"
+          }
+        }
+      }
+    },
+    "Choose a passphrase. It is the only key to what is on the server, and cannot be recovered if you forget it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a passphrase. It is the only key to what is on the server, and cannot be recovered if you forget it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请设置口令。它是打开服务器内容的唯一钥匙，忘记后无法找回。"
           }
         }
       }
@@ -2802,6 +2930,22 @@
         }
       }
     },
+    "Close all %lld open sessions?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close all %lld open sessions?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭全部 %lld 个会话？"
+          }
+        }
+      }
+    },
     "Close everything open on %@?": {
       "localizations": {
         "en": {
@@ -2998,6 +3142,22 @@
         }
       }
     },
+    "Connected. The server answered.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected. The server answered."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接成功，服务器已响应。"
+          }
+        }
+      }
+    },
     "Connecting": {
       "localizations": {
         "en": {
@@ -3042,6 +3202,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在连接…"
+          }
+        }
+      }
+    },
+    "Connection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接"
           }
         }
       }
@@ -3122,6 +3298,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "继续"
+          }
+        }
+      }
+    },
+    "Contributors": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contributors"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "贡献者"
           }
         }
       }
@@ -3488,6 +3680,22 @@
         }
       }
     },
+    "Could not reach the server: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not reach the server: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接服务器：%@"
+          }
+        }
+      }
+    },
     "Could not read SSH configuration file %@.": {
       "localizations": {
         "en": {
@@ -3548,6 +3756,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法以 %@ 身份登录。"
+          }
+        }
+      }
+    },
+    "Could not start talking to the SSH agent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not start talking to the SSH agent."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法与 SSH 代理建立通信。"
           }
         }
       }
@@ -3748,6 +3972,22 @@
         }
       }
     },
+    "Data on the server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data on the server"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器上的数据"
+          }
+        }
+      }
+    },
     "Date Modified": {
       "localizations": {
         "en": {
@@ -3844,6 +4084,22 @@
         }
       }
     },
+    "Delete (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete (%lld)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除 (%lld)"
+          }
+        }
+      }
+    },
     "Delete Completed": {
       "localizations": {
         "en": {
@@ -3906,6 +4162,38 @@
         }
       }
     },
+    "Delete the encrypted file and stop automatic upload.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the encrypted file and stop automatic upload."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除加密文件并停止自动上传。"
+          }
+        }
+      }
+    },
+    "Delete the encrypted file and stop syncing here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the encrypted file and stop syncing here."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除加密文件并停止在此设备上同步。"
+          }
+        }
+      }
+    },
     "Delete the forward on port %lld?": {
       "localizations": {
         "en": {
@@ -3950,6 +4238,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "要删除 Tamio 保存在 iCloud 中的数据吗？"
+          }
+        }
+      }
+    },
+    "Delete what Tamio keeps on the server?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete what Tamio keeps on the server?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除 Tamio 在服务器上保存的内容？"
           }
         }
       }
@@ -4314,6 +4618,22 @@
         }
       }
     },
+    "Download from the server?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download from the server?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从服务器下载？"
+          }
+        }
+      }
+    },
     "Download updates automatically": {
       "localizations": {
         "en": {
@@ -4588,6 +4908,22 @@
         }
       }
     },
+    "Encryption passphrase": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encryption passphrase"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加密口令"
+          }
+        }
+      }
+    },
     "End User License Agreement": {
       "localizations": {
         "en": {
@@ -4652,6 +4988,166 @@
         }
       }
     },
+    "Enter a valid WebDAV address.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a valid WebDAV address."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入有效的 WebDAV 地址。"
+          }
+        }
+      }
+    },
+    "Enter a valid file path.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a valid file path."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入有效的文件路径。"
+          }
+        }
+      }
+    },
+    "Enter a valid https:// address to the file.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a valid https:// address to the file."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入有效的 https:// 文件地址。"
+          }
+        }
+      }
+    },
+    "Enter both your WebDAV user name and password, or neither.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter both your WebDAV user name and password, or neither."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请同时填写 WebDAV 用户名和密码，或两者都留空。"
+          }
+        }
+      }
+    },
+    "Enter the WebDAV server's address.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the WebDAV server's address."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入 WebDAV 服务器地址。"
+          }
+        }
+      }
+    },
+    "Enter the address of the file on your WebDAV server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the address of the file on your WebDAV server."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入 WebDAV 服务器上该文件的地址。"
+          }
+        }
+      }
+    },
+    "Enter the file's address, not its folder's.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the file's address, not its folder's."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请填写文件的地址，而不是文件夹的地址。"
+          }
+        }
+      }
+    },
+    "Enter the file's path on the server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the file's path on the server."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入文件在服务器上的路径。"
+          }
+        }
+      }
+    },
+    "Enter the user name and password in their own fields, not in the address.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the user name and password in their own fields, not in the address."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在各自的输入框中填写用户名和密码，不要写进地址。"
+          }
+        }
+      }
+    },
+    "Enter…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入…"
+          }
+        }
+      }
+    },
     "Equivalent command": {
       "localizations": {
         "en": {
@@ -4680,6 +5176,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "发生错误"
+          }
+        }
+      }
+    },
+    "Every": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每"
           }
         }
       }
@@ -4956,6 +5468,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "风扇 %@"
+          }
+        }
+      }
+    },
+    "File": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件"
           }
         }
       }
@@ -5700,6 +6228,22 @@
         }
       }
     },
+    "How often automatic upload runs.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How often automatic upload runs."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动上传的运行间隔。"
+          }
+        }
+      }
+    },
     "How often servers and open monitors are read.": {
       "localizations": {
         "en": {
@@ -6172,6 +6716,38 @@
         }
       }
     },
+    "It encrypts your servers, identities, passwords and private keys before they leave this device. If this file already exists on your other devices, enter the passphrase they use; otherwise choose one. It cannot be recovered if you forget it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It encrypts your servers, identities, passwords and private keys before they leave this device. If this file already exists on your other devices, enter the passphrase they use; otherwise choose one. It cannot be recovered if you forget it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它会在你的服务器、身份、密码和私钥离开此设备前进行加密。如果这个文件已存在于你的其他设备上，请输入它们使用的口令；否则请设置一个。忘记后无法找回。"
+          }
+        }
+      }
+    },
+    "It encrypts your servers, identities, passwords and private keys before they leave this device. Type the same one on your other devices. It cannot be recovered if you forget it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It encrypts your servers, identities, passwords and private keys before they leave this device. Type the same one on your other devices. It cannot be recovered if you forget it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它会在你的服务器、身份、密码和私钥离开此设备前进行加密。请在其他设备上输入同一个密码短语。忘记后无法找回。"
+          }
+        }
+      }
+    },
     "It is cleared on this Mac only; with iCloud sync, other Macs keep theirs.": {
       "localizations": {
         "en": {
@@ -6184,6 +6760,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "仅清除此 Mac 上的记录；若开启 iCloud 同步，其他 Mac 仍保留各自记录。"
+          }
+        }
+      }
+    },
+    "It opens the file on the server. Use the same one on your other devices.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It opens the file on the server. Use the same one on your other devices."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于打开服务器上的文件。请在其他设备上使用同一个口令。"
           }
         }
       }
@@ -6216,6 +6808,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "其密码和密钥将从 Tamio 中移除。"
+          }
+        }
+      }
+    },
+    "Kept encrypted on this device with Tamio's key; without it, enter the password again after Tamio restarts.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kept encrypted on this device with Tamio's key; without it, enter the password again after Tamio restarts."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Tamio 的密钥加密保存在此设备上；关闭后，Tamio 重启时需要重新输入密码。"
+          }
+        }
+      }
+    },
+    "Kept encrypted on this device, and sent only to the server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kept encrypted on this device, and sent only to the server."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在此设备上加密保存，仅发送到该服务器。"
+          }
+        }
+      }
+    },
+    "Kept encrypted on this device. Sent to the server over https://; a local http:// address sends it unencrypted.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kept encrypted on this device. Sent to the server over https://; a local http:// address sends it unencrypted."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在此设备上加密保存。通过 https:// 发送到服务器；本地 http:// 地址会以未加密方式发送。"
           }
         }
       }
@@ -6488,6 +7128,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "上次检查时间：%@。"
+          }
+        }
+      }
+    },
+    "Last successful sync": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last successful sync"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次成功同步"
           }
         }
       }
@@ -7643,6 +8299,22 @@
         }
       }
     },
+    "No SSH agent answers at %@. Is it running?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No SSH agent answers at %@. Is it running?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 上没有 SSH 代理响应。它在运行吗？"
+          }
+        }
+      }
+    },
     "No SSH agent answers at SSH_AUTH_SOCK. Is one running?": {
       "localizations": {
         "en": {
@@ -8483,6 +9155,22 @@
         }
       }
     },
+    "Open Terminal (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Terminal (%lld)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开终端 (%lld)"
+          }
+        }
+      }
+    },
     "Open Terminal Here": {
       "localizations": {
         "en": {
@@ -8797,6 +9485,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "可选。同时用于解锁私钥。"
+          }
+        }
+      }
+    },
+    "Optional. Some servers require a client they recognize; empty sends Tamio's own.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Some servers require a client they recognize; empty sends Tamio's own."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选。部分服务器要求可识别的客户端；留空则发送 Tamio 自己的标识。"
           }
         }
       }
@@ -9619,12 +10323,44 @@
         }
       }
     },
+    "Remember password": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remember password"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记住密码"
+          }
+        }
+      }
+    },
     "Remember recent servers": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "记住最近的服务器"
+          }
+        }
+      }
+    },
+    "Remote path": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote path"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远端路径"
           }
         }
       }
@@ -10683,6 +11419,22 @@
         }
       }
     },
+    "Select": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择"
+          }
+        }
+      }
+    },
     "Select All": {
       "localizations": {
         "en": {
@@ -10925,6 +11677,38 @@
         }
       }
     },
+    "Servers, identities (passwords and private keys), snippets and settings go to one sealed file on your WebDAV server, merging what is already there. Automatic upload is off; use Upload and Download below.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers, identities (passwords and private keys), snippets and settings go to one sealed file on your WebDAV server, merging what is already there. Automatic upload is off; use Upload and Download below."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器、身份（包括密码和私钥）、代码片段和设置会写入 WebDAV 服务器上的一个加密文件，并与已有内容合并。自动上传已关闭；请使用下方的「上传」和「下载」。"
+          }
+        }
+      }
+    },
+    "Servers, identities (passwords and private keys), snippets and settings go to one sealed file on your WebDAV server, merging what is already there. It runs now and then every %lld minutes while Tamio is open; Download is always manual.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers, identities (passwords and private keys), snippets and settings go to one sealed file on your WebDAV server, merging what is already there. It runs now and then every %lld minutes while Tamio is open; Download is always manual."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器、身份（包括密码和私钥）、代码片段和设置会写入 WebDAV 服务器上的一个加密文件，并与已有内容合并。开启后立即运行一次，之后在 Tamio 运行期间每 %lld 分钟运行一次；下载始终需要手动操作。"
+          }
+        }
+      }
+    },
     "Servers: ": {
       "localizations": {
         "en": {
@@ -10953,6 +11737,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "会话"
+          }
+        }
+      }
+    },
+    "Set": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
           }
         }
       }
@@ -10995,6 +11795,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置…"
+          }
+        }
+      }
+    },
+    "Set…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set…"
           }
         },
         "zh-Hans": {
@@ -11755,6 +12571,22 @@
         }
       }
     },
+    "Sync": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步"
+          }
+        }
+      }
+    },
     "Sync Now": {
       "localizations": {
         "en": {
@@ -11767,6 +12599,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "立即同步"
+          }
+        }
+      }
+    },
+    "Sync with WebDAV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync with WebDAV"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 WebDAV 同步"
           }
         }
       }
@@ -12235,6 +13083,70 @@
         }
       }
     },
+    "Test Connection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Connection"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试连接"
+          }
+        }
+      }
+    },
+    "Test the address and password, or sync now. While on, Tamio checks the server every %lld minutes and after each change.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test the address and password, or sync now. While on, Tamio checks the server every %lld minutes and after each change."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试地址和密码，或立即同步。开启后，Tamio 每 %lld 分钟检查一次服务器，并在每次更改后同步。"
+          }
+        }
+      }
+    },
+    "Test the address and password, or sync now. While on, Tamio checks the server every %lld minutes, after each change, and when the app becomes active.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test the address and password, or sync now. While on, Tamio checks the server every %lld minutes, after each change, and when the app becomes active."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试地址和密码，或立即同步。开启后，Tamio 每 %lld 分钟检查一次服务器，在每次更改后同步，并在应用重新激活时同步。"
+          }
+        }
+      }
+    },
+    "Tests the address and account. It does not upload or download.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tests the address and account. It does not upload or download."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试地址和账户，不会上传或下载。"
+          }
+        }
+      }
+    },
     "Text Size": {
       "localizations": {
         "en": {
@@ -12311,6 +13223,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "SSH 代理没有响应。"
+          }
+        }
+      }
+    },
+    "The SSH agent did not list its keys.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The SSH agent did not list its keys."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH 代理没有列出它的密钥。"
+          }
+        }
+      }
+    },
+    "The SSH agent did not sign in time. Was the request approved?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The SSH agent did not sign in time. Was the request approved?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH 代理没有及时签名。你批准这次请求了吗？"
+          }
+        }
+      }
+    },
+    "The SSH agent does not hold the key this identity names.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The SSH agent does not hold the key this identity names."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH 代理中没有此身份凭证指定的密钥。"
+          }
+        }
+      }
+    },
+    "The SSH agent holds no keys.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The SSH agent holds no keys."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH 代理中没有密钥。"
           }
         }
       }
@@ -12395,6 +13371,54 @@
         }
       }
     },
+    "The WebDAV account's user name. Leave both empty for a server that needs no sign-in.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The WebDAV account's user name. Leave both empty for a server that needs no sign-in."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV 账户的用户名。无需登录的服务器可以将用户名和密码都留空。"
+          }
+        }
+      }
+    },
+    "The WebDAV server's address, such as https://dav.example.com/.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The WebDAV server's address, such as https://dav.example.com/."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV 服务器地址，例如 https://dav.example.com/。"
+          }
+        }
+      }
+    },
+    "The address must begin with https://.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The address must begin with https://."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地址必须以 https:// 开头。"
+          }
+        }
+      }
+    },
     "The agent holds no keys yet.": {
       "localizations": {
         "en": {
@@ -12471,6 +13495,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法将该文件作为文本读取。"
+          }
+        }
+      }
+    },
+    "The file is larger than Tamio will read.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is larger than Tamio will read."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件大小超出了 Tamio 可读取的范围。"
+          }
+        }
+      }
+    },
+    "The file is sealed under this passphrase. If another device already uses this file, enter the passphrase it uses; otherwise choose one and keep it safe, as it cannot be recovered.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is sealed under this passphrase. If another device already uses this file, enter the passphrase it uses; otherwise choose one and keep it safe, as it cannot be recovered."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件使用此口令加密。如果另一台设备已经使用这个文件，请输入该设备使用的口令；否则请设置一个口令并妥善保管，忘记后无法找回。"
+          }
+        }
+      }
+    },
+    "The file's folder does not exist. Create it on the server, or enter the file's full address.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file's folder does not exist. Create it on the server, or enter the file's full address."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件所在的文件夹不存在。请在服务器上创建该文件夹，或填写文件的完整地址。"
+          }
+        }
+      }
+    },
+    "The file's full address on your WebDAV server. Tamio creates its folder if the server allows it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file's full address on your WebDAV server. Tamio creates its folder if the server allows it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件在 WebDAV 服务器上的完整地址。如果服务器允许，Tamio 会创建其文件夹。"
+          }
+        }
+      }
+    },
+    "The file's path under that address. Tamio creates its folder if the server allows it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file's path under that address. Tamio creates its folder if the server allows it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该地址下的文件路径。如果服务器允许，Tamio 会创建其文件夹。"
           }
         }
       }
@@ -12587,6 +13691,22 @@
         }
       }
     },
+    "The next upload seals what is on the server under the new passphrase. Your other devices will need it before they can open the file. If this device cannot open what is there with the old one, what it has takes its place.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next upload seals what is on the server under the new passphrase. Your other devices will need it before they can open the file. If this device cannot open what is there with the old one, what it has takes its place."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下次上传会用新口令加密服务器上的内容。其他设备需要输入新口令才能打开该文件。如果此设备无法用旧口令打开服务器内容，将用此设备的数据替换。"
+          }
+        }
+      }
+    },
     "The original configuration is never modified. This is a one-time import, not background synchronization.": {
       "localizations": {
         "en": {
@@ -12599,6 +13719,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "不会修改原始配置。这是一次性导入，不会在后台同步。"
+          }
+        }
+      }
+    },
+    "The passphrase here does not open what is on the server. Enter the one your other devices use.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The passphrase here does not open what is on the server. Enter the one your other devices use."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备上的口令无法打开服务器上的内容。请输入其他设备使用的口令。"
+          }
+        }
+      }
+    },
+    "The passphrase here does not open what is on the server. Set the one your other devices use, or replace what is stored with this device's data.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The passphrase here does not open what is on the server. Set the one your other devices use, or replace what is stored with this device's data."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备上的密码短语无法打开服务器上的内容。请设置其他设备使用的密码短语，或用此设备的数据替换服务器上的内容。"
           }
         }
       }
@@ -12699,6 +13851,22 @@
         }
       }
     },
+    "The public key this identity names cannot be read.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The public key this identity names cannot be read."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取此身份凭证指定的公钥。"
+          }
+        }
+      }
+    },
     "The resolved SSH configuration exceeds the 8 MB output limit.": {
       "localizations": {
         "en": {
@@ -12779,6 +13947,70 @@
         }
       }
     },
+    "The server answered with status %lld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server answered with status %lld."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器返回了状态码 %lld。"
+          }
+        }
+      }
+    },
+    "The server answered, but the file is not a Tamio sync file.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server answered, but the file is not a Tamio sync file."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器已响应，但该文件不是 Tamio 的同步文件。"
+          }
+        }
+      }
+    },
+    "The server did not accept any key from the SSH agent as %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server did not accept any key from the SSH agent as %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器不接受用户 %@ 使用 SSH 代理中的任何密钥。"
+          }
+        }
+      }
+    },
+    "The server did not accept the key from the SSH agent as %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server did not accept the key from the SSH agent as %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器不接受用户 %@ 使用 SSH 代理中的此密钥。"
+          }
+        }
+      }
+    },
     "The server did not let %@ in without a password or key.": {
       "localizations": {
         "en": {
@@ -12791,6 +14023,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "服务器不允许 %@ 在没有密码或密钥的情况下登录。"
+          }
+        }
+      }
+    },
+    "The server redirected to another address. Enter the file's final address.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server redirected to another address. Enter the file's final address."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器重定向到了其他地址。请填写文件的最终地址。"
+          }
+        }
+      }
+    },
+    "The server refused access to this file.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server refused access to this file."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器拒绝访问该文件。"
+          }
+        }
+      }
+    },
+    "The server refused the user name or password.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server refused the user name or password."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器拒绝了用户名或密码。"
           }
         }
       }
@@ -13385,6 +14665,22 @@
         }
       }
     },
+    "Turn on sync first.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on sync first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先开启同步。"
+          }
+        }
+      }
+    },
     "Turn on the SSH agent in 1Password › Settings › Developer. It asks you to approve each sign-in.": {
       "localizations": {
         "en": {
@@ -13619,6 +14915,22 @@
         }
       }
     },
+    "Unlock": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁"
+          }
+        }
+      }
+    },
     "Unsupported": {
       "localizations": {
         "en": {
@@ -13779,6 +15091,38 @@
         }
       }
     },
+    "Uploads this device's servers, identities (passwords and private keys), snippets and settings to one sealed file on your WebDAV server, now and then every %lld minutes while Tamio is open. Download is always manual.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploads this device's servers, identities (passwords and private keys), snippets and settings to one sealed file on your WebDAV server, now and then every %lld minutes while Tamio is open. Download is always manual."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将此设备的服务器、身份（包括密码和私钥）、代码片段和设置上传到 WebDAV 服务器上的一个加密文件。开启后立即上传一次，之后在 Tamio 运行期间每 %lld 分钟上传一次。下载始终需要手动操作。"
+          }
+        }
+      }
+    },
+    "Uploads this device's servers, identities (passwords and private keys), snippets and settings to one sealed file on your WebDAV server. Automatic upload is off; use Upload and Download below.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploads this device's servers, identities (passwords and private keys), snippets and settings to one sealed file on your WebDAV server. Automatic upload is off; use Upload and Download below."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将此设备的服务器、身份（包括密码和私钥）、代码片段和设置上传到 WebDAV 服务器上的一个加密文件。自动上传已关闭；请使用下方的「上传」和「下载」。"
+          }
+        }
+      }
+    },
     "Uptime": {
       "localizations": {
         "en": {
@@ -13907,6 +15251,22 @@
         }
       }
     },
+    "User name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User name"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户名"
+          }
+        }
+      }
+    },
     "User names, passwords and private keys.": {
       "localizations": {
         "en": {
@@ -13919,6 +15279,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "用户名、密码和私钥。"
+          }
+        }
+      }
+    },
+    "User-Agent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User-Agent"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User-Agent"
           }
         }
       }
@@ -14083,6 +15459,22 @@
         }
       }
     },
+    "WebDAV needs an https:// address, so the password is not sent in the clear.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV needs an https:// address, so the password is not sent in the clear."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV 需要使用 https:// 地址，以免密码以明文发送。"
+          }
+        }
+      }
+    },
     "Welcome to Tamio": {
       "localizations": {
         "en": {
@@ -14195,6 +15587,86 @@
         }
       }
     },
+    "What is on the server cannot be read. Replace it with this device's data to go on.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is on the server cannot be read. Replace it with this device's data to go on."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取服务器上的内容。请用此设备的数据替换后继续。"
+          }
+        }
+      }
+    },
+    "What is on the server is sealed under the new passphrase. Your other devices will need it before they can sync again. If this device cannot open what is there with the old one, what it has takes its place.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is on the server is sealed under the new passphrase. Your other devices will need it before they can sync again. If this device cannot open what is there with the old one, what it has takes its place."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器上的内容会用新密码短语重新加密。其他设备需要输入新密码短语才能继续同步。如果此设备无法用旧密码短语打开服务器内容，将用此设备的数据替换。"
+          }
+        }
+      }
+    },
+    "What is on the server is sealed with a passphrase from one of your other devices. Enter it here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is on the server is sealed with a passphrase from one of your other devices. Enter it here."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器上的内容由你的另一台设备用口令加密。请在此输入该口令。"
+          }
+        }
+      }
+    },
+    "What is on the server was written by a newer version of Tamio. Update Tamio on this device.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is on the server was written by a newer version of Tamio. Update Tamio on this device."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器上的内容由更新版本的 Tamio 写入。请更新此设备上的 Tamio。"
+          }
+        }
+      }
+    },
+    "What is there is merged into this device. Items changed more recently there replace this device's copies; nothing here is uploaded.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is there is merged into this device. Items changed more recently there replace this device's copies; nothing here is uploaded."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器上的内容会合并到本设备。服务器上修改时间更晚的项目会替换本设备中的副本；本设备的内容不会上传。"
+          }
+        }
+      }
+    },
     "What's new": {
       "localizations": {
         "en": {
@@ -14285,6 +15757,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的服务器和身份凭据会保留在此设备上。仍在同步的设备会重新存储它自己的数据，因此也请在那里关闭同步。"
+          }
+        }
+      }
+    },
+    "Your servers, identities and settings in one file on your WebDAV server, sealed on this device before they leave it. Passwords and private keys travel inside the sealed file. The server holds only ciphertext.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your servers, identities and settings in one file on your WebDAV server, sealed on this device before they leave it. Passwords and private keys travel inside the sealed file. The server holds only ciphertext."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的服务器、身份和设置会保存在 WebDAV 服务器上的一个文件中，离开此设备前已在本机加密。密码和私钥都包含在加密文件中。服务器上只有密文。"
           }
         }
       }
@@ -18661,6 +20149,22 @@
         }
       }
     },
+    "minutes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "minutes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分钟"
+          }
+        }
+      }
+    },
     "missuo/tamio on GitHub": {
       "localizations": {
         "en": {
@@ -21876,1414 +23380,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "❯ tamio ~/project"
-          }
-        }
-      }
-    },
-    "The public key this identity names cannot be read.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The public key this identity names cannot be read."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法读取此身份凭证指定的公钥。"
-          }
-        }
-      }
-    },
-    "Could not start talking to the SSH agent.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not start talking to the SSH agent."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法与 SSH 代理建立通信。"
-          }
-        }
-      }
-    },
-    "No SSH agent answers at %@. Is it running?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No SSH agent answers at %@. Is it running?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 上没有 SSH 代理响应。它在运行吗？"
-          }
-        }
-      }
-    },
-    "The SSH agent did not list its keys.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The SSH agent did not list its keys."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SSH 代理没有列出它的密钥。"
-          }
-        }
-      }
-    },
-    "The SSH agent did not sign in time. Was the request approved?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The SSH agent did not sign in time. Was the request approved?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SSH 代理没有及时签名。你批准这次请求了吗？"
-          }
-        }
-      }
-    },
-    "The SSH agent holds no keys.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The SSH agent holds no keys."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SSH 代理中没有密钥。"
-          }
-        }
-      }
-    },
-    "The SSH agent does not hold the key this identity names.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The SSH agent does not hold the key this identity names."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SSH 代理中没有此身份凭证指定的密钥。"
-          }
-        }
-      }
-    },
-    "The server did not accept the key from the SSH agent as %@.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The server did not accept the key from the SSH agent as %@."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器不接受用户 %@ 使用 SSH 代理中的此密钥。"
-          }
-        }
-      }
-    },
-    "The server did not accept any key from the SSH agent as %@.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The server did not accept any key from the SSH agent as %@."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器不接受用户 %@ 使用 SSH 代理中的任何密钥。"
-          }
-        }
-      }
-    },
-    "Enter the address of the file on your WebDAV server.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter the address of the file on your WebDAV server."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请输入 WebDAV 服务器上该文件的地址。"
-          }
-        }
-      }
-    },
-    "Enter the user name and password in their own fields, not in the address.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter the user name and password in their own fields, not in the address."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请在各自的输入框中填写用户名和密码，不要写进地址。"
-          }
-        }
-      }
-    },
-    "The address must begin with https://.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The address must begin with https://."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "地址必须以 https:// 开头。"
-          }
-        }
-      }
-    },
-    "WebDAV needs an https:// address, so the password is not sent in the clear.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WebDAV needs an https:// address, so the password is not sent in the clear."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WebDAV 需要使用 https:// 地址，以免密码以明文发送。"
-          }
-        }
-      }
-    },
-    "Enter the file's address, not its folder's.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter the file's address, not its folder's."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请填写文件的地址，而不是文件夹的地址。"
-          }
-        }
-      }
-    },
-    "Enter both your WebDAV user name and password, or neither.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter both your WebDAV user name and password, or neither."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请同时填写 WebDAV 用户名和密码，或两者都留空。"
-          }
-        }
-      }
-    },
-    "The server refused the user name or password.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The server refused the user name or password."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器拒绝了用户名或密码。"
-          }
-        }
-      }
-    },
-    "The server refused access to this file.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The server refused access to this file."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器拒绝访问该文件。"
-          }
-        }
-      }
-    },
-    "The server redirected to another address. Enter the file's final address.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The server redirected to another address. Enter the file's final address."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器重定向到了其他地址。请填写文件的最终地址。"
-          }
-        }
-      }
-    },
-    "The file's folder does not exist. Create it on the server, or enter the file's full address.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file's folder does not exist. Create it on the server, or enter the file's full address."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文件所在的文件夹不存在。请在服务器上创建该文件夹，或填写文件的完整地址。"
-          }
-        }
-      }
-    },
-    "The server answered with status %lld.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The server answered with status %lld."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器返回了状态码 %lld。"
-          }
-        }
-      }
-    },
-    "The file is larger than Tamio will read.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file is larger than Tamio will read."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文件大小超出了 Tamio 可读取的范围。"
-          }
-        }
-      }
-    },
-    "Could not reach the server: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not reach the server: %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法连接服务器：%@"
-          }
-        }
-      }
-    },
-    "Enter a valid https:// address to the file.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter a valid https:// address to the file."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请输入有效的 https:// 文件地址。"
-          }
-        }
-      }
-    },
-    "Choose a passphrase to encrypt what is stored.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a passphrase to encrypt what is stored."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请设置一个用于加密存储内容的口令。"
-          }
-        }
-      }
-    },
-    "What is on the server was written by a newer version of Tamio. Update Tamio on this device.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What is on the server was written by a newer version of Tamio. Update Tamio on this device."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器上的内容由更新版本的 Tamio 写入。请更新此设备上的 Tamio。"
-          }
-        }
-      }
-    },
-    "Sync with WebDAV": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sync with WebDAV"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用 WebDAV 同步"
-          }
-        }
-      }
-    },
-    "Your servers, identities and settings in one file on your WebDAV server, sealed on this device before they leave it. Passwords and private keys travel inside the sealed file. The server holds only ciphertext.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your servers, identities and settings in one file on your WebDAV server, sealed on this device before they leave it. Passwords and private keys travel inside the sealed file. The server holds only ciphertext."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的服务器、身份和设置会保存在 WebDAV 服务器上的一个文件中，离开此设备前已在本机加密。密码和私钥都包含在加密文件中。服务器上只有密文。"
-          }
-        }
-      }
-    },
-    "The file's full address on your WebDAV server. Tamio creates its folder if the server allows it.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file's full address on your WebDAV server. Tamio creates its folder if the server allows it."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文件在 WebDAV 服务器上的完整地址。如果服务器允许，Tamio 会创建其文件夹。"
-          }
-        }
-      }
-    },
-    "The WebDAV account's user name. Leave both empty for a server that needs no sign-in.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The WebDAV account's user name. Leave both empty for a server that needs no sign-in."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WebDAV 账户的用户名。无需登录的服务器可以将用户名和密码都留空。"
-          }
-        }
-      }
-    },
-    "Kept encrypted on this device, and sent only to the server.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kept encrypted on this device, and sent only to the server."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在此设备上加密保存，仅发送到该服务器。"
-          }
-        }
-      }
-    },
-    "It opens the file on the server. Use the same one on your other devices.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It opens the file on the server. Use the same one on your other devices."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用于打开服务器上的文件。请在其他设备上使用同一个口令。"
-          }
-        }
-      }
-    },
-    "Choose a passphrase. It is the only key to what is on the server, and cannot be recovered if you forget it.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a passphrase. It is the only key to what is on the server, and cannot be recovered if you forget it."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请设置口令。它是打开服务器内容的唯一钥匙，忘记后无法找回。"
-          }
-        }
-      }
-    },
-    "The passphrase here does not open what is on the server. Set the one your other devices use, or replace what is stored with this device's data.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The passphrase here does not open what is on the server. Set the one your other devices use, or replace what is stored with this device's data."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此设备上的密码短语无法打开服务器上的内容。请设置其他设备使用的密码短语，或用此设备的数据替换服务器上的内容。"
-          }
-        }
-      }
-    },
-    "What is on the server cannot be read. Replace it with this device's data to go on.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What is on the server cannot be read. Replace it with this device's data to go on."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法读取服务器上的内容。请用此设备的数据替换后继续。"
-          }
-        }
-      }
-    },
-    "Data on the server": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Data on the server"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器上的数据"
-          }
-        }
-      }
-    },
-    "Delete the encrypted file and stop syncing here.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete the encrypted file and stop syncing here."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "删除加密文件并停止在此设备上同步。"
-          }
-        }
-      }
-    },
-    "Delete what Tamio keeps on the server?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete what Tamio keeps on the server?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "删除 Tamio 在服务器上保存的内容？"
-          }
-        }
-      }
-    },
-    "Change the Passphrase": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change the Passphrase"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更改口令"
-          }
-        }
-      }
-    },
-    "Set…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置…"
-          }
-        }
-      }
-    },
-    "Change": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更改"
-          }
-        }
-      }
-    },
-    "Set": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置"
-          }
-        }
-      }
-    },
-    "File": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "File"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文件"
-          }
-        }
-      }
-    },
-    "User name": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "User name"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用户名"
-          }
-        }
-      }
-    },
-    "Encryption passphrase": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Encryption passphrase"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "加密口令"
-          }
-        }
-      }
-    },
-    "What is on the server is sealed under the new passphrase. Your other devices will need it before they can sync again. If this device cannot open what is there with the old one, what it has takes its place.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What is on the server is sealed under the new passphrase. Your other devices will need it before they can sync again. If this device cannot open what is there with the old one, what it has takes its place."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器上的内容会用新密码短语重新加密。其他设备需要输入新密码短语才能继续同步。如果此设备无法用旧密码短语打开服务器内容，将用此设备的数据替换。"
-          }
-        }
-      }
-    },
-    "It encrypts your servers, identities, passwords and private keys before they leave this device. Type the same one on your other devices. It cannot be recovered if you forget it.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It encrypts your servers, identities, passwords and private keys before they leave this device. Type the same one on your other devices. It cannot be recovered if you forget it."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "它会在你的服务器、身份、密码和私钥离开此设备前进行加密。请在其他设备上输入同一个密码短语。忘记后无法找回。"
-          }
-        }
-      }
-    },
-    "Enter…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "输入…"
-          }
-        }
-      }
-    },
-    "Unlock": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlock"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解锁"
-          }
-        }
-      }
-    },
-    "What is on the server is sealed with a passphrase from one of your other devices. Enter it here.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What is on the server is sealed with a passphrase from one of your other devices. Enter it here."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器上的内容由你的另一台设备用口令加密。请在此输入该口令。"
-          }
-        }
-      }
-    },
-    "The passphrase here does not open what is on the server. Enter the one your other devices use.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The passphrase here does not open what is on the server. Enter the one your other devices use."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此设备上的口令无法打开服务器上的内容。请输入其他设备使用的口令。"
-          }
-        }
-      }
-    },
-    "Kept encrypted on this device. Sent to the server over https://; a local http:// address sends it unencrypted.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kept encrypted on this device. Sent to the server over https://; a local http:// address sends it unencrypted."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在此设备上加密保存。通过 https:// 发送到服务器；本地 http:// 地址会以未加密方式发送。"
-          }
-        }
-      }
-    },
-    "%@ — type it on your other devices.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ — type it on your other devices."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ — 请在你的其它设备上输入。"
-          }
-        }
-      }
-    },
-    "Sync": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sync"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "同步"
-          }
-        }
-      }
-    },
-    "Test Connection": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test Connection"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "测试连接"
-          }
-        }
-      }
-    },
-    "Checking the server…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Checking the server…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在检查服务器…"
-          }
-        }
-      }
-    },
-    "Connected. The server answered.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connected. The server answered."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连接成功，服务器已响应。"
-          }
-        }
-      }
-    },
-    "Turn on sync first.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn on sync first."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请先开启同步。"
-          }
-        }
-      }
-    },
-    "Test the address and password, or sync now. While on, Tamio checks the server every %lld minutes and after each change.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test the address and password, or sync now. While on, Tamio checks the server every %lld minutes and after each change."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "测试地址和密码，或立即同步。开启后，Tamio 每 %lld 分钟检查一次服务器，并在每次更改后同步。"
-          }
-        }
-      }
-    },
-    "The server answered, but the file is not a Tamio sync file.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The server answered, but the file is not a Tamio sync file."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器已响应，但该文件不是 Tamio 的同步文件。"
-          }
-        }
-      }
-    },
-    "Test the address and password, or sync now. While on, Tamio checks the server every %lld minutes, after each change, and when the app becomes active.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test the address and password, or sync now. While on, Tamio checks the server every %lld minutes, after each change, and when the app becomes active."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "测试地址和密码，或立即同步。开启后，Tamio 每 %lld 分钟检查一次服务器，在每次更改后同步，并在应用重新激活时同步。"
-          }
-        }
-      }
-    },
-    "Automatic upload": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatic upload"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自动上传"
-          }
-        }
-      }
-    },
-    "Remote path": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remote path"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "远端路径"
-          }
-        }
-      }
-    },
-    "User-Agent": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "User-Agent"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "User-Agent"
-          }
-        }
-      }
-    },
-    "Remember password": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remember password"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "记住密码"
-          }
-        }
-      }
-    },
-    "Kept encrypted on this device with Tamio's key; without it, enter the password again after Tamio restarts.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kept encrypted on this device with Tamio's key; without it, enter the password again after Tamio restarts."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用 Tamio 的密钥加密保存在此设备上；关闭后，Tamio 重启时需要重新输入密码。"
-          }
-        }
-      }
-    },
-    "Every": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每"
-          }
-        }
-      }
-    },
-    "How often automatic upload runs.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How often automatic upload runs."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自动上传的运行间隔。"
-          }
-        }
-      }
-    },
-    "minutes": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "minutes"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分钟"
-          }
-        }
-      }
-    },
-    "Last successful sync": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last successful sync"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "上次成功同步"
-          }
-        }
-      }
-    },
-    "Connection": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connection"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连接"
-          }
-        }
-      }
-    },
-    "The WebDAV server's address, such as https://dav.example.com/.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The WebDAV server's address, such as https://dav.example.com/."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WebDAV 服务器地址，例如 https://dav.example.com/。"
-          }
-        }
-      }
-    },
-    "The file's path under that address. Tamio creates its folder if the server allows it.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file's path under that address. Tamio creates its folder if the server allows it."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "该地址下的文件路径。如果服务器允许，Tamio 会创建其文件夹。"
-          }
-        }
-      }
-    },
-    "Optional. Some servers require a client they recognize; empty sends Tamio's own.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Optional. Some servers require a client they recognize; empty sends Tamio's own."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可选。部分服务器要求可识别的客户端；留空则发送 Tamio 自己的标识。"
-          }
-        }
-      }
-    },
-    "Uploads this device's servers, identities (passwords and private keys), snippets and settings to one sealed file on your WebDAV server, now and then every %lld minutes while Tamio is open. Download is always manual.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uploads this device's servers, identities (passwords and private keys), snippets and settings to one sealed file on your WebDAV server, now and then every %lld minutes while Tamio is open. Download is always manual."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "将此设备的服务器、身份（包括密码和私钥）、代码片段和设置上传到 WebDAV 服务器上的一个加密文件。开启后立即上传一次，之后在 Tamio 运行期间每 %lld 分钟上传一次。下载始终需要手动操作。"
-          }
-        }
-      }
-    },
-    "Uploads this device's servers, identities (passwords and private keys), snippets and settings to one sealed file on your WebDAV server. Automatic upload is off; use Upload and Download below.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uploads this device's servers, identities (passwords and private keys), snippets and settings to one sealed file on your WebDAV server. Automatic upload is off; use Upload and Download below."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "将此设备的服务器、身份（包括密码和私钥）、代码片段和设置上传到 WebDAV 服务器上的一个加密文件。自动上传已关闭；请使用下方的「上传」和「下载」。"
-          }
-        }
-      }
-    },
-    "The file is sealed under this passphrase. If another device already uses this file, enter the passphrase it uses; otherwise choose one and keep it safe, as it cannot be recovered.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file is sealed under this passphrase. If another device already uses this file, enter the passphrase it uses; otherwise choose one and keep it safe, as it cannot be recovered."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文件使用此口令加密。如果另一台设备已经使用这个文件，请输入该设备使用的口令；否则请设置一个口令并妥善保管，忘记后无法找回。"
-          }
-        }
-      }
-    },
-    "Tests the address and account. It does not upload or download.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tests the address and account. It does not upload or download."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "测试地址和账户，不会上传或下载。"
-          }
-        }
-      }
-    },
-    "Download from the server?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Download from the server?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从服务器下载？"
-          }
-        }
-      }
-    },
-    "What is there is merged into this device. Items changed more recently there replace this device's copies; nothing here is uploaded.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What is there is merged into this device. Items changed more recently there replace this device's copies; nothing here is uploaded."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器上的内容会合并到本设备。服务器上修改时间更晚的项目会替换本设备中的副本；本设备的内容不会上传。"
-          }
-        }
-      }
-    },
-    "Delete the encrypted file and stop automatic upload.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete the encrypted file and stop automatic upload."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "删除加密文件并停止自动上传。"
-          }
-        }
-      }
-    },
-    "Enter the WebDAV server's address.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter the WebDAV server's address."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请输入 WebDAV 服务器地址。"
-          }
-        }
-      }
-    },
-    "Enter a valid WebDAV address.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter a valid WebDAV address."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请输入有效的 WebDAV 地址。"
-          }
-        }
-      }
-    },
-    "Enter the file's path on the server.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter the file's path on the server."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请输入文件在服务器上的路径。"
-          }
-        }
-      }
-    },
-    "Enter a valid file path.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter a valid file path."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请输入有效的文件路径。"
-          }
-        }
-      }
-    },
-    "It encrypts your servers, identities, passwords and private keys before they leave this device. If this file already exists on your other devices, enter the passphrase they use; otherwise choose one. It cannot be recovered if you forget it.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It encrypts your servers, identities, passwords and private keys before they leave this device. If this file already exists on your other devices, enter the passphrase they use; otherwise choose one. It cannot be recovered if you forget it."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "它会在你的服务器、身份、密码和私钥离开此设备前进行加密。如果这个文件已存在于你的其他设备上，请输入它们使用的口令；否则请设置一个。忘记后无法找回。"
-          }
-        }
-      }
-    },
-    "The next upload seals what is on the server under the new passphrase. Your other devices will need it before they can open the file. If this device cannot open what is there with the old one, what it has takes its place.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The next upload seals what is on the server under the new passphrase. Your other devices will need it before they can open the file. If this device cannot open what is there with the old one, what it has takes its place."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下次上传会用新口令加密服务器上的内容。其他设备需要输入新口令才能打开该文件。如果此设备无法用旧口令打开服务器内容，将用此设备的数据替换。"
-          }
-        }
-      }
-    },
-    "Servers, identities (passwords and private keys), snippets and settings go to one sealed file on your WebDAV server, merging what is already there. It runs now and then every %lld minutes while Tamio is open; Download is always manual.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Servers, identities (passwords and private keys), snippets and settings go to one sealed file on your WebDAV server, merging what is already there. It runs now and then every %lld minutes while Tamio is open; Download is always manual."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器、身份（包括密码和私钥）、代码片段和设置会写入 WebDAV 服务器上的一个加密文件，并与已有内容合并。开启后立即运行一次，之后在 Tamio 运行期间每 %lld 分钟运行一次；下载始终需要手动操作。"
-          }
-        }
-      }
-    },
-    "Servers, identities (passwords and private keys), snippets and settings go to one sealed file on your WebDAV server, merging what is already there. Automatic upload is off; use Upload and Download below.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Servers, identities (passwords and private keys), snippets and settings go to one sealed file on your WebDAV server, merging what is already there. Automatic upload is off; use Upload and Download below."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器、身份（包括密码和私钥）、代码片段和设置会写入 WebDAV 服务器上的一个加密文件，并与已有内容合并。自动上传已关闭；请使用下方的「上传」和「下载」。"
           }
         }
       }

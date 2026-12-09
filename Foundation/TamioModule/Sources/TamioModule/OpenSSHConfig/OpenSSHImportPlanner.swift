@@ -5,17 +5,20 @@ public enum OpenSSHImportStatus: String, Sendable {
 }
 
 public struct OpenSSHImportCandidate: Identifiable, Sendable {
-    public var id: String { host.candidate.alias }
+    public var id: String {
+        host.candidate.alias
+    }
+
     public let host: OpenSSHResolvedHost
     public var machine: RDMachine
     public let existing: RDMachine?
     public let identityFiles: [String]
     /// The SSH agent the host signs in through (IdentityAgent), as an agent
     /// identity keeps it: "" for SSH_AUTH_SOCK's, a path with "~" otherwise.
-    public var agentSocket: String? = nil
+    public var agentSocket: String?
     /// The one key to offer from that agent: the public half beside the
     /// host's single IdentityFile, when there is one.
-    public var agentPublicKey: String? = nil
+    public var agentPublicKey: String?
     public let diagnostics: [String]
     public let status: OpenSSHImportStatus
     public let canImport: Bool
@@ -59,14 +62,18 @@ public enum OpenSSHImportPlanner {
         let source = OpenSSHImportCredentials.canonicalPath(scan.sourcePath)
         return resolved.map { host in
             let options = host.options
-            func value(_ key: String) -> String? { options[key]?.first }
+            func value(_ key: String) -> String? {
+                options[key]?.first
+            }
             func enabled(_ key: String) -> Bool {
                 guard let text = value(key)?.lowercased() else { return false }
                 return !["none", "no", "false", "0", ""].contains(text)
             }
             var diagnostics = scan.warnings
             var unsupported = false
-            if let error = host.error { diagnostics.append(error); unsupported = true }
+            if let error = host.error {
+                diagnostics.append(error); unsupported = true
+            }
             let address = value("hostname") ?? ""
             let port = value("port") ?? "22"
             let username = value("user") ?? ""
@@ -107,7 +114,7 @@ public enum OpenSSHImportPlanner {
             let paths = (options["identityfile"] ?? []).filter { $0.lowercased() != "none" }.map { path in
                 expandIdentityPath(path, host: address, alias: host.candidate.alias, user: username, port: port)
             }
-            let identityFiles = paths.compactMap { $0 }
+            let identityFiles = paths.compactMap(\.self)
             let missingPaths = identityFiles.filter { !FileManager.default.fileExists(atPath: $0) }
             if !missingPaths.isEmpty {
                 let names = missingPaths.joined(separator: ", ")
@@ -121,7 +128,9 @@ public enum OpenSSHImportPlanner {
             }
             if machine.associatedIdentity == nil, identityFiles.count == 1 {
                 let matches = OpenSSHImportCredentials.matchingIdentities(paths: identityFiles, identities: identities)
-                if matches.count == 1 { machine.associatedIdentity = matches[0].id.uuidString }
+                if matches.count == 1 {
+                    machine.associatedIdentity = matches[0].id.uuidString
+                }
             }
             var agentSocket: String?
             var agentPublicKey: String?
@@ -163,7 +172,7 @@ public enum OpenSSHImportPlanner {
             // ssh -G emits defaults as well as explicit settings. Inspect the
             // scanner's directive names to avoid treating every default as a
             // deliberate policy while still diagnosing ignored user policy.
-            let handled: Set<String> = ["host", "hostname", "port", "user", "include", "match", "identityfile", "proxycommand", "proxyjump", "certificatefile", "pkcs11provider", "securitykeyprovider", "identityagent", "forwardagent", "addkeystoagent", "usekeychain", "localforward", "remoteforward", "dynamicforward", "forwardx11", "forwardx11trusted", "tunnel", "remotecommand", "localcommand", "permitlocalcommand", "ignoreunknown"]
+            let handled: Set = ["host", "hostname", "port", "user", "include", "match", "identityfile", "proxycommand", "proxyjump", "certificatefile", "pkcs11provider", "securitykeyprovider", "identityagent", "forwardagent", "addkeystoagent", "usekeychain", "localforward", "remoteforward", "dynamicforward", "forwardx11", "forwardx11trusted", "tunnel", "remotecommand", "localcommand", "permitlocalcommand", "ignoreunknown"]
             let ignoredPresent = scan.directives.subtracting(handled).sorted()
             if !ignoredPresent.isEmpty {
                 let names = ignoredPresent.joined(separator: ", ")
@@ -180,12 +189,17 @@ public enum OpenSSHImportPlanner {
             if !hasCredentials {
                 diagnostics.append(String(localized: "No credential is selected. You may explicitly save this server as a draft and choose credentials before connecting."))
             }
-            let status: OpenSSHImportStatus
-            if unsupported { status = .unsupported }
-            else if existing != nil, machine == existing { status = .alreadyExists }
-            else if !hasCredentials { status = .needsCredentials }
-            else if !diagnostics.isEmpty || existing != nil { status = .needsReview }
-            else { status = .ready }
+            let status: OpenSSHImportStatus = if unsupported {
+                .unsupported
+            } else if existing != nil, machine == existing {
+                .alreadyExists
+            } else if !hasCredentials {
+                .needsCredentials
+            } else if !diagnostics.isEmpty || existing != nil {
+                .needsReview
+            } else {
+                .ready
+            }
             var seenDiagnostics = Set<String>()
             return OpenSSHImportCandidate(host: host, machine: machine, existing: existing, identityFiles: identityFiles,
                                           agentSocket: agentSocket, agentPublicKey: agentPublicKey,
@@ -237,18 +251,23 @@ public enum OpenSSHImportPlanner {
             case let .existing(id):
                 guard let identity = identities.first(where: { $0.id == id }),
                       !identity.isPrivate || candidate.existing?.associatedIdentity == id.uuidString,
-                      identity.hasCredentials else {
+                      identity.hasCredentials
+                else {
                     throw OpenSSHImportError(String(localized: "The selected identity is no longer available or has no credentials."))
                 }
                 machine.associatedIdentity = id.uuidString
             case let .importFile(path, passphrase):
                 let identity = try OpenSSHImportCredentials.importKey(path: path, passphrase: passphrase, identities: resultIdentities)
-                if !resultIdentities.contains(where: { $0.id == identity.id }) { resultIdentities.append(identity) }
+                if !resultIdentities.contains(where: { $0.id == identity.id }) {
+                    resultIdentities.append(identity)
+                }
                 machine.associatedIdentity = identity.id.uuidString
             case let .agent(socket, publicKey):
                 let identity = OpenSSHImportCredentials.agentIdentity(socket: socket, publicKey: publicKey, identities: resultIdentities)
                     ?? OpenSSHImportCredentials.newAgentIdentity(socket: socket, publicKey: publicKey)
-                if !resultIdentities.contains(where: { $0.id == identity.id }) { resultIdentities.append(identity) }
+                if !resultIdentities.contains(where: { $0.id == identity.id }) {
+                    resultIdentities.append(identity)
+                }
                 machine.associatedIdentity = identity.id.uuidString
             }
             if let index = resultMachines.firstIndex(where: { $0.id == machine.id }) {
@@ -284,7 +303,9 @@ public enum OpenSSHImportPlanner {
                 case "u": result += NSUserName()
                 default: return nil
                 }
-            } else { result.append(character) }
+            } else {
+                result.append(character)
+            }
         }
         guard !result.contains("${"), !result.contains("\0") else { return nil }
         return OpenSSHImportCredentials.canonicalPath(result)

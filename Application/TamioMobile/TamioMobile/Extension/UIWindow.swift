@@ -24,7 +24,9 @@ extension UIWindow {
         let own = scene.windows.filter { type(of: $0) == UIWindow.self && !$0.isHidden }
         let window = own.first(where: \.isKeyWindow) ?? own.first
             ?? scene.windows.first(where: \.isKeyWindow) ?? scene.windows.first
-        if window == nil { NSLog("no window to present from") }
+        if window == nil {
+            NSLog("no window to present from")
+        }
         return window
     }
 

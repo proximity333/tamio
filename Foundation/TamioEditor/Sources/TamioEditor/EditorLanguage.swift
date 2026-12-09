@@ -7,32 +7,34 @@ public enum EditorLanguage: String, CaseIterable, Identifiable, Sendable {
     case bash, c, cpp, css, go, html, java, javaScript, json, lua, markdown
     case perl, php, python, ruby, rust, sql, swift, toml, typeScript, yaml
 
-    public var id: String { rawValue }
+    public var id: String {
+        rawValue
+    }
 
     public var title: String {
         switch self {
-        case .plain: return "Plain Text"
-        case .bash: return "Shell"
-        case .c: return "C"
-        case .cpp: return "C++"
-        case .css: return "CSS"
-        case .go: return "Go"
-        case .html: return "HTML"
-        case .java: return "Java"
-        case .javaScript: return "JavaScript"
-        case .json: return "JSON"
-        case .lua: return "Lua"
-        case .markdown: return "Markdown"
-        case .perl: return "Perl"
-        case .php: return "PHP"
-        case .python: return "Python"
-        case .ruby: return "Ruby"
-        case .rust: return "Rust"
-        case .sql: return "SQL"
-        case .swift: return "Swift"
-        case .toml: return "TOML"
-        case .typeScript: return "TypeScript"
-        case .yaml: return "YAML"
+        case .plain: "Plain Text"
+        case .bash: "Shell"
+        case .c: "C"
+        case .cpp: "C++"
+        case .css: "CSS"
+        case .go: "Go"
+        case .html: "HTML"
+        case .java: "Java"
+        case .javaScript: "JavaScript"
+        case .json: "JSON"
+        case .lua: "Lua"
+        case .markdown: "Markdown"
+        case .perl: "Perl"
+        case .php: "PHP"
+        case .python: "Python"
+        case .ruby: "Ruby"
+        case .rust: "Rust"
+        case .sql: "SQL"
+        case .swift: "Swift"
+        case .toml: "TOML"
+        case .typeScript: "TypeScript"
+        case .yaml: "YAML"
         }
     }
 
@@ -70,18 +72,36 @@ public enum EditorLanguage: String, CaseIterable, Identifiable, Sendable {
 
     /// Picks a language from the file name, then the shebang; plain text otherwise.
     public static func detect(fileName: String, firstLine: String? = nil) -> EditorLanguage {
-        if let named = byName[fileName] { return named }
+        if let named = byName[fileName] {
+            return named
+        }
         let ext = (fileName as NSString).pathExtension.lowercased()
-        if !ext.isEmpty, let language = byExtension[ext] { return language }
+        if !ext.isEmpty, let language = byExtension[ext] {
+            return language
+        }
         if let firstLine, firstLine.hasPrefix("#!") {
             let line = firstLine.lowercased()
-            if line.contains("python") { return .python }
-            if line.contains("node") { return .javaScript }
-            if line.contains("ruby") { return .ruby }
-            if line.contains("perl") { return .perl }
-            if line.contains("php") { return .php }
-            if line.contains("lua") { return .lua }
-            if line.contains("sh") { return .bash }
+            if line.contains("python") {
+                return .python
+            }
+            if line.contains("node") {
+                return .javaScript
+            }
+            if line.contains("ruby") {
+                return .ruby
+            }
+            if line.contains("perl") {
+                return .perl
+            }
+            if line.contains("php") {
+                return .php
+            }
+            if line.contains("lua") {
+                return .lua
+            }
+            if line.contains("sh") {
+                return .bash
+            }
         }
         return .plain
     }
@@ -100,15 +120,23 @@ public enum EditorIndentation: Equatable, Sendable {
                 tabs += 1
             } else if line.hasPrefix(" ") {
                 let width = line.prefix { $0 == " " }.count
-                if width < line.count { spaceWidths[width, default: 0] += 1 }
+                if width < line.count {
+                    spaceWidths[width, default: 0] += 1
+                }
             }
         }
         let spaced = spaceWidths.values.reduce(0, +)
-        if tabs > spaced { return .tabs }
+        if tabs > spaced {
+            return .tabs
+        }
         guard spaced > 0 else { return .spaces(4) }
         // The smallest common step: 2 if most indents are even and some are 2, else 4.
-        if (spaceWidths[2] ?? 0) > 0 { return .spaces(2) }
-        if (spaceWidths[4] ?? 0) > 0 { return .spaces(4) }
+        if (spaceWidths[2] ?? 0) > 0 {
+            return .spaces(2)
+        }
+        if (spaceWidths[4] ?? 0) > 0 {
+            return .spaces(4)
+        }
         return .spaces(spaceWidths.max { $0.value < $1.value }?.key ?? 4)
     }
 }

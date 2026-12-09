@@ -14,7 +14,9 @@ public extension ServerStatus {
 
         public struct FileSystemInfoElement: Codable, Equatable, Hashable, Identifiable {
             /// Stable across refreshes: df lists each mount once.
-            public var id: String { mountPoint }
+            public var id: String {
+                mountPoint
+            }
 
             public let mountPoint: String
             public let size: String

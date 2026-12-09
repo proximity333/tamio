@@ -17,13 +17,12 @@ extension EncodingError {
     /// - parameter path: The path of `CodingKey`s taken to encode this value.
     /// - returns: An `EncodingError` with the appropriate path and debug description.
     static func _invalidFloatingPointValue<T: FloatingPoint>(_ value: T, at codingPath: [CodingKey]) -> EncodingError {
-        let valueDescription: String
-        if value == T.infinity {
-            valueDescription = "\(T.self).infinity"
+        let valueDescription = if value == T.infinity {
+            "\(T.self).infinity"
         } else if value == -T.infinity {
-            valueDescription = "-\(T.self).infinity"
+            "-\(T.self).infinity"
         } else {
-            valueDescription = "\(T.self).nan"
+            "\(T.self).nan"
         }
 
         let debugDescription = """

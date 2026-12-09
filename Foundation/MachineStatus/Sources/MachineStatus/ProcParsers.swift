@@ -180,9 +180,21 @@ enum ProcParsers {
         var ret = ServerStatus.SystemLoadInternal()
         let cut = splitWhitespaceRuns(intake)
         guard cut.count == 5 else { return .init() }
-        if let l1 = Float(cut[0]), l1 != .infinity { ret.load1avg = l1 } else { return .init() }
-        if let l5 = Float(cut[1]), l5 != .infinity { ret.load5avg = l5 } else { return .init() }
-        if let l15 = Float(cut[2]), l15 != .infinity { ret.load15avg = l15 } else { return .init() }
+        if let l1 = Float(cut[0]), l1 != .infinity {
+            ret.load1avg = l1
+        } else {
+            return .init()
+        }
+        if let l5 = Float(cut[1]), l5 != .infinity {
+            ret.load5avg = l5
+        } else {
+            return .init()
+        }
+        if let l15 = Float(cut[2]), l15 != .infinity {
+            ret.load15avg = l15
+        } else {
+            return .init()
+        }
         let process = cut[3].components(separatedBy: "/")
         if process.count == 2,
            let running = Int(process[0]),
@@ -233,11 +245,19 @@ enum ProcParsers {
     /// and `pseudoDevices` name, and loop devices (snaps). The Mac's data volume
     /// is the one /System/Volumes mount that is kept.
     static func isSystemMount(device: String, mount: String) -> Bool {
-        if mount == "/System/Volumes/Data" { return false }
-        if ["/run", "/var/run", "/sys", "/proc", "/dev"].contains(mount) { return true }
-        if pseudoDevices.contains(device) || device.hasPrefix("/dev/loop") { return true }
+        if mount == "/System/Volumes/Data" {
+            return false
+        }
+        if ["/run", "/var/run", "/sys", "/proc", "/dev"].contains(mount) {
+            return true
+        }
+        if pseudoDevices.contains(device) || device.hasPrefix("/dev/loop") {
+            return true
+        }
         // Under a hidden folder: Time Machine's snapshots, and the like.
-        if mount.split(separator: "/").contains(where: { $0.hasPrefix(".") }) { return true }
+        if mount.split(separator: "/").contains(where: { $0.hasPrefix(".") }) {
+            return true
+        }
         return systemMountPrefixes.contains { mount.hasPrefix($0) }
     }
 
@@ -247,8 +267,8 @@ enum ProcParsers {
     /// the trailing columns, so spaces in it survive.
     static func parseDfPk(_ raw: String) -> [ServerStatus.FileSystemInfo.FileSystemInfoElement] {
         var result = [ServerStatus.FileSystemInfo.FileSystemInfoElement]()
-        /// Disks already listed, by device: a disk mounted again elsewhere
-        /// (a bind mount) shows once, at its first mount point.
+        // Disks already listed, by device: a disk mounted again elsewhere
+        // (a bind mount) shows once, at its first mount point.
         var devices = Set<String>()
         for line in raw.components(separatedBy: "\n").dropFirst() where line.count > 0 {
             let cut = splitWhitespaceRuns(line)
@@ -268,7 +288,9 @@ enum ProcParsers {
             }
             let device = String(cut[0])
             guard !isSystemMount(device: device, mount: mount) else { continue }
-            if device.hasPrefix("/dev/"), !devices.insert(device).inserted { continue }
+            if device.hasPrefix("/dev/"), !devices.insert(device).inserted {
+                continue
+            }
             result.append(.init(
                 mountPoint: mount,
                 size: formatKilobytes(size),

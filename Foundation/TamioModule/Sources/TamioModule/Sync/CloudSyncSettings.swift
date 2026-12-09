@@ -5,8 +5,8 @@
 //  The rows of Settings › General › iCloud Sync, the same on the Mac and on iOS.
 //
 
-import TamioDesign
 import SwiftUI
+import TamioDesign
 #if canImport(UIKit)
     import UIKit
 #endif
@@ -139,19 +139,19 @@ public struct CloudSyncSettings: View {
 
     private var statusText: String {
         switch sync.status {
-        case .off: return ""
-        case let .unavailable(reason): return reason
-        case .syncing: return String(localized: "Syncing…")
+        case .off: ""
+        case let .unavailable(reason): reason
+        case .syncing: String(localized: "Syncing…")
         case let .synced(date):
-            return String(localized: "Up to date. Last synced at \(date.formatted(date: .omitted, time: .shortened)).")
+            String(localized: "Up to date. Last synced at \(date.formatted(date: .omitted, time: .shortened)).")
         case .locked:
-            return String(localized: """
+            String(localized: """
             The passphrase on this device does not open what is in iCloud. Enter the one your \
             other device uses, or replace what is stored with this device's data.
             """)
         case .unreadable:
-            return String(localized: "What is in iCloud cannot be read. Replace it with this device's data to go on.")
-        case let .failed(reason): return reason
+            String(localized: "What is in iCloud cannot be read. Replace it with this device's data to go on.")
+        case let .failed(reason): reason
         }
     }
 }
@@ -165,7 +165,9 @@ private struct PassphraseSheet: View {
         /// Choose a new passphrase and store this device's data under it.
         case change
 
-        var id: String { rawValue }
+        var id: String {
+            rawValue
+        }
     }
 
     let purpose: Purpose
@@ -176,15 +178,21 @@ private struct PassphraseSheet: View {
     @State private var again = ""
     @FocusState private var focused: Bool
 
-    private var chooses: Bool { purpose != .enter }
+    private var chooses: Bool {
+        purpose != .enter
+    }
 
     private var problem: String? {
         guard chooses else { return nil }
-        if passphrase.isEmpty { return nil }
+        if passphrase.isEmpty {
+            return nil
+        }
         if passphrase.count < CloudSync.minimumPassphraseLength {
             return String(localized: "At least \(CloudSync.minimumPassphraseLength) characters.")
         }
-        if !again.isEmpty, again != passphrase { return String(localized: "The two do not match.") }
+        if !again.isEmpty, again != passphrase {
+            return String(localized: "The two do not match.")
+        }
         return nil
     }
 
@@ -197,23 +205,23 @@ private struct PassphraseSheet: View {
 
     private var title: String {
         switch purpose {
-        case .create: return String(localized: "Choose a Passphrase")
-        case .enter: return String(localized: "Enter Your Passphrase")
-        case .change: return String(localized: "Choose a New Passphrase")
+        case .create: String(localized: "Choose a Passphrase")
+        case .enter: String(localized: "Enter Your Passphrase")
+        case .change: String(localized: "Choose a New Passphrase")
         }
     }
 
     private var lead: String {
         switch purpose {
         case .create:
-            return String(localized: """
+            String(localized: """
             It encrypts your servers and identities before they leave this device. You will \
             enter it once on each of your devices. It cannot be recovered if you forget it.
             """)
         case .enter:
-            return String(localized: "iCloud already holds data from one of your devices. Enter the passphrase you chose there.")
+            String(localized: "iCloud already holds data from one of your devices. Enter the passphrase you chose there.")
         case .change:
-            return String(localized: """
+            String(localized: """
             What is in iCloud is replaced with this device's servers and identities, encrypted \
             with the new passphrase. Your other devices will ask for it.
             """)

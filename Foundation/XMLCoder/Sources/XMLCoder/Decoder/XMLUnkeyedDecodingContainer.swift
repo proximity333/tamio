@@ -18,10 +18,10 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
     private let container: SharedBox<UnkeyedBox>
 
     /// The path of coding keys taken to get to this point in decoding.
-    public private(set) var codingPath: [CodingKey]
+    private(set) var codingPath: [CodingKey]
 
     /// The index of the element we're about to decode.
-    public private(set) var currentIndex: Int
+    private(set) var currentIndex: Int
 
     // MARK: - Initialization
 
@@ -35,17 +35,17 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
 
     // MARK: - UnkeyedDecodingContainer Methods
 
-    public var count: Int? {
+    var count: Int? {
         container.withShared { unkeyedBox in
             unkeyedBox.count
         }
     }
 
-    public var isAtEnd: Bool {
+    var isAtEnd: Bool {
         currentIndex >= count!
     }
 
-    public mutating func decodeNil() throws -> Bool {
+    mutating func decodeNil() throws -> Bool {
         guard !isAtEnd else {
             throw DecodingError.valueNotFound(Any?.self, DecodingError.Context(
                 codingPath: decoder.codingPath + [XMLKey(index: currentIndex)],
@@ -54,7 +54,7 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
         }
 
         let isNull = container.withShared { unkeyedBox in
-            unkeyedBox[self.currentIndex].isNull
+            unkeyedBox[currentIndex].isNull
         }
 
         if isNull {
@@ -65,7 +65,7 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
         }
     }
 
-    public mutating func decode<T: Decodable>(_ type: T.Type) throws -> T {
+    mutating func decode<T: Decodable>(_ type: T.Type) throws -> T {
         try decode(type) { decoder, box in
             try decoder.unbox(box)
         }
@@ -96,7 +96,7 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
         defer { self.decoder.codingPath.removeLast() }
 
         let box = container.withShared { unkeyedBox in
-            unkeyedBox[self.currentIndex]
+            unkeyedBox[currentIndex]
         }
 
         var value: T?
@@ -134,7 +134,7 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
         return decoded
     }
 
-    public mutating func nestedContainer<NestedKey>(
+    mutating func nestedContainer<NestedKey>(
         keyedBy _: NestedKey.Type
     ) throws -> KeyedDecodingContainer<NestedKey> {
         decoder.codingPath.append(XMLKey(index: currentIndex))
@@ -150,7 +150,7 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
         }
 
         let value = container.withShared { unkeyedBox in
-            unkeyedBox[self.currentIndex]
+            unkeyedBox[currentIndex]
         }
         guard !value.isNull else {
             throw DecodingError.valueNotFound(KeyedDecodingContainer<NestedKey>.self, DecodingError.Context(
@@ -173,7 +173,7 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
         return KeyedDecodingContainer(container)
     }
 
-    public mutating func nestedUnkeyedContainer() throws -> UnkeyedDecodingContainer {
+    mutating func nestedUnkeyedContainer() throws -> UnkeyedDecodingContainer {
         decoder.codingPath.append(XMLKey(index: currentIndex))
         defer { self.decoder.codingPath.removeLast() }
 
@@ -187,7 +187,7 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
         }
 
         let value = container.withShared { unkeyedBox in
-            unkeyedBox[self.currentIndex]
+            unkeyedBox[currentIndex]
         }
         guard !value.isNull else {
             throw DecodingError.valueNotFound(UnkeyedDecodingContainer.self, DecodingError.Context(
@@ -206,7 +206,7 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
         return XMLUnkeyedDecodingContainer(referencing: decoder, wrapping: unkeyedContainer)
     }
 
-    public mutating func superDecoder() throws -> Decoder {
+    mutating func superDecoder() throws -> Decoder {
         decoder.codingPath.append(XMLKey(index: currentIndex))
         defer { self.decoder.codingPath.removeLast() }
 
@@ -218,7 +218,7 @@ struct XMLUnkeyedDecodingContainer: UnkeyedDecodingContainer {
         }
 
         let value = container.withShared { unkeyedBox in
-            unkeyedBox[self.currentIndex]
+            unkeyedBox[currentIndex]
         }
         currentIndex += 1
 

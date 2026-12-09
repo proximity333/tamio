@@ -38,7 +38,9 @@ public class TamioStore: ObservableObject, @unchecked Sendable {
         disableConformation = UDDisableConformation
         monitorInterval = UDMonitorInterval
         terminalFontSize = UDTerminalFontSize
-        if timeout <= 0 { timeout = 5 }
+        if timeout <= 0 {
+            timeout = 5
+        }
 
         if let read = readEncryptedDefault(
             from: .identityGroupEncrypted,

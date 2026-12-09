@@ -18,7 +18,7 @@ struct XMLChoiceEncodingContainer<K: CodingKey>: KeyedEncodingContainerProtocol 
     private var container: SharedBox<ChoiceBox>
 
     /// The path of coding keys taken to get to this point in encoding.
-    public private(set) var codingPath: [CodingKey]
+    private(set) var codingPath: [CodingKey]
 
     // MARK: - Initialization
 
@@ -66,15 +66,15 @@ struct XMLChoiceEncodingContainer<K: CodingKey>: KeyedEncodingContainerProtocol 
 
     // MARK: - KeyedEncodingContainerProtocol Methods
 
-    public mutating func encodeNil(forKey key: Key) throws {
+    mutating func encodeNil(forKey key: Key) throws {
         container.withShared {
             $0.key = converted(key).stringValue
             $0.element = NullBox()
         }
     }
 
-    public mutating func encode<T: Encodable>(
-        _ value: T,
+    mutating func encode(
+        _ value: some Encodable,
         forKey key: Key
     ) throws {
         try encode(value, forKey: key) { encoder, value in
@@ -114,14 +114,14 @@ struct XMLChoiceEncodingContainer<K: CodingKey>: KeyedEncodingContainerProtocol 
         try elementEncoder(value, key, box)
     }
 
-    public mutating func nestedContainer<NestedKey>(
+    mutating func nestedContainer<NestedKey>(
         keyedBy _: NestedKey.Type,
         forKey key: Key
     ) -> KeyedEncodingContainer<NestedKey> {
         if NestedKey.self is XMLChoiceCodingKey.Type {
-            return nestedChoiceContainer(keyedBy: NestedKey.self, forKey: key)
+            nestedChoiceContainer(keyedBy: NestedKey.self, forKey: key)
         } else {
-            return nestedKeyedContainer(keyedBy: NestedKey.self, forKey: key)
+            nestedKeyedContainer(keyedBy: NestedKey.self, forKey: key)
         }
     }
 
@@ -169,7 +169,7 @@ struct XMLChoiceEncodingContainer<K: CodingKey>: KeyedEncodingContainerProtocol 
         return KeyedEncodingContainer(container)
     }
 
-    public mutating func nestedUnkeyedContainer(
+    mutating func nestedUnkeyedContainer(
         forKey key: Key
     ) -> UnkeyedEncodingContainer {
         let sharedUnkeyed = SharedBox(UnkeyedBox())
@@ -188,7 +188,7 @@ struct XMLChoiceEncodingContainer<K: CodingKey>: KeyedEncodingContainerProtocol 
         )
     }
 
-    public mutating func superEncoder() -> Encoder {
+    mutating func superEncoder() -> Encoder {
         XMLReferencingEncoder(
             referencing: encoder,
             key: XMLKey.super,
@@ -197,7 +197,7 @@ struct XMLChoiceEncodingContainer<K: CodingKey>: KeyedEncodingContainerProtocol 
         )
     }
 
-    public mutating func superEncoder(forKey key: Key) -> Encoder {
+    mutating func superEncoder(forKey key: Key) -> Encoder {
         XMLReferencingEncoder(
             referencing: encoder,
             key: key,

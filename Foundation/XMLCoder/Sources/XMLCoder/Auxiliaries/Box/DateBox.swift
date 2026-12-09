@@ -70,7 +70,7 @@ struct DateBox: Equatable {
             return milliseconds.description
         case .iso8601:
             if #available(macOS 10.12, iOS 10.0, watchOS 3.0, tvOS 10.0, *) {
-                return _iso8601Formatter.string(from: self.unboxed)
+                return _iso8601Formatter.string(from: unboxed)
             } else {
                 fatalError("ISO8601DateFormatter is unavailable on this platform.")
             }

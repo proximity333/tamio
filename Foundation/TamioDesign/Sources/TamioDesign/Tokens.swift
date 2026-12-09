@@ -110,57 +110,155 @@ extension Color {
 /// Color tokens. Usage notes follow the design system's token table.
 public extension ShapeStyle where Self == Color {
     /// Window background behind the sidebar and the card grid.
-    static var rxWindow: Color { RXPalette.window }
+    static var rxWindow: Color {
+        RXPalette.window
+    }
+
     /// Fill of the selected sidebar row.
-    static var rxSidebarSelected: Color { RXPalette.sidebarSelected }
+    static var rxSidebarSelected: Color {
+        RXPalette.sidebarSelected
+    }
+
     /// Card fill.
-    static var rxSurface: Color { RXPalette.surface }
+    static var rxSurface: Color {
+        RXPalette.surface
+    }
+
     /// Tracks of segmented controls and usage bars; inset areas inside a card.
-    static var rxSurfaceSunken: Color { RXPalette.surfaceSunken }
+    static var rxSurfaceSunken: Color {
+        RXPalette.surfaceSunken
+    }
+
     /// Fill of toolbar status pills.
-    static var rxPill: Color { RXPalette.pill }
+    static var rxPill: Color {
+        RXPalette.pill
+    }
+
     /// 1px dividers, list separators, chart gridlines.
-    static var rxHairline: Color { RXPalette.hairline }
+    static var rxHairline: Color {
+        RXPalette.hairline
+    }
+
     /// 1px border of bordered buttons, fields and segmented tracks.
-    static var rxControlBorder: Color { RXPalette.controlBorder }
+    static var rxControlBorder: Color {
+        RXPalette.controlBorder
+    }
+
     /// Primary text and numbers.
-    static var rxInk: Color { RXPalette.ink }
+    static var rxInk: Color {
+        RXPalette.ink
+    }
+
     /// Captions, section labels and units.
-    static var rxInkSecondary: Color { RXPalette.inkSecondary }
+    static var rxInkSecondary: Color {
+        RXPalette.inkSecondary
+    }
+
     /// Chart axes and scale hints on `surface` only.
-    static var rxInkTertiary: Color { RXPalette.inkTertiary }
+    static var rxInkTertiary: Color {
+        RXPalette.inkTertiary
+    }
+
     /// Tamio indigo: first data series, selection, links, focus.
-    static var rxAccent: Color { RXPalette.accent }
+    static var rxAccent: Color {
+        RXPalette.accent
+    }
+
     /// Text and icons on an `accent` fill.
-    static var rxOnAccent: Color { RXPalette.onAccent }
+    static var rxOnAccent: Color {
+        RXPalette.onAccent
+    }
+
     /// A solid fill in the accent colour, under `onAccent` text or symbols:
     /// in Dark mode a deeper indigo than `accent`, which is light for text
     /// on dark and too light for white on it.
-    static var rxAccentSolid: Color { RXPalette.accentSolid }
+    static var rxAccentSolid: Color {
+        RXPalette.accentSolid
+    }
+
     /// Second data series.
-    static var rxSeries2: Color { RXPalette.series2 }
-    static var rxSeries2Fill: Color { RXPalette.series2Fill }
-    static var rxAccentFill: Color { RXPalette.accentFill }
+    static var rxSeries2: Color {
+        RXPalette.series2
+    }
+
+    static var rxSeries2Fill: Color {
+        RXPalette.series2Fill
+    }
+
+    static var rxAccentFill: Color {
+        RXPalette.accentFill
+    }
+
     /// Selected segment of a segmented control.
-    static var rxSegmentSelected: Color { RXPalette.segmentSelected }
-    static var rxOnSegment: Color { RXPalette.onSegment }
-    static var rxSuccess: Color { RXPalette.success }
-    static var rxSuccessHalo: Color { RXPalette.successHalo }
-    static var rxWarning: Color { RXPalette.warning }
-    static var rxDanger: Color { RXPalette.danger }
-    static var rxRowSelected: Color { RXPalette.rowSelected }
-    static var rxRowHover: Color { RXPalette.rowHover }
+    static var rxSegmentSelected: Color {
+        RXPalette.segmentSelected
+    }
+
+    static var rxOnSegment: Color {
+        RXPalette.onSegment
+    }
+
+    static var rxSuccess: Color {
+        RXPalette.success
+    }
+
+    static var rxSuccessHalo: Color {
+        RXPalette.successHalo
+    }
+
+    static var rxWarning: Color {
+        RXPalette.warning
+    }
+
+    static var rxDanger: Color {
+        RXPalette.danger
+    }
+
+    static var rxRowSelected: Color {
+        RXPalette.rowSelected
+    }
+
+    static var rxRowHover: Color {
+        RXPalette.rowHover
+    }
+
     /// Dims the window behind a sheet or dialog.
-    static var rxScrim: Color { RXPalette.scrim }
+    static var rxScrim: Color {
+        RXPalette.scrim
+    }
+
     /// Terminal surface in both themes; also code previews.
-    static var rxTerminalBackground: Color { RXPalette.terminalBackground }
-    static var rxTerminalForeground: Color { RXPalette.terminalForeground }
-    static var rxTerminalMuted: Color { RXPalette.terminalMuted }
-    static var rxTerminalGreen: Color { RXPalette.terminalGreen }
-    static var rxTerminalBlue: Color { RXPalette.terminalBlue }
-    static var rxTerminalYellow: Color { RXPalette.terminalYellow }
-    static var rxTerminalRed: Color { RXPalette.terminalRed }
-    static var rxTerminalCursor: Color { RXPalette.terminalCursor }
+    static var rxTerminalBackground: Color {
+        RXPalette.terminalBackground
+    }
+
+    static var rxTerminalForeground: Color {
+        RXPalette.terminalForeground
+    }
+
+    static var rxTerminalMuted: Color {
+        RXPalette.terminalMuted
+    }
+
+    static var rxTerminalGreen: Color {
+        RXPalette.terminalGreen
+    }
+
+    static var rxTerminalBlue: Color {
+        RXPalette.terminalBlue
+    }
+
+    static var rxTerminalYellow: Color {
+        RXPalette.terminalYellow
+    }
+
+    static var rxTerminalRed: Color {
+        RXPalette.terminalRed
+    }
+
+    static var rxTerminalCursor: Color {
+        RXPalette.terminalCursor
+    }
 }
 
 enum RXPalette {

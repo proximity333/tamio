@@ -130,7 +130,7 @@ public struct StatusCard<More: View, Context: View>: View {
         .help(title)
     }
 
-    func unfollowed(_ read: RDMachine) -> some View {
+    func unfollowed(_: RDMachine) -> some View {
         HStack(spacing: RX.Space.s3) {
             Image(rx: "key")
                 .foregroundStyle(.rxInkSecondary)
@@ -171,18 +171,18 @@ struct StatusPhaseDot: View {
 
         var color: Color {
             switch session.phase {
-            case .connected: return session.status.hasData ? .rxSuccess : .rxWarning
-            case .connecting: return .rxWarning
-            case .failed, .closed: return .rxDanger
+            case .connected: session.status.hasData ? .rxSuccess : .rxWarning
+            case .connecting: .rxWarning
+            case .failed, .closed: .rxDanger
             }
         }
 
         var help: String {
             switch session.phase {
-            case .connected: return String(localized: "Live")
-            case .connecting: return String(localized: "Connecting…")
-            case let .failed(message): return String(localized: "Offline: \(message)")
-            case .closed: return String(localized: "Closed")
+            case .connected: String(localized: "Live")
+            case .connecting: String(localized: "Connecting…")
+            case let .failed(message): String(localized: "Offline: \(message)")
+            case .closed: String(localized: "Closed")
             }
         }
     }
@@ -200,8 +200,12 @@ struct SystemLine: View {
         let release = system.releaseName
         let uptime = system.uptimeSec > 0 ? String(localized: "up \(RXFormat.duration(system.uptimeSec))") : ""
         FirstThatFits {
-            if showsText, !release.isEmpty, !uptime.isEmpty { line(release + " · " + uptime) }
-            if showsText, !release.isEmpty { line(release) }
+            if showsText, !release.isEmpty, !uptime.isEmpty {
+                line(release + " · " + uptime)
+            }
+            if showsText, !release.isEmpty {
+                line(release)
+            }
             OSLogo(session: session, size: 12)
         }
     }
@@ -224,7 +228,9 @@ public struct StatusSlots: View {
     @ObservedObject var session: MonitorSession
     let machine: RDMachine.ID
 
-    public static var height: CGFloat { 60 }
+    public static var height: CGFloat {
+        60
+    }
 
     public init(session: MonitorSession, machine: RDMachine.ID) {
         self.session = session
@@ -360,7 +366,9 @@ public struct ServerCardsGrid<More: View, Context: View>: View {
                     // A click shows the card's server in the panel; the panel's
                     // close button and Esc put it away.
                     StatusCard(machine: machine.id, selected: selection == machine.id, select: {
-                        if selection != machine.id { selection = machine.id }
+                        if selection != machine.id {
+                            selection = machine.id
+                        }
                     }, more: { more(machine.id) }, context: { context(machine.id) })
                 }
             }

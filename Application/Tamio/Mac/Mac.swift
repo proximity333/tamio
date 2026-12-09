@@ -8,7 +8,6 @@
 //
 
 import AppKit
-import SwiftUI
 import TamioModule
 
 enum Mac {
@@ -23,7 +22,9 @@ enum Mac {
         case "dark": NSApp.appearance = NSAppearance(named: .darkAqua)
         default: NSApp.appearance = nil
         }
-        for item in MacStatusItem.live.allObjects { item.popover?.appearance = NSApp.appearance }
+        for item in MacStatusItem.live.allObjects {
+            item.popover?.appearance = NSApp.appearance
+        }
     }
 
     /// The standard About panel, with the copyright set in lines: Tamio's
@@ -50,7 +51,9 @@ enum Mac {
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
         if let target = window ?? mainWindow {
-            if target.isMiniaturized { target.deminiaturize(nil) }
+            if target.isMiniaturized {
+                target.deminiaturize(nil)
+            }
             target.makeKeyAndOrderFront(nil)
         }
     }
@@ -72,12 +75,22 @@ enum Mac {
     /// the Dock and stays in the menu bar.
     @MainActor static func setAccessory(_ accessory: Bool) {
         let policy: NSApplication.ActivationPolicy = accessory ? .accessory : .regular
-        if NSApp.activationPolicy() != policy { NSApp.setActivationPolicy(policy) }
+        if NSApp.activationPolicy() != policy {
+            NSApp.setActivationPolicy(policy)
+        }
     }
 
-    @MainActor static var commandHeld: Bool { NSEvent.modifierFlags.contains(.command) }
-    @MainActor static var shiftHeld: Bool { NSEvent.modifierFlags.contains(.shift) }
-    @MainActor static var isFrontmost: Bool { NSApp.isActive }
+    @MainActor static var commandHeld: Bool {
+        NSEvent.modifierFlags.contains(.command)
+    }
+
+    @MainActor static var shiftHeld: Bool {
+        NSEvent.modifierFlags.contains(.shift)
+    }
+
+    @MainActor static var isFrontmost: Bool {
+        NSApp.isActive
+    }
 
     // MARK: Windows
 
@@ -87,7 +100,9 @@ enum Mac {
     }
 
     @MainActor static var mainWindow: NSWindow? {
-        if let key = NSApp.keyWindow, ordinaryWindows.contains(key) { return key }
+        if let key = NSApp.keyWindow, ordinaryWindows.contains(key) {
+            return key
+        }
         return ordinaryWindows.first(where: \.isVisible) ?? ordinaryWindows.first
     }
 
@@ -116,7 +131,9 @@ enum Mac {
         // File… in New SSH Key) would otherwise never appear.
         MainActor.assumeIsolated {
             guard var window = mainWindow, window.isVisible else { return nil }
-            while let sheet = window.attachedSheet { window = sheet }
+            while let sheet = window.attachedSheet {
+                window = sheet
+            }
             return window
         }
     }
@@ -135,10 +152,14 @@ enum Mac {
     ) {
         let alert = NSAlert()
         alert.messageText = message
-        if let informative { alert.informativeText = informative }
+        if let informative {
+            alert.informativeText = informative
+        }
         for (index, title) in buttons.enumerated() {
             let button = alert.addButton(withTitle: title)
-            if index == 0 { button.hasDestructiveAction = destructiveFirstButton }
+            if index == 0 {
+                button.hasDestructiveAction = destructiveFirstButton
+            }
         }
         var field: NSTextField?
         if let textField {
@@ -182,9 +203,15 @@ enum Mac {
         completion: @escaping ([URL]) -> Void
     ) {
         let panel = NSOpenPanel()
-        if let message { panel.message = message }
-        if let prompt { panel.prompt = prompt }
-        if let directory { panel.directoryURL = directory }
+        if let message {
+            panel.message = message
+        }
+        if let prompt {
+            panel.prompt = prompt
+        }
+        if let directory {
+            panel.directoryURL = directory
+        }
         panel.canChooseFiles = canChooseFiles
         panel.canChooseDirectories = canChooseDirectories
         panel.allowsMultipleSelection = allowsMultipleSelection
@@ -221,7 +248,11 @@ enum Mac {
             UInt32(account.utf8.count), account,
             &length, &data, nil
         )
-        defer { if let data { SecKeychainItemFreeContent(nil, data) } }
+        defer {
+            if let data {
+                SecKeychainItemFreeContent(nil, data)
+            }
+        }
         switch status {
         case errSecSuccess:
             guard let data, let value = String(data: Data(bytes: data, count: Int(length)), encoding: .utf8) else {

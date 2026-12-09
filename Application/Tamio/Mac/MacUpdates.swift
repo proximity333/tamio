@@ -59,7 +59,9 @@ extension Mac {
 final class UpdateReminders: NSObject, SPUStandardUserDriverDelegate {
     var notice: ((String?) -> Void)?
 
-    var supportsGentleScheduledUpdateReminders: Bool { true }
+    var supportsGentleScheduledUpdateReminders: Bool {
+        true
+    }
 
     func standardUserDriverShouldHandleShowingScheduledUpdate(_: SUAppcastItem, andInImmediateFocus _: Bool) -> Bool {
         false

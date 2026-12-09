@@ -14,10 +14,22 @@ final class TerminalCallbacks: @unchecked Sendable {
     private var requestedFontSize = 14
     private var decoder = TerminalInputDecoder()
 
-    func setInput(_ callback: ((String) -> Void)?) { lock.withLock { input = callback } }
-    func setTitle(_ callback: ((String) -> Void)?) { lock.withLock { title = callback } }
-    func setBell(_ callback: (() -> Void)?) { lock.withLock { bell = callback } }
-    func setClose(_ callback: (() -> Void)?) { lock.withLock { close = callback } }
+    func setInput(_ callback: ((String) -> Void)?) {
+        lock.withLock { input = callback }
+    }
+
+    func setTitle(_ callback: ((String) -> Void)?) {
+        lock.withLock { title = callback }
+    }
+
+    func setBell(_ callback: (() -> Void)?) {
+        lock.withLock { bell = callback }
+    }
+
+    func setClose(_ callback: (() -> Void)?) {
+        lock.withLock { close = callback }
+    }
+
     func setResize(_ callback: ((CGSize) -> Void)?) {
         lock.withLock { resize = callback }
         DispatchQueue.main.async { [self] in
@@ -26,15 +38,25 @@ final class TerminalCallbacks: @unchecked Sendable {
         }
     }
 
-    var terminalSize: CGSize { lock.withLock { size } }
-    var fontSize: Int { lock.withLock { requestedFontSize } }
-    func setFontSize(_ value: Int) { lock.withLock { requestedFontSize = value } }
+    var terminalSize: CGSize {
+        lock.withLock { size }
+    }
+
+    var fontSize: Int {
+        lock.withLock { requestedFontSize }
+    }
+
+    func setFontSize(_ value: Int) {
+        lock.withLock { requestedFontSize = value }
+    }
 
     func receiveInput(_ data: Data) {
         // Decode on the delivery queue so split UTF-8 sequences retain byte order.
         DispatchQueue.main.async { [self] in
             let (callback, text) = lock.withLock { (input, decoder.append(data)) }
-            if !text.isEmpty { callback?(text) }
+            if !text.isEmpty {
+                callback?(text)
+            }
         }
     }
 
@@ -50,9 +72,17 @@ final class TerminalCallbacks: @unchecked Sendable {
         }
     }
 
-    @MainActor func receiveTitle(_ value: String) { lock.withLock { title }?(value) }
-    @MainActor func receiveBell() { lock.withLock { bell }?() }
-    @MainActor func receiveClose() { lock.withLock { close }?() }
+    @MainActor func receiveTitle(_ value: String) {
+        lock.withLock { title }?(value)
+    }
+
+    @MainActor func receiveBell() {
+        lock.withLock { bell }?()
+    }
+
+    @MainActor func receiveClose() {
+        lock.withLock { close }?()
+    }
 }
 
 /// NSRemoteShell accepts String input. Hold incomplete UTF-8 suffixes instead of
@@ -66,14 +96,15 @@ struct TerminalInputDecoder {
         var end = bytes.count
         if let lead = bytes.indices.last(where: { bytes[$0] & 0xC0 != 0x80 }) {
             let first = bytes[lead]
-            let count: Int
-            switch first {
-            case 0xC2...0xDF: count = 2
-            case 0xE0...0xEF: count = 3
-            case 0xF0...0xF4: count = 4
-            default: count = 1
+            let count = switch first {
+            case 0xC2 ... 0xDF: 2
+            case 0xE0 ... 0xEF: 3
+            case 0xF0 ... 0xF4: 4
+            default: 1
             }
-            if bytes.count - lead < count { end = lead }
+            if bytes.count - lead < count {
+                end = lead
+            }
         }
         let text = String(decoding: pending.prefix(end), as: UTF8.self)
         pending = Data(pending.dropFirst(end))

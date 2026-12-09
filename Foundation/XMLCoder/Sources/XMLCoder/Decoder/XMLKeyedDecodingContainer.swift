@@ -24,7 +24,7 @@ struct XMLKeyedDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol {
     private let container: KeyedContainer
 
     /// The path of coding keys taken to get to this point in decoding.
-    public private(set) var codingPath: [CodingKey]
+    private(set) var codingPath: [CodingKey]
 
     // MARK: - Initialization
 
@@ -44,7 +44,7 @@ struct XMLKeyedDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol {
 
     // MARK: - KeyedDecodingContainerProtocol Methods
 
-    public var allKeys: [Key] {
+    var allKeys: [Key] {
         let elementKeys = container.withShared { keyedBox in
             keyedBox.elements.keys.compactMap { Key(stringValue: $0) }
         }
@@ -56,7 +56,7 @@ struct XMLKeyedDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol {
         return attributeKeys + elementKeys
     }
 
-    public func contains(_ key: Key) -> Bool {
+    func contains(_ key: Key) -> Bool {
         let elements = container.withShared { keyedBox in
             keyedBox.elements[key.stringValue]
         }
@@ -68,7 +68,7 @@ struct XMLKeyedDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol {
         return !elements.isEmpty || !attributes.isEmpty
     }
 
-    public func decodeNil(forKey key: Key) throws -> Bool {
+    func decodeNil(forKey key: Key) throws -> Bool {
         let elements = container.withShared { keyedBox in
             keyedBox.elements[key.stringValue]
         }
@@ -86,7 +86,7 @@ struct XMLKeyedDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol {
         return box?.isNull ?? true
     }
 
-    public func decode<T: Decodable>(
+    func decode<T: Decodable>(
         _ type: T.Type, forKey key: Key
     ) throws -> T {
         let attributeFound = container.withShared { keyedBox in
@@ -108,7 +108,7 @@ struct XMLKeyedDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol {
         return try decodeConcrete(type, forKey: key)
     }
 
-    public func nestedContainer<NestedKey>(
+    func nestedContainer<NestedKey>(
         keyedBy _: NestedKey.Type, forKey key: Key
     ) throws -> KeyedDecodingContainer<NestedKey> {
         decoder.codingPath.append(key)
@@ -155,7 +155,7 @@ struct XMLKeyedDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol {
         return KeyedDecodingContainer(container)
     }
 
-    public func nestedUnkeyedContainer(
+    func nestedUnkeyedContainer(
         forKey key: Key
     ) throws -> UnkeyedDecodingContainer {
         decoder.codingPath.append(key)
@@ -176,11 +176,11 @@ struct XMLKeyedDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol {
         }
     }
 
-    public func superDecoder() throws -> Decoder {
+    func superDecoder() throws -> Decoder {
         try _superDecoder(forKey: XMLKey.super)
     }
 
-    public func superDecoder(forKey key: Key) throws -> Decoder {
+    func superDecoder(forKey key: Key) throws -> Decoder {
         try _superDecoder(forKey: key)
     }
 }
@@ -220,9 +220,8 @@ extension XMLKeyedDecodingContainer {
         try decodeConcrete(type, forKey: key)
     }
 
-    private func decodeFloatingPoint<T>(_ type: T.Type,
-                                        forKey key: Key) throws -> T
-        where T: BinaryFloatingPoint & Decodable
+    private func decodeFloatingPoint<T: BinaryFloatingPoint & Decodable>(_ type: T.Type,
+                                                                         forKey key: Key) throws -> T
     {
         try decodeConcrete(type, forKey: key)
     }
@@ -243,9 +242,9 @@ extension XMLKeyedDecodingContainer {
             .withShared { keyedBox -> [KeyedBox.Element] in
                 keyedBox.elements[key.stringValue].map {
                     if let singleKeyed = $0 as? SingleKeyedBox {
-                        return singleKeyed.element.isNull ? singleKeyed : singleKeyed.element
+                        singleKeyed.element.isNull ? singleKeyed : singleKeyed.element
                     } else {
-                        return $0
+                        $0
                     }
                 }
             }
@@ -298,24 +297,23 @@ extension XMLKeyedDecodingContainer {
             }
         }
 
-        let value: T?
-        if !(type is AnySequence.Type), let unkeyedBox = box as? UnkeyedBox,
-           let first = unkeyedBox.first
+        let value: T? = if !(type is AnySequence.Type), let unkeyedBox = box as? UnkeyedBox,
+                           let first = unkeyedBox.first
         {
             // Handle case where we have held onto a `SingleKeyedBox`
             if let singleKeyed = first as? SingleKeyedBox {
                 if singleKeyed.element.isNull {
-                    value = try decoder.unbox(singleKeyed)
+                    try decoder.unbox(singleKeyed)
                 } else {
-                    value = try decoder.unbox(singleKeyed.element)
+                    try decoder.unbox(singleKeyed.element)
                 }
             } else {
-                value = try decoder.unbox(first)
+                try decoder.unbox(first)
             }
         } else if box.isNull, let type = type as? XMLOptionalAttributeProtocol.Type, let nullAttribute = type.init() as? T {
-            value = nullAttribute
+            nullAttribute
         } else {
-            value = try decoder.unbox(box)
+            try decoder.unbox(box)
         }
 
         if value == nil, let type = type as? AnyOptional.Type,
@@ -335,8 +333,7 @@ extension XMLKeyedDecodingContainer {
     }
 
     private func getAttributeBox(_ attributes: [KeyedBox.Attribute], _: Key) throws -> Box {
-        let attributeBox = attributes.first ?? NullBox()
-        return attributeBox
+        attributes.first ?? NullBox()
     }
 
     private func getAttributeOrElementBox(_ attributes: [KeyedBox.Attribute], _ elements: [KeyedBox.Element], _ key: Key) throws -> Box {

@@ -33,13 +33,19 @@ struct ConfigLayout {
     struct Group: Identifiable {
         let id: String
         let englishTitle: String
-        var title: String { ConfigLayout.tr("group.\(id).title", default: englishTitle) }
-        func title(in bundle: Bundle) -> String { ConfigLayout.tr("group.\(id).title", default: englishTitle, bundle: bundle) }
+        var title: String {
+            ConfigLayout.tr("group.\(id).title", default: englishTitle)
+        }
+
+        func title(in bundle: Bundle) -> String {
+            ConfigLayout.tr("group.\(id).title", default: englishTitle, bundle: bundle)
+        }
+
         let items: [Item]
 
         init(_ id: String, _ title: String, _ items: [Item]) {
             self.id = id
-            self.englishTitle = title
+            englishTitle = title
             self.items = items
         }
 
@@ -65,15 +71,21 @@ struct ConfigLayout {
 
         let id: String
         let englishTitle: String
-        var title: String { ConfigLayout.tr("category.\(id).title", default: englishTitle) }
-        func title(in bundle: Bundle) -> String { ConfigLayout.tr("category.\(id).title", default: englishTitle, bundle: bundle) }
+        var title: String {
+            ConfigLayout.tr("category.\(id).title", default: englishTitle)
+        }
+
+        func title(in bundle: Bundle) -> String {
+            ConfigLayout.tr("category.\(id).title", default: englishTitle, bundle: bundle)
+        }
+
         let icon: String
         let section: Section
         let groups: [Group]
 
         init(id: String, title: String, icon: String, section: Section, groups: [Group]) {
             self.id = id
-            self.englishTitle = title
+            englishTitle = title
             self.icon = icon
             self.section = section
             self.groups = groups
@@ -82,7 +94,9 @@ struct ConfigLayout {
         /// Ghostty keys in this category.
         var keys: [String] {
             groups.flatMap(\.items).compactMap { item in
-                if case let .setting(key) = item { return key }
+                if case let .setting(key) = item {
+                    return key
+                }
                 return nil
             }
         }
@@ -90,7 +104,9 @@ struct ConfigLayout {
         /// Shows the live terminal preview: the categories whose changes can
         /// be seen in it (text, colours, cursor, the window's transparency
         /// and padding), not those whose settings it would not show.
-        var previews: Bool { ["text", "colors", "cursor", "window"].contains(id) }
+        var previews: Bool {
+            ["text", "colors", "cursor", "window"].contains(id)
+        }
     }
 
     static let categories: [Category] = [
@@ -177,7 +193,9 @@ struct ConfigLayout {
     static let categoryOfKey: [String: Category] = {
         var result: [String: Category] = [:]
         for category in categories {
-            for key in category.keys where result[key] == nil { result[key] = category }
+            for key in category.keys where result[key] == nil {
+                result[key] = category
+            }
         }
         return result
     }()
@@ -186,13 +204,17 @@ struct ConfigLayout {
         var result: [String: Group] = [:]
         for category in categories {
             for group in category.groups {
-                for case let .setting(key) in group.items where result[key] == nil { result[key] = group }
+                for case let .setting(key) in group.items where result[key] == nil {
+                    result[key] = group
+                }
             }
         }
         return result
     }()
 
-    static func category(_ id: String) -> Category? { categories.first { $0.id == id } }
+    static func category(_ id: String) -> Category? {
+        categories.first { $0.id == id }
+    }
 
     // MARK: Wording
 
@@ -249,7 +271,9 @@ struct ConfigLayout {
     }
 
     static func englishSummary(_ setting: ConfigSetting) -> String {
-        if let wording = wording[setting.key]?.summary { return wording }
+        if let wording = wording[setting.key]?.summary {
+            return wording
+        }
         let plain = setting.description
             .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
             .replacingOccurrences(of: "`", with: "")

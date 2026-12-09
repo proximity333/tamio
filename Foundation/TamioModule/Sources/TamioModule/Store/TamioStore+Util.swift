@@ -110,7 +110,9 @@ public extension TamioStore {
 
     /// Whether changes are being saved. False when the master key could not be
     /// read: the data on disk is left as it is until the key is available again.
-    public static var savesChanges: Bool { !crypto.isEphemeral }
+    static var savesChanges: Bool {
+        !crypto.isEphemeral
+    }
 
     /// Writes of what the store keeps land on the main thread: the debounce
     /// table is main-thread state, and CloudSync's generation counting and
@@ -123,7 +125,7 @@ public extension TamioStore {
         #endif
     }
 
-    func storeEncryptedDefault<T: Codable>(to key: UserDefaultKey, with data: T) {
+    func storeEncryptedDefault(to key: UserDefaultKey, with data: some Codable) {
         guard !crypto.isEphemeral else { return }
         storeWritePrecondition()
         onMainThread {
@@ -173,7 +175,7 @@ public extension TamioStore {
             if machine.remoteAddress == withAddr,
                machine.remotePort == withPort
             {
-                if let withUsername = withUsername {
+                if let withUsername {
                     let identity = machine.associatedIdentity
                         .flatMap(UUID.init(uuidString:))
                         .map { identityGroup[$0] }

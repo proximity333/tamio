@@ -10,7 +10,9 @@ import Foundation
 public extension ServerStatus {
     struct DiskIOInfo: Codable, Equatable, Hashable {
         public struct Device: Codable, Equatable, Hashable, Identifiable {
-            public var id: String { name }
+            public var id: String {
+                name
+            }
 
             public let name: String
             public let readBytesPerSec: Int
@@ -41,12 +43,21 @@ public extension ServerStatus {
 
         public let devices: [Device]
 
-        public init() { devices = [] }
+        public init() {
+            devices = []
+        }
 
-        public init(devices: [Device]) { self.devices = devices }
+        public init(devices: [Device]) {
+            self.devices = devices
+        }
 
-        public var readBytesPerSec: Int { devices.map(\.readBytesPerSec).reduce(0, +) }
-        public var writeBytesPerSec: Int { devices.map(\.writeBytesPerSec).reduce(0, +) }
+        public var readBytesPerSec: Int {
+            devices.map(\.readBytesPerSec).reduce(0, +)
+        }
+
+        public var writeBytesPerSec: Int {
+            devices.map(\.writeBytesPerSec).reduce(0, +)
+        }
 
         /// One sample's counters for one device.
         struct Counters {
@@ -81,7 +92,9 @@ public extension ServerStatus {
             for other in names where other != name && name.hasPrefix(other) {
                 let rest = name.dropFirst(other.count)
                 let digits = rest.hasPrefix("p") ? rest.dropFirst() : rest
-                if !digits.isEmpty, digits.allSatisfy(\.isNumber) { return false }
+                if !digits.isEmpty, digits.allSatisfy(\.isNumber) {
+                    return false
+                }
             }
             return true
         }

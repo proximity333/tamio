@@ -9,8 +9,12 @@ import SwiftUI
 
 /// Usage color for disks and VRAM: `warning` at 75%, `danger` at 90%.
 public func rxUsageColor(_ percent: Double, base: Color = .rxAccent) -> Color {
-    if percent >= 90 { return .rxDanger }
-    if percent >= 75 { return .rxWarning }
+    if percent >= 90 {
+        return .rxDanger
+    }
+    if percent >= 75 {
+        return .rxWarning
+    }
     return base
 }
 
@@ -19,7 +23,10 @@ public struct UsageBar: View {
     public struct Segment: Identifiable {
         /// Stable across rebuilds as long as a bar's segments keep their
         /// labels; one bar must not repeat a label.
-        public var id: String { label }
+        public var id: String {
+            label
+        }
+
         let label: String
         let fraction: Double
         let color: Color
@@ -113,7 +120,7 @@ public struct LegendItem: View {
     }
 
     @_disfavoredOverload
-    public init<S: StringProtocol>(_ title: S, value: String, color: Color, outlined: Bool = false) {
+    public init(_ title: some StringProtocol, value: String, color: Color, outlined: Bool = false) {
         self.title = Text(verbatim: String(title))
         self.value = value
         self.color = color
@@ -233,7 +240,10 @@ public struct CoreTile: View {
 /// 4pt `accent` progress bar.
 public struct RXProgressBar: View {
     let fraction: Double
-    public init(_ fraction: Double) { self.fraction = fraction }
+    public init(_ fraction: Double) {
+        self.fraction = fraction
+    }
+
     public var body: some View {
         UsageBar(fraction: fraction, height: 4)
     }

@@ -72,13 +72,11 @@ import UIKit
         open var iconView: UIView?
 
         private lazy var backgroundView: UIVisualEffectView = {
-            let view: UIVisualEffectView = {
-                if #available(iOS 13.0, *) {
-                    return UIVisualEffectView(effect: UIBlurEffect(style: .systemThickMaterial))
-                } else {
-                    return UIVisualEffectView(effect: UIBlurEffect(style: .light))
-                }
-            }()
+            let view = if #available(iOS 13.0, *) {
+                UIVisualEffectView(effect: UIBlurEffect(style: .systemThickMaterial))
+            } else {
+                UIVisualEffectView(effect: UIBlurEffect(style: .light))
+            }
             view.isUserInteractionEnabled = false
             return view
         }()
@@ -92,7 +90,7 @@ import UIKit
             commonInit()
             layout = SPIndicatorLayout(for: preset)
             setTitle(title)
-            if let message = message {
+            if let message {
                 setMessage(message)
             }
             setIcon(for: preset)
@@ -105,7 +103,7 @@ import UIKit
             commonInit()
             layout = SPIndicatorLayout.message()
             setTitle(title)
-            if let message = message {
+            if let message {
                 setMessage(message)
             }
         }
@@ -196,7 +194,9 @@ import UIKit
         private var presentAndDismissDuration: TimeInterval = 0.6
 
         private var presentWithOpacity: Bool {
-            if presentSide == .center { return true }
+            if presentSide == .center {
+                return true
+            }
             return false
         }
 
@@ -232,7 +232,9 @@ import UIKit
             haptic.impact()
             UIView.animate(withDuration: presentAndDismissDuration, delay: 0, usingSpringWithDamping: 1, initialSpringVelocity: 0, options: [.beginFromCurrentState, .curveEaseOut], animations: {
                 self.toPresentPosition(.visible(self.presentSide))
-                if self.presentWithOpacity { self.alpha = 1 }
+                if self.presentWithOpacity {
+                    self.alpha = 1
+                }
             }, completion: { _ in
                 DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + duration) {
                     if self.gestureIsDragging {
@@ -253,7 +255,9 @@ import UIKit
         @objc open func dismiss() {
             UIView.animate(withDuration: presentAndDismissDuration, delay: 0, usingSpringWithDamping: 1, initialSpringVelocity: 0, options: [.beginFromCurrentState, .curveEaseIn], animations: {
                 self.toPresentPosition(.prepare(self.presentSide))
-                if self.presentWithOpacity { self.alpha = 0 }
+                if self.presentWithOpacity {
+                    self.alpha = 0
+                }
             }, completion: { _ in
                 self.removeFromSuperview()
                 self.completion?()
@@ -300,7 +304,7 @@ import UIKit
             if gestureRecognizer.state == .ended {
                 gestureIsDragging = false
 
-                var shoudDismissWhenEndAnimation: Bool = false
+                var shoudDismissWhenEndAnimation = false
 
                 UIView.animate(withDuration: presentAndDismissDuration, delay: 0, usingSpringWithDamping: 1, initialSpringVelocity: 0, options: [.beginFromCurrentState, .curveEaseIn], animations: {
                     if self.whenGestureEndShoudHide {
@@ -325,7 +329,7 @@ import UIKit
 
         private func toPresentPosition(_ position: PresentPosition) {
             let getPrepareTransform: ((_ side: SPIndicatorPresentSide) -> CGAffineTransform) = { [weak self] side in
-                guard let self = self else { return .identity }
+                guard let self else { return .identity }
                 guard let window = UIApplication.shared.windows.first else { return .identity }
                 switch side {
                 case .top:
@@ -338,27 +342,31 @@ import UIKit
                     let position = height + bottomInset + 50
                     return CGAffineTransform.identity.translatedBy(x: 0, y: position)
                 case .center:
-                    return CGAffineTransform.identity.translatedBy(x: 0, y: window.frame.height / 2 - self.frame.height / 2).scaledBy(x: 0.9, y: 0.9)
+                    return CGAffineTransform.identity.translatedBy(x: 0, y: window.frame.height / 2 - frame.height / 2).scaledBy(x: 0.9, y: 0.9)
                 }
             }
 
             let getVisibleTransform: ((_ side: SPIndicatorPresentSide) -> CGAffineTransform) = { [weak self] side in
-                guard let self = self else { return .identity }
+                guard let self else { return .identity }
                 guard let window = UIApplication.shared.windows.first else { return .identity }
                 switch side {
                 case .top:
                     var topSafeAreaInsets = window.safeAreaInsets.top
-                    if topSafeAreaInsets < 20 { topSafeAreaInsets = 20 }
-                    let position = topSafeAreaInsets - 3 + self.offset
+                    if topSafeAreaInsets < 20 {
+                        topSafeAreaInsets = 20
+                    }
+                    let position = topSafeAreaInsets - 3 + offset
                     return CGAffineTransform.identity.translatedBy(x: 0, y: position)
                 case .bottom:
                     let height = window.frame.height
                     var bottomSafeAreaInsets = window.safeAreaInsets.top
-                    if bottomSafeAreaInsets < 20 { bottomSafeAreaInsets = 20 }
-                    let position = height - bottomSafeAreaInsets - 3 - self.frame.height - self.offset
+                    if bottomSafeAreaInsets < 20 {
+                        bottomSafeAreaInsets = 20
+                    }
+                    let position = height - bottomSafeAreaInsets - 3 - frame.height - offset
                     return CGAffineTransform.identity.translatedBy(x: 0, y: position)
                 case .center:
-                    return CGAffineTransform.identity.translatedBy(x: 0, y: window.frame.height / 2 - self.frame.height / 2)
+                    return CGAffineTransform.identity.translatedBy(x: 0, y: window.frame.height / 2 - frame.height / 2)
                 }
             }
 
@@ -392,7 +400,7 @@ import UIKit
         private var spaceBetweenTitlesAndImage: CGFloat = 16
 
         private var titlesCompactWidth: CGFloat {
-            if let iconView = iconView {
+            if let iconView {
                 let space = iconView.frame.maxY + spaceBetweenTitlesAndImage
                 return frame.width - space * 2
             } else {
@@ -401,9 +409,9 @@ import UIKit
         }
 
         private var titlesFullWidth: CGFloat {
-            if let iconView = self.iconView {
+            if let iconView {
                 let space = iconView.frame.maxY + spaceBetweenTitlesAndImage
-                return frame.width - space - layoutMargins.right - self.spaceBetweenTitlesAndImage
+                return frame.width - space - layoutMargins.right - spaceBetweenTitlesAndImage
             } else {
                 return frame.width - layoutMargins.left - layoutMargins.right
             }
@@ -416,8 +424,12 @@ import UIKit
             let subtitleWidth: CGFloat = subtitleLabel?.frame.width ?? 0
             var width = (max(titleWidth, subtitleWidth) * titleAreaFactor).rounded()
 
-            if width < minimumAreaWidth { width = minimumAreaWidth }
-            if width > maximumAreaWidth { width = maximumAreaWidth }
+            if width < minimumAreaWidth {
+                width = minimumAreaWidth
+            }
+            if width > maximumAreaWidth {
+                width = maximumAreaWidth
+            }
 
             return .init(width: width, height: areaHeight)
         }
@@ -451,8 +463,12 @@ import UIKit
             }()
 
             let notFitAnyLabelToCompact: Bool = {
-                if !fitTitleToCompact { return true }
-                if !fitSubtitleToCompact { return true }
+                if !fitTitleToCompact {
+                    return true
+                }
+                if !fitSubtitleToCompact {
+                    return true
+                }
                 return false
             }()
 
@@ -481,60 +497,60 @@ import UIKit
             // Actions
 
             let layoutIcon = { [weak self] in
-                guard let self = self else { return }
-                guard let iconView = self.iconView else { return }
+                guard let self else { return }
+                guard let iconView else { return }
                 iconView.frame = .init(
-                    origin: .init(x: self.layoutMargins.left, y: iconView.frame.origin.y),
+                    origin: .init(x: layoutMargins.left, y: iconView.frame.origin.y),
                     size: self.layout.iconSize
                 )
-                iconView.center.y = self.bounds.midY
+                iconView.center.y = bounds.midY
             }
 
             let layoutTitleCenteredCompact = { [weak self] in
-                guard let self = self else { return }
-                guard let titleLabel = self.titleLabel else { return }
+                guard let self else { return }
+                guard let titleLabel else { return }
                 titleLabel.textAlignment = .center
-                titleLabel.layoutDynamicHeight(width: self.titlesCompactWidth)
-                titleLabel.center.x = self.frame.width / 2
+                titleLabel.layoutDynamicHeight(width: titlesCompactWidth)
+                titleLabel.center.x = frame.width / 2
             }
 
             let layoutTitleCenteredFullWidth = { [weak self] in
-                guard let self = self else { return }
-                guard let titleLabel = self.titleLabel else { return }
+                guard let self else { return }
+                guard let titleLabel else { return }
                 titleLabel.textAlignment = .center
-                titleLabel.layoutDynamicHeight(width: self.titlesFullWidth)
-                titleLabel.center.x = self.frame.width / 2
+                titleLabel.layoutDynamicHeight(width: titlesFullWidth)
+                titleLabel.center.x = frame.width / 2
             }
 
             let layoutTitleLeadingFullWidth = { [weak self] in
-                guard let self = self else { return }
-                guard let titleLabel = self.titleLabel else { return }
-                guard let iconView = self.iconView else { return }
-                let rtl = self.effectiveUserInterfaceLayoutDirection == .rightToLeft
+                guard let self else { return }
+                guard let titleLabel else { return }
+                guard let iconView else { return }
+                let rtl = effectiveUserInterfaceLayoutDirection == .rightToLeft
                 titleLabel.textAlignment = rtl ? .right : .left
-                titleLabel.layoutDynamicHeight(width: self.titlesFullWidth)
-                titleLabel.frame.origin.x = self.layoutMargins.left + iconView.frame.width + self.spaceBetweenTitlesAndImage
+                titleLabel.layoutDynamicHeight(width: titlesFullWidth)
+                titleLabel.frame.origin.x = layoutMargins.left + iconView.frame.width + spaceBetweenTitlesAndImage
             }
 
             let layoutSubtitle = { [weak self] in
-                guard let self = self else { return }
-                guard let titleLabel = self.titleLabel else { return }
-                guard let subtitleLabel = self.subtitleLabel else { return }
+                guard let self else { return }
+                guard let titleLabel else { return }
+                guard let subtitleLabel else { return }
                 subtitleLabel.textAlignment = titleLabel.textAlignment
                 subtitleLabel.layoutDynamicHeight(width: titleLabel.frame.width)
                 subtitleLabel.frame.origin.x = titleLabel.frame.origin.x
             }
 
             let layoutTitleSubtitleByVertical = { [weak self] in
-                guard let self = self else { return }
-                guard let titleLabel = self.titleLabel else { return }
-                guard let subtitleLabel = self.subtitleLabel else {
-                    titleLabel.center.y = self.bounds.midY
+                guard let self else { return }
+                guard let titleLabel else { return }
+                guard let subtitleLabel else {
+                    titleLabel.center.y = bounds.midY
                     return
                 }
-                let allHeight = titleLabel.frame.height + subtitleLabel.frame.height + self.spaceBetweenTitles
-                titleLabel.frame.origin.y = (self.frame.height - allHeight) / 2
-                subtitleLabel.frame.origin.y = titleLabel.frame.maxY + self.spaceBetweenTitles
+                let allHeight = titleLabel.frame.height + subtitleLabel.frame.height + spaceBetweenTitles
+                titleLabel.frame.origin.y = (frame.height - allHeight) / 2
+                subtitleLabel.frame.origin.y = titleLabel.frame.maxY + spaceBetweenTitles
             }
 
             // Apply

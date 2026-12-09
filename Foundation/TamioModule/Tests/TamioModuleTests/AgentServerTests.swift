@@ -51,8 +51,12 @@ final class AgentServerTests: XCTestCase {
     }
 
     override func tearDown() async throws {
-        for id in machines { TamioStore.shared.machineGroup.delete(id) }
-        for id in identities { TamioStore.shared.identityGroup.delete(id) }
+        for id in machines {
+            TamioStore.shared.machineGroup.delete(id)
+        }
+        for id in identities {
+            TamioStore.shared.identityGroup.delete(id)
+        }
     }
 
     func call(_ method: String, _ params: JSONValue = [:]) async -> String {
@@ -80,10 +84,10 @@ final class AgentServerTests: XCTestCase {
             ("get_activity", [:]),
         ]
         for (tool, arguments) in reads {
-            assertNoSecret(await call("tools/call", ["name": .string(tool), "arguments": arguments]))
+            await assertNoSecret(call("tools/call", ["name": .string(tool), "arguments": arguments]))
         }
-        assertNoSecret(await call("resources/read", ["uri": "tamio://hosts"]))
-        assertNoSecret(await call("tools/list"))
+        await assertNoSecret(call("resources/read", ["uri": "tamio://hosts"]))
+        await assertNoSecret(call("tools/list"))
     }
 
     func testHostsCarryTheirConnectionDetails() async {
@@ -196,13 +200,23 @@ final class AgentServerTests: XCTestCase {
         final class MockEnvironment: AgentEnvironment {
             var prepared: [RDMachine.ID] = []
             var requested: [RDMachine.ID] = []
-            func approve(_: AgentRequest) async -> Bool { false }
-            func prepareMetrics(for machines: [RDMachine.ID]) { prepared = machines }
+            func approve(_: AgentRequest) async -> Bool {
+                false
+            }
+
+            func prepareMetrics(for machines: [RDMachine.ID]) {
+                prepared = machines
+            }
+
             func metrics(for machine: RDMachine.ID) async -> JSONValue? {
                 requested.append(machine)
                 return ["cpuPercent": .number(12.5)]
             }
-            func isForwarding(_: RDPortForward.ID) -> Bool { false }
+
+            func isForwarding(_: RDPortForward.ID) -> Bool {
+                false
+            }
+
             func startForward(_: RDPortForward.ID) {}
             func stopForward(_: RDPortForward.ID) {}
         }

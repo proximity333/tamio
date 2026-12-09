@@ -107,10 +107,16 @@ public final class LiveStatusCenter: ObservableObject {
         }
         lease([machineID], ttl: ttl)
         guard let session = session(for: machineID) else { return nil }
-        if session.status.hasData { return session }
+        if session.status.hasData {
+            return session
+        }
         for _ in 0 ..< 60 {
-            if Task.isCancelled { break }
-            if session.status.hasData { return session }
+            if Task.isCancelled {
+                break
+            }
+            if session.status.hasData {
+                return session
+            }
             switch session.phase {
             case .failed, .closed: return nil
             case .connecting, .connected: break
@@ -125,7 +131,7 @@ public final class LiveStatusCenter: ObservableObject {
         leaseTimer = Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: UInt64(max(1, delay + 0.5) * Double(NSEC_PER_SEC)))
             guard let self, !Task.isCancelled else { return }
-            self.sync()
+            sync()
         }
     }
 
@@ -150,19 +156,20 @@ public final class LiveStatusCenter: ObservableObject {
 
     func sync() {
         #if DEBUG
-            if previewing { return }
+            if previewing {
+                return
+            }
         #endif
         let now = Date()
         leasedUntil = leasedUntil.filter { $0.value > now }
         let store = TamioStore.shared
         let allFollowable = store.machineGroup.machines.filter(Self.canFollow)
-        let wanted: [RDMachine]
-        if windowVisible, isEnabled {
-            wanted = allFollowable
+        let wanted: [RDMachine] = if windowVisible, isEnabled {
+            allFollowable
         } else if isEnabled, !leasedUntil.isEmpty {
-            wanted = allFollowable.filter { leasedUntil[$0.id] != nil }
+            allFollowable.filter { leasedUntil[$0.id] != nil }
         } else {
-            wanted = []
+            []
         }
         let wantedIDs = Set(wanted.map(\.id))
         for (id, session) in sessions where !wantedIDs.contains(id) {
@@ -173,7 +180,9 @@ public final class LiveStatusCenter: ObservableObject {
         for machine in wanted {
             let identity = store.associatedIdentity(for: machine)
             let fingerprint = Fingerprint(machine, identity)
-            if sessions[machine.id] != nil, startedFrom[machine.id] == fingerprint { continue }
+            if sessions[machine.id] != nil, startedFrom[machine.id] == fingerprint {
+                continue
+            }
             sessions[machine.id]?.shutdown()
             sessions[machine.id] = MonitorSession(machine: machine, identity: identity, recordsConnection: false, detailed: false)
             startedFrom[machine.id] = fingerprint

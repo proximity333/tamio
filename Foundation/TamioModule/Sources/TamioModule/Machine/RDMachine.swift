@@ -45,7 +45,7 @@ public struct RDMachine: Codable, Identifiable, Equatable, Sendable {
     public var comment: String
     public var associatedIdentity: String?
 
-    // reserved for future use
+    /// reserved for future use
     public var attachment: [String: String]
 
     /// Where Files opens on this server; empty for the user's home folder.
@@ -78,8 +78,12 @@ public struct RDMachine: Codable, Identifiable, Equatable, Sendable {
     /// The server's user; for a server saved before servers had one, the user
     /// its identity was made for; else root.
     public func loginUsername(with identity: RDIdentity?) -> String {
-        if !username.isEmpty { return username }
-        if let legacy = identity?.username, !legacy.isEmpty { return legacy }
+        if !username.isEmpty {
+            return username
+        }
+        if let legacy = identity?.username, !legacy.isEmpty {
+            return legacy
+        }
         return Self.defaultUsername
     }
 
@@ -137,14 +141,30 @@ public struct RDMachine: Codable, Identifiable, Equatable, Sendable {
 
     public func isQualifiedForSearch(text: String) -> Bool {
         let searchText = text.lowercased()
-        if remoteAddress.description.lowercased().contains(searchText) { return true }
-        if remotePort.description.lowercased().contains(searchText) { return true }
-        if name.description.lowercased().contains(searchText) { return true }
-        if group.description.lowercased().contains(searchText) { return true }
-        if lastBanner.description.lowercased().contains(searchText) { return true }
-        if comment.description.lowercased().contains(searchText) { return true }
-        if tags.contains(where: { $0.lowercased().contains(searchText) }) { return true }
-        if proxyCommand.lowercased().contains(searchText) { return true }
+        if remoteAddress.description.lowercased().contains(searchText) {
+            return true
+        }
+        if remotePort.description.lowercased().contains(searchText) {
+            return true
+        }
+        if name.description.lowercased().contains(searchText) {
+            return true
+        }
+        if group.description.lowercased().contains(searchText) {
+            return true
+        }
+        if lastBanner.description.lowercased().contains(searchText) {
+            return true
+        }
+        if comment.description.lowercased().contains(searchText) {
+            return true
+        }
+        if tags.contains(where: { $0.lowercased().contains(searchText) }) {
+            return true
+        }
+        if proxyCommand.lowercased().contains(searchText) {
+            return true
+        }
         return false
     }
 
@@ -191,5 +211,7 @@ public struct RDMachine: Codable, Identifiable, Equatable, Sendable {
 }
 
 extension RDMachine: RDGroupItem, RDGroupSectionedItem {
-    public init() { self.init(id: UUID()) }
+    public init() {
+        self.init(id: UUID())
+    }
 }

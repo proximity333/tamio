@@ -40,7 +40,9 @@ final class SyncKindsTests: XCTestCase {
             activity = (activity.filter { !arrived.contains($0.id) } + done.activity).sorted { $0.date < $1.date }
             state = done.state
             key = done.key
-            if let upload = done.upload { cloud = upload }
+            if let upload = done.upload {
+                cloud = upload
+            }
         }
 
         private func apply<Value: Identifiable>(_ changes: [SyncChange<Value>], to items: inout [Value]) where Value.ID == UUID {

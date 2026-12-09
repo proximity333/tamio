@@ -33,7 +33,7 @@ struct DataBox: Equatable {
     func xmlString(format: Format) -> String {
         switch format {
         case .base64:
-            return unboxed.base64EncodedString()
+            unboxed.base64EncodedString()
         }
     }
 }

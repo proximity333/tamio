@@ -35,15 +35,15 @@ public struct XMLHeader {
 
         var string = "<?xml"
 
-        if let version = version {
+        if let version {
             string += " version=\"\(version)\""
         }
 
-        if let encoding = encoding {
+        if let encoding {
             string += " encoding=\"\(encoding)\""
         }
 
-        if let standalone = standalone {
+        if let standalone {
             string += " standalone=\"\(standalone)\""
         }
 

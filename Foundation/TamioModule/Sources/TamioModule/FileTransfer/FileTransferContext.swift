@@ -93,7 +93,10 @@ public class FileTransferContext: ObservableObject, Identifiable, Equatable {
     }
 
     public struct RemoteFile: Identifiable, Equatable, Hashable {
-        public var id: RemoteFile { self }
+        public var id: RemoteFile {
+            self
+        }
+
         public let base: URL
         public let name: String
         public let fstat: NSRemoteFile
@@ -369,7 +372,9 @@ public class FileTransferContext: ObservableObject, Identifiable, Equatable {
     public func download(from: URL, toDir: URL) {
         let fromPath = from.path
         var to = toDir.path
-        if !to.hasSuffix("/") { to += "/" }
+        if !to.hasSuffix("/") {
+            to += "/"
+        }
         // now let's put that file name into to
         to += from.lastPathComponent
         let toBase = URL(fileURLWithPath: to)
@@ -378,7 +383,9 @@ public class FileTransferContext: ObservableObject, Identifiable, Equatable {
         while FileManager.default.fileExists(atPath: to) {
             duplicate += 1
             to = toBase.deletingPathExtension().path + ".\(duplicate)"
-            if !ext.isEmpty { to += ".\(ext)" }
+            if !ext.isEmpty {
+                to += ".\(ext)"
+            }
         }
         guard connectionAvailableCheckPassed() else { return }
         continueCurrentProgress = true

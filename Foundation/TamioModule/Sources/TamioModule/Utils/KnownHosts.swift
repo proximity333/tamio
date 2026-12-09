@@ -120,7 +120,7 @@ public final class KnownHosts: @unchecked Sendable {
         guard let line = saved[name] else {
             saved[name] = Self.line(for: offered)
             defaults.set(saved, forKey: storageKey)
-        Self.announceChange()
+            Self.announceChange()
             Self.announceChange()
             refused[name] = nil
             return true
@@ -206,8 +206,12 @@ public final class KnownHosts: @unchecked Sendable {
         lock.lock()
         var saved = entries()
         let removed = Set(remove)
-        for name in saved.keys where removed.contains(KnownHostEntry.id(for: name)) { saved[name] = nil }
-        for entry in put { saved[entry.name] = entry.line }
+        for name in saved.keys where removed.contains(KnownHostEntry.id(for: name)) {
+            saved[name] = nil
+        }
+        for entry in put {
+            saved[entry.name] = entry.line
+        }
         defaults.set(saved, forKey: storageKey)
         lock.unlock()
     }

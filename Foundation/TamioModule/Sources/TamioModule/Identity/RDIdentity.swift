@@ -47,7 +47,7 @@ public struct RDIdentity: Codable, Identifiable, Equatable, Sendable {
     public var group: String
     public var authenticAutomatically: Bool
 
-    // reserved for future use
+    /// reserved for future use
     public var attachment: [String: String]
 
     public func shortDescription() -> String {
@@ -93,7 +93,9 @@ public struct RDIdentity: Codable, Identifiable, Equatable, Sendable {
     /// key. An identity is only a credential; which user it signs in as is
     /// the server's business.
     public func callAuthenticationWith(remote: NSRemoteShell, username: String) {
-        if remote.isAuthenticated { return }
+        if remote.isAuthenticated {
+            return
+        }
         if usesAgent {
             remote.authenticate(with: username, withAgentSocket: resolvedAgentSocket, publicKey: publicKey.isEmpty ? nil : publicKey)
         } else if privateKey.count > 0 || publicKey.count > 0 {
@@ -137,7 +139,9 @@ public extension RDIdentity {
     /// Signs in with a key an SSH agent holds (ssh-agent, 1Password,
     /// Secretive), which never leaves the agent. `publicKey`, when set, is the
     /// one key of the agent's to offer.
-    var usesAgent: Bool { attachment[Self.agentSocketKey] != nil }
+    var usesAgent: Bool {
+        attachment[Self.agentSocketKey] != nil
+    }
 
     /// The agent's socket as the user gave it ("~/Library/…"), "" for the
     /// one SSH_AUTH_SOCK names; nil when the identity does not use an agent.
@@ -175,14 +179,20 @@ public extension RDIdentity {
     /// "Key pair · ed25519", "Password" style description.
     var authDescription: String {
         if let agent = agentName {
-            if let type = keyAlgorithm { return "\(agent) · \(type)" }
+            if let type = keyAlgorithm {
+                return "\(agent) · \(type)"
+            }
             return agent
         }
         if !privateKey.isEmpty {
-            if let type = keyAlgorithm { return String(localized: "Key pair · \(type)") }
+            if let type = keyAlgorithm {
+                return String(localized: "Key pair · \(type)")
+            }
             return String(localized: "Key pair")
         }
-        if !password.isEmpty { return String(localized: "Password") }
+        if !password.isEmpty {
+            return String(localized: "Password")
+        }
         return String(localized: "No credentials")
     }
 
@@ -194,8 +204,12 @@ public extension RDIdentity {
     /// private key: PEM headers, or the key type inside an OpenSSH key.
     static func keyAlgorithm(publicKey: String, privateKey: String) -> String? {
         let markers = [("ssh-ed25519", "ed25519"), ("ecdsa-sha2", "ecdsa"), ("ssh-rsa", "rsa"), ("BEGIN RSA", "rsa"), ("BEGIN EC", "ecdsa")]
-        for (marker, name) in markers where publicKey.contains(marker) { return name }
-        for (marker, name) in markers where privateKey.contains(marker) { return name }
+        for (marker, name) in markers where publicKey.contains(marker) {
+            return name
+        }
+        for (marker, name) in markers where privateKey.contains(marker) {
+            return name
+        }
         // An OpenSSH private key (-----BEGIN OPENSSH PRIVATE KEY-----) is
         // base64; its public part names the key type in plain bytes.
         let body = privateKey
@@ -203,12 +217,16 @@ public extension RDIdentity {
             .filter { !$0.hasPrefix("-----") }
             .joined()
         if let data = Data(base64Encoded: body), let text = String(data: data, encoding: .isoLatin1) {
-            for (marker, name) in markers where text.contains(marker) { return name }
+            for (marker, name) in markers where text.contains(marker) {
+                return name
+            }
         }
         return nil
     }
 }
 
 extension RDIdentity: RDGroupItem {
-    public init() { self.init(id: UUID()) }
+    public init() {
+        self.init(id: UUID())
+    }
 }

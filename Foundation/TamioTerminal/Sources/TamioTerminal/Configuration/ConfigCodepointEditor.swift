@@ -1,12 +1,14 @@
-import TamioDesign
 import SwiftUI
+import TamioDesign
 
 /// A named set of Unicode ranges, as Ghostty writes them (`U+E000-U+F8FF,U+F0000`).
 struct CodepointRangeSet: Identifiable, Hashable {
     let key: String
     let name: String
     let ranges: String
-    var id: String { ranges }
+    var id: String {
+        ranges
+    }
 
     var localizedName: String {
         localizedName(in: .module)
@@ -58,7 +60,9 @@ struct CodepointMapping: Equatable {
         family = entry[entry.index(after: eq)...].trimmingCharacters(in: .whitespaces)
     }
 
-    var rendered: String { "\(ranges)=\(family)" }
+    var rendered: String {
+        "\(ranges)=\(family)"
+    }
 }
 
 /// `font-codepoint-map`: "these characters use this font", one row per rule,
@@ -70,7 +74,9 @@ struct ConfigCodepointMapEditor: View {
     /// A rule being added; it is written once it has a font.
     @State private var pending: CodepointMapping?
 
-    private var entries: [String] { model.document.overrides["font-codepoint-map"] ?? [] }
+    private var entries: [String] {
+        model.document.overrides["font-codepoint-map"] ?? []
+    }
 
     private func write(_ values: [String]) {
         model.setOrRemove("font-codepoint-map", values)
@@ -199,7 +205,9 @@ private struct CodepointRangeEditor: View {
         let text = valid.map { row in
             UInt32(row.to, radix: 16) == nil || row.to.isEmpty ? "U+\(row.from)" : "U+\(row.from)-U+\(row.to)"
         }.joined(separator: ",")
-        if !text.isEmpty { ranges = text }
+        if !text.isEmpty {
+            ranges = text
+        }
     }
 
     var body: some View {

@@ -22,7 +22,9 @@ public final class TransferQueue: ObservableObject {
 
     public static let concurrent = 2
 
-    public var active: [TransferJob] { jobs.filter { $0.state == .queued || $0.state == .running } }
+    public var active: [TransferJob] {
+        jobs.filter { $0.state == .queued || $0.state == .running }
+    }
 
     /// Overall progress of the jobs not yet done, 0…1.
     public var overallFraction: Double {
@@ -39,7 +41,9 @@ public final class TransferQueue: ObservableObject {
 
     public func cancel(_ job: TransferJob) {
         job.cancel()
-        if job.state == .queued { job.state = .cancelled }
+        if job.state == .queued {
+            job.state = .cancelled
+        }
         objectWillChange.send()
         pump()
     }
@@ -158,8 +162,13 @@ public final class TransferJob: ObservableObject, Identifiable {
     final class ContinueFlag: @unchecked Sendable {
         private let lock = NSLock()
         private var going = true
-        var value: Bool { lock.lock(); defer { lock.unlock() }; return going }
-        func stop() { lock.lock(); going = false; lock.unlock() }
+        var value: Bool {
+            lock.lock(); defer { lock.unlock() }; return going
+        }
+
+        func stop() {
+            lock.lock(); going = false; lock.unlock()
+        }
     }
 
     /// What each file's progress reports, folded into the job's totals: the
@@ -171,7 +180,9 @@ public final class TransferJob: ObservableObject, Identifiable {
         private var lastFile = ""
         func update(file: String, completed: Int64) -> Int64 {
             lock.lock(); defer { lock.unlock() }
-            if file != lastFile, !lastFile.isEmpty { finished += current; current = 0 }
+            if file != lastFile, !lastFile.isEmpty {
+                finished += current; current = 0
+            }
             lastFile = file
             current = completed
             return finished + current
@@ -192,7 +203,9 @@ public final class TransferJob: ObservableObject, Identifiable {
             Task { @MainActor in
                 job.currentFile = file
                 job.doneBytes = done
-                if total > job.totalBytes { job.totalBytes = total }
+                if total > job.totalBytes {
+                    job.totalBytes = total
+                }
                 job.bytesPerSecond = speed
             }
         }
@@ -302,7 +315,9 @@ public final class TransferJob: ObservableObject, Identifiable {
             error = failure
             state = .failed
         } else {
-            if totalBytes == 0 { totalBytes = max(doneBytes, 1); doneBytes = totalBytes }
+            if totalBytes == 0 {
+                totalBytes = max(doneBytes, 1); doneBytes = totalBytes
+            }
             doneBytes = totalBytes
             state = .done
         }
@@ -344,7 +359,9 @@ public enum TransferPlacement {
         var number = 2
         while true {
             let candidate = ext.isEmpty ? "\(stem) \(number)" : "\(stem) \(number).\(ext)"
-            if !taken.contains(candidate) { return candidate }
+            if !taken.contains(candidate) {
+                return candidate
+            }
             number += 1
         }
     }
@@ -388,7 +405,9 @@ public enum TransferPlacement {
             guard let place = place(name, isDirectory: isDirectory.boolValue, among: &existing, collision) else { continue }
             let target = (folder as NSString).appendingPathComponent(place.name)
             // Replacing an item with itself would only send it to the Trash.
-            if target == path { continue }
+            if target == path {
+                continue
+            }
             if taken, collision == .replace {
                 try FileManager.default.trashItem(at: URL(fileURLWithPath: target), resultingItemURL: nil)
             }
@@ -424,7 +443,9 @@ public enum RemoteFetch {
             guard shell.isConnectedFileTransfer else { return completion(nil) }
             let target = folder.appendingPathComponent((path as NSString).lastPathComponent)
             let done = shell.requestDownload(fromFileAndWait: path, toLocalPath: target.path, onProgress: { _, step, _ in
-                if step.totalUnitCount > 0 { report.completedUnitCount = Int64(Double(step.completedUnitCount) / Double(step.totalUnitCount) * 100) }
+                if step.totalUnitCount > 0 {
+                    report.completedUnitCount = Int64(Double(step.completedUnitCount) / Double(step.totalUnitCount) * 100)
+                }
             }, withContinuationHandler: { !report.isCancelled })
             completion(done ? target : nil)
         }

@@ -53,10 +53,14 @@ struct WorkingDirectoryReader {
             let body = rest[open.upperBound...]
             // BEL ends it, or ESC \.
             guard let close = body.firstIndex(where: { $0 == "\u{07}" || $0 == "\u{1B}" }) else {
-                if body.count < Self.limit { pending = String(rest[open.lowerBound...]) }
+                if body.count < Self.limit {
+                    pending = String(rest[open.lowerBound...])
+                }
                 return found
             }
-            if let path = Self.path(in: String(body[..<close])) { found = path }
+            if let path = Self.path(in: String(body[..<close])) {
+                found = path
+            }
             rest = body[close...].dropFirst()
         }
         // The start of a report cut off at the end of this piece.

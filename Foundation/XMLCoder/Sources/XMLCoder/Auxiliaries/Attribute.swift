@@ -1,5 +1,5 @@
 //
-//  XMLAttribute.swift
+//  Attribute.swift
 //  XMLCoder
 //
 //  Created by Benjamin Wetherfield on 6/3/20.

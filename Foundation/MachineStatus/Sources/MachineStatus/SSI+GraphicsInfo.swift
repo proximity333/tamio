@@ -42,7 +42,9 @@ public extension ServerStatus {
     /// 单块 GPU 信息
     struct SingleGraphicsInfo: Codable, Equatable, Identifiable {
         /// Stable across refreshes: nvidia-smi reports the GPU's own uuid.
-        public var id: String { uuid }
+        public var id: String {
+            uuid
+        }
 
         public let uuid: String // GPU uuid from Nvidia
         public let name: String // GPU name, like '2080 Ti'
@@ -54,8 +56,7 @@ public extension ServerStatus {
         static func s2f(_ status: String) -> Float {
             // 11019 MiB -> 11019
             let tmp = status.components(separatedBy: " ")[0]
-            let num = Float(tmp) ?? 0
-            return num
+            return Float(tmp) ?? 0
         }
 
         public struct Memory: Codable {

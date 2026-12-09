@@ -106,8 +106,12 @@ public final class Keychain {
         lookup[kSecAttrAccount as String] = key
 
         var attributes: [String: Any] = [kSecValueData as String: data]
-        if let labelValue { attributes[kSecAttrLabel as String] = labelValue }
-        if let commentValue { attributes[kSecAttrComment as String] = commentValue }
+        if let labelValue {
+            attributes[kSecAttrLabel as String] = labelValue
+        }
+        if let commentValue {
+            attributes[kSecAttrComment as String] = commentValue
+        }
 
         // Deliberately no kSecAttrAccessible: items keep the default WhenUnlocked.
         var insert = lookup

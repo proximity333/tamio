@@ -28,7 +28,9 @@ final class NativeTerminalTests: XCTestCase {
             TestPasteboard.string = "Tamio paste 中文"
             let pasted = expectation(description: "system pasteboard input")
             terminal.setupBufferChain { text in
-                if text.contains("Tamio paste 中文") { pasted.fulfill() }
+                if text.contains("Tamio paste 中文") {
+                    pasted.fulfill()
+                }
             }
             XCTAssertTrue(native.performBindingAction("paste_from_clipboard"))
             await fulfillment(of: [pasted], timeout: 5)
@@ -112,11 +114,15 @@ final class NativeTerminalTests: XCTestCase {
         let bell = expectation(description: "bell")
         let input = expectation(description: "keyboard Enter")
         terminal.setupTitleChain { value in
-            if value == "Tamio Ghostty Test" { title.fulfill() }
+            if value == "Tamio Ghostty Test" {
+                title.fulfill()
+            }
         }
         terminal.setupBellChain { bell.fulfill() }
         terminal.setupBufferChain { value in
-            if value.contains("\r") { input.fulfill() }
+            if value.contains("\r") {
+                input.fulfill()
+            }
         }
         // Output arriving before SwiftUI/AppKit presentation must survive.
         terminal.write("before attach\r\n")
@@ -144,7 +150,7 @@ final class NativeTerminalTests: XCTestCase {
         XCTAssertTrue(terminal.session.backend.readViewportText()?.contains("before attach") == true)
 
         // Push the original banner into scrollback before transferring the view.
-        terminal.write((0..<100).map { "history \($0)\r\n" }.joined())
+        terminal.write((0 ..< 100).map { "history \($0)\r\n" }.joined())
         XCTAssertTrue(terminal.session.backend.waitForPendingOutput())
 
         let secondWindow = TestHost(size: CGSize(width: 900, height: 600))
@@ -172,11 +178,11 @@ final class NativeTerminalTests: XCTestCase {
         }
         try await Task.sleep(for: .milliseconds(100))
         owner.session!.output.write(Data("live teardown surface".utf8))
-        XCTAssertTrue(owner.session!.backend.waitForPendingOutput())
-        XCTAssertTrue(owner.session!.backend.readViewportText()?.contains("live teardown surface") == true)
+        XCTAssertTrue(try XCTUnwrap(owner.session?.backend.waitForPendingOutput()))
+        XCTAssertTrue(owner.session?.backend.readViewportText()?.contains("live teardown surface") == true)
         window.close()
         await Task.detached { owner.releaseSession() }.value
-        for _ in 0..<50 where native != nil {
+        for _ in 0 ..< 50 where native != nil {
             try await Task.sleep(for: .milliseconds(20))
         }
         XCTAssertNil(native, "Detached native surface must be released, without a worker-thread teardown trap")
@@ -186,8 +192,13 @@ final class NativeTerminalTests: XCTestCase {
 private final class SessionOwner: @unchecked Sendable {
     private let lock = NSLock()
     private var value: TamioTerminalSession? = .init()
-    var session: TamioTerminalSession? { lock.withLock { value } }
-    func releaseSession() { lock.withLock { value = nil } }
+    var session: TamioTerminalSession? {
+        lock.withLock { value }
+    }
+
+    func releaseSession() {
+        lock.withLock { value = nil }
+    }
 }
 
 /// Sets the OSC 52 preference for a test and puts the user's back after.

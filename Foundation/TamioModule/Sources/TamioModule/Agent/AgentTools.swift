@@ -184,7 +184,7 @@ enum AgentTools {
             server.environment?.prepareMetrics(for: machines.map(\.id))
             var pairs: [(String, JSONValue)] = []
             for machine in machines {
-                pairs.append((machine.name, await server.environment?.metrics(for: machine.id) ?? .null))
+                await pairs.append((machine.name, server.environment?.metrics(for: machine.id) ?? .null))
             }
             return .object(Dictionary(pairs, uniquingKeysWith: { first, _ in first }))
 
@@ -224,16 +224,36 @@ enum AgentTools {
                 machine.remoteAddress = address
                 machine.remotePort = "22"
             }
-            if let address = a["address"]?.string, !address.isEmpty { machine.remoteAddress = address }
-            if let port = a["port"]?.int { machine.remotePort = String(port) }
-            if let value = a["name"]?.string { machine.name = value }
-            if machine.name.isEmpty { machine.name = machine.remoteAddress }
-            if let value = a["username"]?.string { machine.username = value }
-            if machine.username.isEmpty { machine.username = RDMachine.defaultUsername }
-            if let value = a["group"]?.string { machine.group = value }
-            if a["tags"] != nil { machine.tags = a["tags"]?.strings ?? [] }
-            if let value = a["comment"]?.string { machine.comment = value }
-            if let value = a["proxy_command"]?.string { machine.proxyCommand = value }
+            if let address = a["address"]?.string, !address.isEmpty {
+                machine.remoteAddress = address
+            }
+            if let port = a["port"]?.int {
+                machine.remotePort = String(port)
+            }
+            if let value = a["name"]?.string {
+                machine.name = value
+            }
+            if machine.name.isEmpty {
+                machine.name = machine.remoteAddress
+            }
+            if let value = a["username"]?.string {
+                machine.username = value
+            }
+            if machine.username.isEmpty {
+                machine.username = RDMachine.defaultUsername
+            }
+            if let value = a["group"]?.string {
+                machine.group = value
+            }
+            if a["tags"] != nil {
+                machine.tags = a["tags"]?.strings ?? []
+            }
+            if let value = a["comment"]?.string {
+                machine.comment = value
+            }
+            if let value = a["proxy_command"]?.string {
+                machine.proxyCommand = value
+            }
             // auth takes one value, "none"; a key or a password comes as
             // identity or password instead.
             let withoutCredentials: Bool
@@ -266,7 +286,7 @@ enum AgentTools {
                 a["password"] != nil ? "a password (hidden)" : nil,
                 withoutCredentials ? "no password or key" : nil,
                 machine.proxyCommand.isEmpty ? nil : "proxy command \(machine.proxyCommand)",
-            ].compactMap { $0 }.joined(separator: "\n")
+            ].compactMap(\.self).joined(separator: "\n")
             try await server.requireApproval(AgentRequest(
                 client: client, tool: name,
                 title: existing == nil ? String(localized: "Add server \(machine.name)") : String(localized: "Change server \(existing!.name)"),
@@ -279,7 +299,9 @@ enum AgentTools {
                 machine.associatedIdentity = nil
                 machine.signsInWithoutCredentials = true
             } else if let identity {
-                if identity.isPrivate { store.identityGroup.insert(identity) }
+                if identity.isPrivate {
+                    store.identityGroup.insert(identity)
+                }
                 if let previous = existing.flatMap({ store.associatedIdentity(for: $0) }), previous.isPrivate, previous.id != identity.id {
                     store.identityGroup.delete(previous.id)
                 }
@@ -336,7 +358,7 @@ enum AgentTools {
             return .from(AgentIdentity(identity))
 
         case "remove_identity":
-            let identity = try self.identity(named: a["identity"]?.string ?? "")
+            let identity = try identity(named: a["identity"]?.string ?? "")
             let users = AgentIdentity(identity).usedBy
             let detail = users.isEmpty ? String(localized: "Not used by any server") : String(localized: "Used by \(users.joined(separator: ", "))")
             try await server.requireApproval(AgentRequest(client: client, tool: name, title: String(localized: "Remove SSH key \(identity.displayName)"),
@@ -349,11 +371,19 @@ enum AgentTools {
             return .from(store.snippetGroup.snippets.filter { query.isEmpty || $0.isQualifiedForSearch(text: query) }.map(AgentSnippet.init))
 
         case "add_snippet", "update_snippet":
-            var snippet = name == "update_snippet" ? try self.snippet(named: a["snippet"]?.string ?? "") : RDSnippet()
-            if let value = a["name"]?.string { snippet.name = value }
-            if let value = a["code"]?.string { snippet.code = value }
-            if let value = a["group"]?.string { snippet.group = value }
-            if let value = a["comment"]?.string { snippet.comment = value }
+            var snippet = name == "update_snippet" ? try snippet(named: a["snippet"]?.string ?? "") : RDSnippet()
+            if let value = a["name"]?.string {
+                snippet.name = value
+            }
+            if let value = a["code"]?.string {
+                snippet.code = value
+            }
+            if let value = a["group"]?.string {
+                snippet.group = value
+            }
+            if let value = a["comment"]?.string {
+                snippet.comment = value
+            }
             guard !snippet.name.isEmpty else { throw AgentToolError("name is needed.") }
             let title = name == "add_snippet" ? String(localized: "Save snippet \(snippet.name)") : String(localized: "Change snippet \(snippet.name)")
             try await server.requireApproval(AgentRequest(client: client, tool: name,
@@ -363,7 +393,7 @@ enum AgentTools {
             return .from(AgentSnippet(snippet))
 
         case "remove_snippet":
-            let snippet = try self.snippet(named: a["snippet"]?.string ?? "")
+            let snippet = try snippet(named: a["snippet"]?.string ?? "")
             try await server.requireApproval(AgentRequest(client: client, tool: name, title: String(localized: "Remove snippet \(snippet.name)"), detail: snippet.code, hosts: []))
             store.snippetGroup.delete(snippet.id)
             return ["removed": .string(snippet.name)]
@@ -391,17 +421,18 @@ enum AgentTools {
                 hosts: [machine.name]
             ))
             store.portForwardGroup.insert(forward)
-            if a["start"]?.bool == true { server.environment?.startForward(forward.id) }
+            if a["start"]?.bool == true {
+                server.environment?.startForward(forward.id)
+            }
             return .from(Self.forward(for: forward, server: server))
 
         case "start_port_forward", "stop_port_forward", "remove_port_forward":
-            let forward = try self.forward(named: a["forward"]?.string ?? "")
+            let forward = try forward(named: a["forward"]?.string ?? "")
             let host = forward.usingMachine.map { store.machineGroup[$0].name } ?? "?"
-            let title: String
-            switch name {
-            case "start_port_forward": title = String(localized: "Start port forward through \(host)")
-            case "stop_port_forward": title = String(localized: "Stop port forward through \(host)")
-            default: title = String(localized: "Remove port forward through \(host)")
+            let title = switch name {
+            case "start_port_forward": String(localized: "Start port forward through \(host)")
+            case "stop_port_forward": String(localized: "Stop port forward through \(host)")
+            default: String(localized: "Remove port forward through \(host)")
             }
             try await server.requireApproval(AgentRequest(client: client, tool: name, title: title,
                                                           detail: "\(forward.bindPort) → \(forward.targetHost):\(forward.targetPort)", hosts: [host]))
@@ -430,7 +461,7 @@ enum AgentTools {
             }
             let commands = a["commands"]?.strings ?? []
             let detail = [a["details"]?.string, commands.isEmpty ? nil : commands.map { "$ " + $0 }.joined(separator: "\n")]
-                .compactMap { $0 }.joined(separator: "\n\n")
+                .compactMap(\.self).joined(separator: "\n\n")
             let entry = AgentActivity(
                 device: AgentActivityLog.deviceName, client: client, tool: "report",
                 hosts: machines.map(\.id.uuidString), hostNames: machines.map(\.name),
@@ -447,18 +478,26 @@ enum AgentTools {
     @MainActor
     static func identity(named reference: String) throws -> RDIdentity {
         let identities = TamioStore.shared.identityGroup.shared
-        if let id = UUID(uuidString: reference), let identity = identities.first(where: { $0.id == id }) { return identity }
+        if let id = UUID(uuidString: reference), let identity = identities.first(where: { $0.id == id }) {
+            return identity
+        }
         let matches = identities.filter { $0.displayName.caseInsensitiveCompare(reference) == .orderedSame }
-        if matches.count == 1 { return matches[0] }
+        if matches.count == 1 {
+            return matches[0]
+        }
         throw AgentToolError(matches.isEmpty ? "No identity named \(reference). list_identities shows them." : "\(matches.count) identities are called \(reference); use its id.")
     }
 
     @MainActor
     static func snippet(named reference: String) throws -> RDSnippet {
         let snippets = TamioStore.shared.snippetGroup.snippets
-        if let id = UUID(uuidString: reference), let snippet = snippets.first(where: { $0.id == id }) { return snippet }
+        if let id = UUID(uuidString: reference), let snippet = snippets.first(where: { $0.id == id }) {
+            return snippet
+        }
         let matches = snippets.filter { $0.name.caseInsensitiveCompare(reference) == .orderedSame }
-        if matches.count == 1 { return matches[0] }
+        if matches.count == 1 {
+            return matches[0]
+        }
         throw AgentToolError(matches.isEmpty ? "No snippet named \(reference)." : "\(matches.count) snippets are called \(reference); use its id.")
     }
 

@@ -1,6 +1,6 @@
 import GhosttyTerminal
-import XCTest
 @testable import TamioTerminal
+import XCTest
 
 #if os(macOS)
     import AppKit
@@ -100,7 +100,9 @@ enum TestPasteboard {
             (NSPasteboard.general.pasteboardItems ?? []).map { item in
                 let copy = NSPasteboardItem()
                 for type in item.types {
-                    if let data = item.data(forType: type) { copy.setData(data, forType: type) }
+                    if let data = item.data(forType: type) {
+                        copy.setData(data, forType: type)
+                    }
                 }
                 return copy
             }
@@ -129,7 +131,9 @@ enum TestPasteboard {
         set {
             #if os(macOS)
                 NSPasteboard.general.clearContents()
-                if let newValue { NSPasteboard.general.setString(newValue, forType: .string) }
+                if let newValue {
+                    NSPasteboard.general.setString(newValue, forType: .string)
+                }
             #else
                 UIPasteboard.general.string = newValue
             #endif

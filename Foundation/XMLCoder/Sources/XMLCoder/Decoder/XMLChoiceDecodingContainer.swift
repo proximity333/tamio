@@ -19,7 +19,7 @@ struct XMLChoiceDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol 
     private let container: SharedBox<ChoiceBox>
 
     /// The path of coding keys taken to get to this point in decoding.
-    public private(set) var codingPath: [CodingKey]
+    private(set) var codingPath: [CodingKey]
 
     // MARK: - Initialization
 
@@ -33,19 +33,19 @@ struct XMLChoiceDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol 
 
     // MARK: - KeyedDecodingContainerProtocol Methods
 
-    public var allKeys: [Key] {
+    var allKeys: [Key] {
         container.withShared { [Key(stringValue: $0.key)!] }
     }
 
-    public func contains(_ key: Key) -> Bool {
+    func contains(_ key: Key) -> Bool {
         container.withShared { $0.key == key.stringValue }
     }
 
-    public func decodeNil(forKey _: Key) throws -> Bool {
+    func decodeNil(forKey _: Key) throws -> Bool {
         container.withShared { $0.element.isNull }
     }
 
-    public func decode<T: Decodable>(_ type: T.Type, forKey key: Key) throws -> T {
+    func decode<T: Decodable>(_ type: T.Type, forKey key: Key) throws -> T {
         guard container.withShared({ $0.key == key.stringValue }), key is XMLChoiceCodingKey else {
             throw DecodingError.typeMismatch(
                 at: codingPath,
@@ -56,7 +56,7 @@ struct XMLChoiceDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol 
         return try decoder.unbox(container.withShared { $0.element })
     }
 
-    public func nestedContainer<NestedKey>(
+    func nestedContainer<NestedKey>(
         keyedBy _: NestedKey.Type, forKey _: Key
     ) throws -> KeyedDecodingContainer<NestedKey> {
         throw DecodingError.typeMismatch(
@@ -66,7 +66,7 @@ struct XMLChoiceDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol 
         )
     }
 
-    public func nestedUnkeyedContainer(forKey _: Key) throws -> UnkeyedDecodingContainer {
+    func nestedUnkeyedContainer(forKey _: Key) throws -> UnkeyedDecodingContainer {
         throw DecodingError.typeMismatch(
             at: codingPath,
             expectation: Key.self,
@@ -74,7 +74,7 @@ struct XMLChoiceDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol 
         )
     }
 
-    public func superDecoder() throws -> Decoder {
+    func superDecoder() throws -> Decoder {
         throw DecodingError.typeMismatch(
             at: codingPath,
             expectation: Key.self,
@@ -82,7 +82,7 @@ struct XMLChoiceDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol 
         )
     }
 
-    public func superDecoder(forKey _: Key) throws -> Decoder {
+    func superDecoder(forKey _: Key) throws -> Decoder {
         throw DecodingError.typeMismatch(
             at: codingPath,
             expectation: Key.self,

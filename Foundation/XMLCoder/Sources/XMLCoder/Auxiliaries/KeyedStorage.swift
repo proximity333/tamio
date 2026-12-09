@@ -29,7 +29,7 @@ struct KeyedStorage<Key: Hashable & Comparable, Value> {
         buffer.map(\.1)
     }
 
-    init<S>(_ sequence: S) where S: Sequence, S.Element == (Key, Value) {
+    init(_ sequence: some Sequence<(Key, Value)>) {
         buffer = Buffer()
         keyMap = KeyMap()
         sequence.forEach { key, value in append(value, at: key) }

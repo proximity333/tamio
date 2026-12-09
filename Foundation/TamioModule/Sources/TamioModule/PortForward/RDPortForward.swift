@@ -107,5 +107,7 @@ public struct RDPortForward: Codable, Identifiable, Equatable, Sendable {
 }
 
 extension RDPortForward: RDGroupItem {
-    public init() { self.init(id: UUID()) }
+    public init() {
+        self.init(id: UUID())
+    }
 }

@@ -1,6 +1,6 @@
 import Combine
-import TamioDesign
 import SwiftUI
+import TamioDesign
 
 /// Which category Settings shows, and the ones it showed before. The app can
 /// hold one to open Settings at a category. Used on the main thread only.
@@ -96,11 +96,15 @@ struct ConfigGroupCard: View {
 
     var body: some View {
         let hosts = group.items.compactMap { item -> ConfigHostSettingsSection? in
-            if case let .host(id) = item { return hostSections[id] }
+            if case let .host(id) = item {
+                return hostSections[id]
+            }
             return nil
         }
         let settings = (keys ?? group.items.compactMap { item -> String? in
-            if case let .setting(key) = item { return key }
+            if case let .setting(key) = item {
+                return key
+            }
             return nil
         }).compactMap { ConfigCatalog.shared.setting(key: $0) }
         if !hosts.isEmpty || !settings.isEmpty {
@@ -228,7 +232,9 @@ struct ConfigPageActions: View {
 
         var body: some View {
             let counts = model.document.overrides.keys.reduce(into: [String: Int]()) { counts, key in
-                if let id = ConfigLayout.categoryOfKey[key]?.id { counts[id, default: 0] += 1 }
+                if let id = ConfigLayout.categoryOfKey[key]?.id {
+                    counts[id, default: 0] += 1
+                }
             }
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -401,19 +407,27 @@ struct ConfigPageActions: View {
         /// Whether Settings is the page in the window.
         let active: Bool
 
-        func makeUIViewController(context _: Context) -> Deck { Deck() }
+        func makeUIViewController(context _: Context) -> Deck {
+            Deck()
+        }
 
         func updateUIViewController(_ deck: Deck, context: Context) {
             let hostSections = hostSections, model = model, state = deck.state
-            if state.previewAbove != previewAbove { state.previewAbove = previewAbove }
-            if state.jump != jump { state.jump = jump }
+            if state.previewAbove != previewAbove {
+                state.previewAbove = previewAbove
+            }
+            if state.jump != jump {
+                state.jump = jump
+            }
             deck.categories = categories
             deck.make = { category in
                 AnyView(ConfigCategoryContent(category: category, hostSections: hostSections, model: model, state: state))
             }
             deck.animated = !context.environment.accessibilityReduceMotion
             deck.follow(navigation)
-            if deck.active != active { deck.active = active }
+            if deck.active != active {
+                deck.active = active
+            }
         }
 
         final class Deck: UIViewController {
@@ -438,6 +452,7 @@ struct ConfigPageActions: View {
                     }
                 }
             }
+
             private weak var navigation: ConfigNavigation?
             private var following: AnyCancellable?
 
@@ -492,7 +507,9 @@ struct ConfigPageActions: View {
             }
 
             private func page(_ id: String) -> UIHostingController<AnyView>? {
-                if let page = pages[id] { return page }
+                if let page = pages[id] {
+                    return page
+                }
                 guard let category = categories.first(where: { $0.id == id }), let make else { return nil }
                 let page = UIHostingController(rootView: make(category))
                 page.view.backgroundColor = .clear

@@ -38,15 +38,27 @@ public struct SyncedPreference {
     }
 
     public static func bool(_ key: String, get: @escaping @MainActor () -> Bool, set: @escaping @MainActor (Bool) -> Void) -> Self {
-        Self(key, read: { .bool(get()) }, write: { if case let .bool(value) = $0 { set(value) } })
+        Self(key, read: { .bool(get()) }, write: {
+            if case let .bool(value) = $0 {
+                set(value)
+            }
+        })
     }
 
     public static func int(_ key: String, get: @escaping @MainActor () -> Int, set: @escaping @MainActor (Int) -> Void) -> Self {
-        Self(key, read: { .int(get()) }, write: { if case let .int(value) = $0 { set(value) } })
+        Self(key, read: { .int(get()) }, write: {
+            if case let .int(value) = $0 {
+                set(value)
+            }
+        })
     }
 
     public static func string(_ key: String, get: @escaping @MainActor () -> String, set: @escaping @MainActor (String) -> Void) -> Self {
-        Self(key, read: { .string(get()) }, write: { if case let .string(value) = $0 { set(value) } })
+        Self(key, read: { .string(get()) }, write: {
+            if case let .string(value) = $0 {
+                set(value)
+            }
+        })
     }
 }
 
@@ -62,8 +74,13 @@ struct PreferenceItem: SyncItem, Equatable {
         self.value = value
     }
 
-    var content: PreferenceItem { self }
-    func arriving(over _: PreferenceItem?) -> PreferenceItem { self }
+    var content: PreferenceItem {
+        self
+    }
+
+    func arriving(over _: PreferenceItem?) -> PreferenceItem {
+        self
+    }
 
     /// Made from the key, so a preference is the same item on every device.
     static func id(for key: String) -> UUID {

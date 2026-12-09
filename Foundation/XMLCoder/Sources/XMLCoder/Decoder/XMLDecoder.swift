@@ -174,8 +174,7 @@ open class XMLDecoder {
                 return stringKey
             }
             let firstLetter = stringKey.prefix(1).lowercased()
-            let result = firstLetter + stringKey.dropFirst()
-            return result
+            return firstLetter + stringKey.dropFirst()
         }
 
         static func _convertFromUppercase(_ stringKey: String) -> String {
@@ -212,29 +211,26 @@ open class XMLDecoder {
             let trailingSeparatorRange = stringKey.index(after: lastNonSeparator) ..< stringKey.endIndex
 
             let components = stringKey[keyRange].split(separator: separator)
-            let joinedString: String
-            if components.count == 1 {
+            let joinedString: String = if components.count == 1 {
                 // No separators in key, leave the word as is - maybe it is already good
-                joinedString = String(stringKey[keyRange])
+                String(stringKey[keyRange])
             } else {
-                joinedString = ([components[0].lowercased()] + components[1...].map(\.capitalized)).joined()
+                ([components[0].lowercased()] + components[1...].map(\.capitalized)).joined()
             }
 
             // Do a cheap isEmpty check before creating and appending potentially empty strings
-            let result: String
-            if leadingSeparatorRange.isEmpty, trailingSeparatorRange.isEmpty {
-                result = joinedString
+            return if leadingSeparatorRange.isEmpty, trailingSeparatorRange.isEmpty {
+                joinedString
             } else if !leadingSeparatorRange.isEmpty, !trailingSeparatorRange.isEmpty {
                 // Both leading and trailing underscores
-                result = String(stringKey[leadingSeparatorRange]) + joinedString + String(stringKey[trailingSeparatorRange])
+                String(stringKey[leadingSeparatorRange]) + joinedString + String(stringKey[trailingSeparatorRange])
             } else if !leadingSeparatorRange.isEmpty {
                 // Just leading
-                result = String(stringKey[leadingSeparatorRange]) + joinedString
+                String(stringKey[leadingSeparatorRange]) + joinedString
             } else {
                 // Just trailing
-                result = joinedString + String(stringKey[trailingSeparatorRange])
+                joinedString + String(stringKey[trailingSeparatorRange])
             }
-            return result
         }
     }
 

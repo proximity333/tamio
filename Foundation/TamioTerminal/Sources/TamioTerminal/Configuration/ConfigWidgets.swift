@@ -3,8 +3,8 @@
 #else
     import UIKit
 #endif
-import TamioDesign
 import SwiftUI
+import TamioDesign
 
 /// A setting drawn with the settings-row vocabulary: name and the catalog's first
 /// sentence on the left, the control right-aligned. Wide editors sit underneath.
@@ -40,24 +40,38 @@ struct ConfigSettingRow: View {
 
     /// Editors that need the full row width.
     private var stacked: Bool {
-        if setting.key == "keybind" { return true }
-        if setting.key.hasPrefix("font-family") { return false }
-        if setting.key.hasPrefix("font-variation") || setting.key == "font-feature" || setting.key == "font-codepoint-map" { return true }
+        if setting.key == "keybind" {
+            return true
+        }
+        if setting.key.hasPrefix("font-family") {
+            return false
+        }
+        if setting.key.hasPrefix("font-variation") || setting.key == "font-feature" || setting.key == "font-codepoint-map" {
+            return true
+        }
         return ["theme", "palette", "repeatable-text", "feature-list"].contains(widgetType)
     }
 
-    private var isModified: Bool { model.document.overrides[setting.key] != nil }
+    private var isModified: Bool {
+        model.document.overrides[setting.key] != nil
+    }
 
     #if os(iOS) && !targetEnvironment(macCatalyst)
         @Environment(\.horizontalSizeClass) private var sizeClass
         /// On a narrow iPhone screen every control goes under its title.
-        private var widgetBelow: Bool { stacked || sizeClass == .compact }
+        private var widgetBelow: Bool {
+            stacked || sizeClass == .compact
+        }
     #else
-        private var widgetBelow: Bool { stacked }
+        private var widgetBelow: Bool {
+            stacked
+        }
     #endif
 
     /// Tamio's wording, else the catalog description's first sentence, without markdown.
-    private var summary: String { ConfigLayout.summary(setting) }
+    private var summary: String {
+        ConfigLayout.summary(setting)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: RX.Space.s3) {
@@ -103,9 +117,9 @@ struct ConfigSettingRow: View {
                             }
                             .padding(RX.Space.s4)
                             #if os(macOS) || targetEnvironment(macCatalyst)
-                            .frame(width: 430, alignment: .leading)
+                                .frame(width: 430, alignment: .leading)
                             #else
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             #endif
                         }
                         #if os(macOS) || targetEnvironment(macCatalyst)
@@ -143,13 +157,19 @@ struct ConfigWidgetView: View {
     @Environment(\.configRevision) private var revision
     let setting: ConfigSetting
     @Environment(\.colorScheme) private var scheme
-    private var value: Binding<String> { model.binding(setting.key) }
-    private var widget: ConfigWidget? { setting.widget }
+    private var value: Binding<String> {
+        model.binding(setting.key)
+    }
+
+    private var widget: ConfigWidget? {
+        setting.widget
+    }
+
     private var effective: String {
         value.wrappedValue.isEmpty ? setting.defaultValue.values.first ?? "" : value.wrappedValue
     }
 
-    @ViewBuilder var body: some View {
+    var body: some View {
         switch setting.key {
         case "font-family":
             ConfigFontFamilyEditor(model: model, key: setting.key, placeholder: "Built-in (JetBrains Mono)")
@@ -171,75 +191,79 @@ struct ConfigWidgetView: View {
     }
 
     @ViewBuilder private var catalogWidget: some View {
-            switch widget?.type ?? (setting.repeatable == true ? "repeatable-text" : "text") {
-            case "switch":
-                Toggle(setting.name, isOn: Binding(get: { effective.lowercased() == "true" }, set: { value.wrappedValue = String($0) }))
-                    .labelsHidden()
-                    .rxSwitchToggle()
-                    .controlSize(.small)
-                    .tint(.rxAccent)
-            case "range":
-                RXSlider(
-                    value: Binding(get: { Double(effective) ?? widget?.min ?? 0 }, set: { value.wrappedValue = String(format: "%g", $0) }),
-                    in: (widget?.min ?? 0) ... (widget?.max ?? 1),
-                    step: widget?.step ?? 0.01
-                )
-            case "pill" where (widget?.options ?? []).count <= 4 && !(widget?.options ?? []).isEmpty:
-                RXSegmented(
-                    selection: Binding(get: { effective }, set: { value.wrappedValue = $0 }),
-                    options: (widget?.options ?? []).map { .init($0.value, ConfigLayout.optionName(setting.key, value: $0.value, fallback: $0.name)) },
-                    caps: false
-                )
-            case "dropdown", "pill":
-                optionPicker
-            case "color": colorInput
-            case "custom-color", "custom-number":
-                HStack(spacing: RX.Space.s2) {
-                    Menu {
-                        ForEach(widget?.presets ?? []) { option in Button(option.name) { value.wrappedValue = option.value } }
-                    } label: {
-                        Text(ConfigLayout.tr("menu.presets", default: "Presets"))
-                    }
-                    .rxButtonMenu()
-                    .buttonStyle(.rx(size: .small))
-                    .fixedSize()
-                    .help(ConfigLayout.tr("help.choose_common_value", default: "Choose a common value"))
-                    if widget?.type == "custom-color" { colorInput } else { numericInput }
+        switch widget?.type ?? (setting.repeatable == true ? "repeatable-text" : "text") {
+        case "switch":
+            Toggle(setting.name, isOn: Binding(get: { effective.lowercased() == "true" }, set: { value.wrappedValue = String($0) }))
+                .labelsHidden()
+                .rxSwitchToggle()
+                .controlSize(.small)
+                .tint(.rxAccent)
+        case "range":
+            RXSlider(
+                value: Binding(get: { Double(effective) ?? widget?.min ?? 0 }, set: { value.wrappedValue = String(format: "%g", $0) }),
+                in: (widget?.min ?? 0) ... (widget?.max ?? 1),
+                step: widget?.step ?? 0.01
+            )
+        case "pill" where (widget?.options ?? []).count <= 4 && !(widget?.options ?? []).isEmpty:
+            RXSegmented(
+                selection: Binding(get: { effective }, set: { value.wrappedValue = $0 }),
+                options: (widget?.options ?? []).map { .init($0.value, ConfigLayout.optionName(setting.key, value: $0.value, fallback: $0.name)) },
+                caps: false
+            )
+        case "dropdown", "pill":
+            optionPicker
+        case "color": colorInput
+        case "custom-color", "custom-number":
+            HStack(spacing: RX.Space.s2) {
+                Menu {
+                    ForEach(widget?.presets ?? []) { option in Button(option.name) { value.wrappedValue = option.value } }
+                } label: {
+                    Text(ConfigLayout.tr("menu.presets", default: "Presets"))
                 }
-            case "number": numericInput
-            case "theme": ConfigThemePicker(value: value)
-            case "palette": ConfigPaletteEditor(model: model)
-            case "repeatable-text": ConfigRepeatableEditor(model: model, key: setting.key)
-            case "feature-list":
-                RXFlowLayout(spacing: 6) {
-                    ForEach(widget?.features ?? []) { feature in
-                        RXChip(feature.label, isOn: featureValue(feature)) {
-                            var state = Dictionary(uniqueKeysWithValues: (widget?.features ?? []).map { ($0.id, featureValue($0)) })
-                            state[feature.id] = !featureValue(feature)
-                            value.wrappedValue = (widget?.features ?? []).filter { state[$0.id] != $0.defaultValue }
-                                .map { state[$0.id] == true ? $0.id : "no-" + $0.id }.joined(separator: ",")
-                        }
-                        .help(feature.description ?? "")
-                    }
-                }
-            case "dual-number", "scroll-multiplier":
-                ConfigPairInput(
-                    value: value,
-                    scroll: widget?.type == "scroll-multiplier",
-                    labels: widget?.labels ?? ["First", "Second"],
-                    scrollDefaults: ConfigPairCodec.parse(setting.defaultValue.text, scroll: true).values
-                )
-            case "duration": ConfigDurationInput(value: value, allowEmpty: widget?.allowEmpty == true)
-            case "number-units": ConfigUnitInput(value: value, units: ["px", "%"])
-            default:
-                if setting.key == "keybind" {
-                    ConfigKeybindingList(model: model)
+                .rxButtonMenu()
+                .buttonStyle(.rx(size: .small))
+                .fixedSize()
+                .help(ConfigLayout.tr("help.choose_common_value", default: "Choose a common value"))
+                if widget?.type == "custom-color" {
+                    colorInput
                 } else {
-                    TextField(widget?.placeholder ?? ConfigLayout.tr("placeholder.not_set", default: "Not set"), text: value)
-                        .textFieldStyle(.rx)
-                        .frame(width: 240)
+                    numericInput
                 }
             }
+        case "number": numericInput
+        case "theme": ConfigThemePicker(value: value)
+        case "palette": ConfigPaletteEditor(model: model)
+        case "repeatable-text": ConfigRepeatableEditor(model: model, key: setting.key)
+        case "feature-list":
+            RXFlowLayout(spacing: 6) {
+                ForEach(widget?.features ?? []) { feature in
+                    RXChip(feature.label, isOn: featureValue(feature)) {
+                        var state = Dictionary(uniqueKeysWithValues: (widget?.features ?? []).map { ($0.id, featureValue($0)) })
+                        state[feature.id] = !featureValue(feature)
+                        value.wrappedValue = (widget?.features ?? []).filter { state[$0.id] != $0.defaultValue }
+                            .map { state[$0.id] == true ? $0.id : "no-" + $0.id }.joined(separator: ",")
+                    }
+                    .help(feature.description ?? "")
+                }
+            }
+        case "dual-number", "scroll-multiplier":
+            ConfigPairInput(
+                value: value,
+                scroll: widget?.type == "scroll-multiplier",
+                labels: widget?.labels ?? ["First", "Second"],
+                scrollDefaults: ConfigPairCodec.parse(setting.defaultValue.text, scroll: true).values
+            )
+        case "duration": ConfigDurationInput(value: value, allowEmpty: widget?.allowEmpty == true)
+        case "number-units": ConfigUnitInput(value: value, units: ["px", "%"])
+        default:
+            if setting.key == "keybind" {
+                ConfigKeybindingList(model: model)
+            } else {
+                TextField(widget?.placeholder ?? ConfigLayout.tr("placeholder.not_set", default: "Not set"), text: value)
+                    .textFieldStyle(.rx)
+                    .frame(width: 240)
+            }
+        }
     }
 
     private var optionPicker: some View {
@@ -249,7 +273,7 @@ struct ConfigWidgetView: View {
             ForEach(widget?.options ?? []) { option in
                 Text(ConfigLayout.optionName(setting.key, value: option.value, fallback: option.name)).tag(option.value).disabled(option.disabled == true)
             }
-            if !value.wrappedValue.isEmpty && !(widget?.options ?? []).contains(where: { $0.value == value.wrappedValue }) {
+            if !value.wrappedValue.isEmpty, !(widget?.options ?? []).contains(where: { $0.value == value.wrappedValue }) {
                 Text(value.wrappedValue).tag(value.wrappedValue)
             }
         }
@@ -271,16 +295,16 @@ struct ConfigWidgetView: View {
 
     private var rangeHelp: String {
         switch (widget?.min, widget?.max) {
-        case let (min?, max?): return "From \(min.formatted()) to \(max.formatted())"
-        case let (min?, nil): return "At least \(min.formatted())"
-        case let (nil, max?): return "At most \(max.formatted())"
-        default: return "Adjust"
+        case let (min?, max?): "From \(min.formatted()) to \(max.formatted())"
+        case let (min?, nil): "At least \(min.formatted())"
+        case let (nil, max?): "At most \(max.formatted())"
+        default: "Adjust"
         }
     }
 
     private func step(_ sign: Double) {
         let next = min(widget?.max ?? .greatestFiniteMagnitude, max(widget?.min ?? -.greatestFiniteMagnitude,
-            (Double(effective) ?? 0) + sign * (widget?.step ?? 1)))
+                                                                    (Double(effective) ?? 0) + sign * (widget?.step ?? 1)))
         value.wrappedValue = String(format: "%g", next)
     }
 
@@ -303,10 +327,16 @@ struct ConfigWidgetView: View {
 
     private func featureValue(_ feature: ConfigFeature) -> Bool {
         let raw = value.wrappedValue
-        if raw == "true" || raw == "false" { return raw == "true" }
+        if raw == "true" || raw == "false" {
+            return raw == "true"
+        }
         var result = feature.defaultValue
         for token in raw.components(separatedBy: ",").map({ $0.trimmingCharacters(in: .whitespaces) }) {
-            if token == feature.id { result = true }; if token == "no-" + feature.id { result = false }
+            if token == feature.id {
+                result = true
+            }; if token == "no-" + feature.id {
+                result = false
+            }
         }
         return result
     }
@@ -349,6 +379,7 @@ extension Color {
             self = .black
         }
     }
+
     var configHex: String {
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
         #if os(macOS)
@@ -364,8 +395,14 @@ extension Color {
 struct ConfigUnitInput: View {
     @Binding var value: String
     let units: [String]
-    private var unit: String { units.first(where: { value.hasSuffix($0) }) ?? units[0] }
-    private var number: String { units.first(where: { value.hasSuffix($0) }).map { String(value.dropLast($0.count)) } ?? value }
+    private var unit: String {
+        units.first(where: { value.hasSuffix($0) }) ?? units[0]
+    }
+
+    private var number: String {
+        units.first(where: { value.hasSuffix($0) }).map { String(value.dropLast($0.count)) } ?? value
+    }
+
     var body: some View {
         HStack(spacing: RX.Space.s2) {
             TextField("Default", text: Binding(get: { number }, set: { value = $0.isEmpty ? "" : $0 + (unit == "px" ? "" : unit) }))
@@ -378,15 +415,24 @@ struct ConfigUnitInput: View {
         }
     }
 }
+
 struct ConfigPairInput: View {
     @Binding var value: String
     let scroll: Bool
     let labels: [String]
     /// The catalog's own scroll multipliers, so an upstream default change follows through.
     var scrollDefaults: [String] = ["1", "3"]
-    private var parts: [String] { ConfigPairCodec.parse(value, scroll: scroll, fallback: scrollDefaults).values }
-    private var linked: Bool { ConfigPairCodec.parse(value, scroll: scroll, fallback: scrollDefaults).linked }
-    private var names: [String] { scroll ? ["Trackpad", "Wheel"] : labels }
+    private var parts: [String] {
+        ConfigPairCodec.parse(value, scroll: scroll, fallback: scrollDefaults).values
+    }
+
+    private var linked: Bool {
+        ConfigPairCodec.parse(value, scroll: scroll, fallback: scrollDefaults).linked
+    }
+
+    private var names: [String] {
+        scroll ? ["Trackpad", "Wheel"] : labels
+    }
 
     var body: some View {
         // Side by side when there is room; in a narrow window each caption
@@ -424,7 +470,8 @@ struct ConfigPairInput: View {
     @ViewBuilder private var linkButton: some View {
         if !scroll {
             RXIconButton(linked ? "Unlink: set \(names[0]) and \(names[1]) separately" : "Link: use one value for both",
-                         systemImage: linked ? "link" : "link.badge.plus", kind: .plain) {
+                         systemImage: linked ? "link" : "link.badge.plus", kind: .plain)
+            {
                 write(parts[0], parts[1], !linked)
             }
         }
@@ -437,8 +484,12 @@ struct ConfigPairInput: View {
             .lineLimit(1)
             .fixedSize()
     }
-    private func write(_ a: String, _ b: String, _ linked: Bool) { value = linked ? a : scroll ? "precision:\(a),discrete:\(b)" : "\(a),\(b)" }
+
+    private func write(_ a: String, _ b: String, _ linked: Bool) {
+        value = linked ? a : scroll ? "precision:\(a),discrete:\(b)" : "\(a),\(b)"
+    }
 }
+
 struct ConfigRepeatableEditor: View {
     let model: ConfigEditorModel
     /// Its row says when to draw again (see `ConfigEditorModel.Scope`).
@@ -486,15 +537,19 @@ struct ConfigRepeatableEditor: View {
     }
 }
 
-struct ConfigPairCodec {
+enum ConfigPairCodec {
     static func parse(_ raw: String, scroll: Bool, fallback: [String] = ["1", "3"]) -> (values: [String], linked: Bool) {
-        if scroll && (raw.isEmpty || raw.contains(":")) {
+        if scroll, raw.isEmpty || raw.contains(":") {
             var values = fallback
             for item in raw.components(separatedBy: ",") {
                 let pair = item.split(separator: ":", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
                 if pair.count == 2, Double(pair[1]) != nil {
-                    if pair[0] == "precision" { values[0] = pair[1] }
-                    if pair[0] == "discrete" { values[1] = pair[1] }
+                    if pair[0] == "precision" {
+                        values[0] = pair[1]
+                    }
+                    if pair[0] == "discrete" {
+                        values[1] = pair[1]
+                    }
                 }
             }
             return (values, false)

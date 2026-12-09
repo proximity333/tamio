@@ -1,8 +1,8 @@
 import Foundation
-import TamioDesign
 import SwiftUI
+import TamioDesign
 
-struct ConfigDuration {
+enum ConfigDuration {
     static let units = ["ns", "us", "ms", "s", "m", "h", "d", "y"]
     static let names = ["ns": "nanosecond", "us": "microsecond", "ms": "millisecond", "s": "second", "m": "minute", "h": "hour", "d": "day", "y": "year"]
     static func unitName(_ unit: String, count: Int = 1, bundle: Bundle = .module) -> String {
@@ -15,12 +15,16 @@ struct ConfigDuration {
     static func parse(_ source: String, allowEmpty: Bool) throws -> [(Int, String)] {
         var remaining = source.trimmingCharacters(in: .whitespacesAndNewlines)
         if remaining.isEmpty {
-            if allowEmpty { return [] }; throw ConfigError.message(ConfigLayout.tr("duration.error.required", default: "Value is required"))
+            if allowEmpty {
+                return []
+            }; throw ConfigError.message(ConfigLayout.tr("duration.error.required", default: "Value is required"))
         }
         var result: [(Int, String)] = []; var seen: Set<String> = []
         while !remaining.isEmpty {
             remaining = remaining.trimmingCharacters(in: .whitespaces)
-            if remaining.isEmpty { break }
+            if remaining.isEmpty {
+                break
+            }
             let digits = remaining.prefix { $0.isASCII && $0.isNumber }
             guard !digits.isEmpty, let number = Int(digits) else { throw ConfigError.message(ConfigLayout.tr("duration.error.non_negative", default: "Expected a non-negative integer")) }
             remaining.removeFirst(digits.count)
@@ -30,6 +34,7 @@ struct ConfigDuration {
         }
         return result
     }
+
     static func humanize(_ segments: [(Int, String)], bundle: Bundle = .module) -> String {
         segments.map { count, unit in
             let name = unitName(unit, count: count, bundle: bundle)
@@ -38,6 +43,7 @@ struct ConfigDuration {
         }.joined(separator: ConfigLayout.tr("duration.separator", default: ", ", bundle: bundle))
     }
 }
+
 struct ConfigDurationInput: View {
     @Binding var value: String
     let allowEmpty: Bool
@@ -65,7 +71,9 @@ struct ConfigDurationInput: View {
             }
             switch Result(catching: { try ConfigDuration.parse(value, allowEmpty: allowEmpty) }) {
             case let .success(segments):
-                if !segments.isEmpty { HelpText(ConfigDuration.humanize(segments)) }
+                if !segments.isEmpty {
+                    HelpText(ConfigDuration.humanize(segments))
+                }
             case let .failure(error):
                 HelpText(error.localizedDescription, isError: true)
             }

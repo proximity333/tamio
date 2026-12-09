@@ -1,5 +1,5 @@
 //
-//  XMLElementNode.swift
+//  Element.swift
 //  XMLCoder
 //
 //  Created by Benjamin Wetherfield on 6/4/20.

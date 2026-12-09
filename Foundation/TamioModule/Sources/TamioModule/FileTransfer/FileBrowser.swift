@@ -11,7 +11,10 @@ import Foundation
 import NSRemoteShell
 
 public struct FileEntry: Identifiable, Equatable, Sendable {
-    public var id: String { path }
+    public var id: String {
+        path
+    }
+
     public let name: String
     public let path: String
     public let isDirectory: Bool
@@ -23,7 +26,9 @@ public struct FileEntry: Identifiable, Equatable, Sendable {
 
     /// "folder", "text", "image", "archive"… from the extension.
     public var kind: String {
-        if isDirectory { return "folder" }
+        if isDirectory {
+            return "folder"
+        }
         let ext = (name as NSString).pathExtension.lowercased()
         switch ext {
         case "": return isLink ? "alias" : "file"
@@ -55,9 +60,14 @@ public class FileBrowser: ObservableObject, Identifiable {
     }
 
     /// "Local", or the server's name.
-    public var title: String { "" }
+    public var title: String {
+        ""
+    }
+
     /// The server, nil on this Mac.
-    public var machine: RDMachine? { nil }
+    public var machine: RDMachine? {
+        nil
+    }
 
     public func open(_ path: String) {
         let target = Self.normalize(path)
@@ -89,7 +99,10 @@ public class FileBrowser: ObservableObject, Identifiable {
 
     /// Where the browser begins, when it is only known once connected (a
     /// server's home folder); nil to stay where it is.
-    func startingPath() async -> String? { nil }
+    func startingPath() async -> String? {
+        nil
+    }
+
     private var started = false
 
     public func reload() {
@@ -97,7 +110,9 @@ public class FileBrowser: ObservableObject, Identifiable {
             started = true
             isLoading = true
             Task {
-                if let start = await startingPath(), start != path { path = start }
+                if let start = await startingPath(), start != path {
+                    path = start
+                }
                 reload()
             }
             return
@@ -112,7 +127,9 @@ public class FileBrowser: ObservableObject, Identifiable {
             case let .success(list):
                 error = nil
                 entries = list.sorted { lhs, rhs in
-                    if lhs.isDirectory != rhs.isDirectory { return lhs.isDirectory }
+                    if lhs.isDirectory != rhs.isDirectory {
+                        return lhs.isDirectory
+                    }
                     return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
                 }
             case let .failure(failure):
@@ -128,15 +145,27 @@ public class FileBrowser: ObservableObject, Identifiable {
         try? await list(folder).get()
     }
 
-    // Overridden by the local and remote browsers.
-    func list(_: String) async -> Result<[FileEntry], FileBrowserError> { .success([]) }
-    public func makeFolder(named _: String) async -> FileBrowserError? { nil }
+    /// Overridden by the local and remote browsers.
+    func list(_: String) async -> Result<[FileEntry], FileBrowserError> {
+        .success([])
+    }
+
+    public func makeFolder(named _: String) async -> FileBrowserError? {
+        nil
+    }
+
     public func rename(_ entry: FileEntry, to name: String) async -> FileBrowserError? {
         await move(entry.path, to: child(name))
     }
+
     /// Moves a file or folder to another path on the same side.
-    public func move(_: String, to _: String) async -> FileBrowserError? { nil }
-    public func delete(_: [FileEntry]) async -> FileBrowserError? { nil }
+    public func move(_: String, to _: String) async -> FileBrowserError? {
+        nil
+    }
+
+    public func delete(_: [FileEntry]) async -> FileBrowserError? {
+        nil
+    }
 
     static func normalize(_ path: String) -> String {
         let standard = (path as NSString).standardizingPath
@@ -161,18 +190,22 @@ public class FileBrowser: ObservableObject, Identifiable {
 
 public struct FileBrowserError: Error, Sendable {
     public let message: String
-    public init(_ message: String) { self.message = message }
+    public init(_ message: String) {
+        self.message = message
+    }
 }
 
 // MARK: - This Mac
 
 @MainActor
 public final class LocalBrowser: FileBrowser {
-    public override init(path: String = NSHomeDirectory()) {
+    override public init(path: String = NSHomeDirectory()) {
         super.init(path: path)
     }
 
-    override public var title: String { String(localized: "Local") }
+    override public var title: String {
+        String(localized: "Local")
+    }
 
     override func list(_ path: String) async -> Result<[FileEntry], FileBrowserError> {
         await Task.detached {
@@ -254,9 +287,9 @@ public final class RemoteBrowser: FileBrowser {
     @Published public private(set) var connected = false
     @Published public private(set) var connecting = false
 
-    nonisolated(unsafe) private let shell: NSRemoteShell
+    private nonisolated(unsafe) let shell: NSRemoteShell
     private let identity: RDIdentity?
-    nonisolated private static let queue = DispatchQueue(label: "sb.moe.tamio.sftp.browse", attributes: .concurrent)
+    private nonisolated static let queue = DispatchQueue(label: "sb.moe.tamio.sftp.browse", attributes: .concurrent)
 
     public init(machine: RDMachine) {
         server = machine
@@ -276,7 +309,9 @@ public final class RemoteBrowser: FileBrowser {
     private var home: String?
 
     private func homePath() async -> String? {
-        if let home { return home }
+        if let home {
+            return home
+        }
         let result = await onShell { shell -> String in
             var output = ""
             let lock = NSLock()
@@ -315,8 +350,13 @@ public final class RemoteBrowser: FileBrowser {
         return Self.normalize(target)
     }
 
-    override public var title: String { server.name }
-    override public var machine: RDMachine? { server }
+    override public var title: String {
+        server.name
+    }
+
+    override public var machine: RDMachine? {
+        server
+    }
 
     deinit {
         let shell = shell
@@ -328,7 +368,9 @@ public final class RemoteBrowser: FileBrowser {
 
     /// Runs `work` on the connection, connecting first when needed.
     private func onShell<T: Sendable>(_ work: @escaping @Sendable (NSRemoteShell) -> T) async -> Result<T, FileBrowserError> {
-        if !connected { connecting = true }
+        if !connected {
+            connecting = true
+        }
         nonisolated(unsafe) let shell = shell
         let identity = identity
         let machine = server
@@ -353,7 +395,9 @@ public final class RemoteBrowser: FileBrowser {
             }
         }
         connecting = false
-        if case .success = result { connected = true }
+        if case .success = result {
+            connected = true
+        }
         return result
     }
 
@@ -386,16 +430,24 @@ public final class RemoteBrowser: FileBrowser {
         let target = child(name)
         let result = await onShell { $0.requestCreateDirAndWait(target) }
         reload()
-        if case .success(false) = result { return FileBrowserError(String(localized: "\(name) could not be made.")) }
-        if case let .failure(error) = result { return error }
+        if case .success(false) = result {
+            return FileBrowserError(String(localized: "\(name) could not be made."))
+        }
+        if case let .failure(error) = result {
+            return error
+        }
         return nil
     }
 
     override public func move(_ source: String, to target: String) async -> FileBrowserError? {
         let result = await onShell { $0.requestRenameFileAndWait(source, withNewPath: target) }
         reload()
-        if case .success(false) = result { return FileBrowserError(String(localized: "\((source as NSString).lastPathComponent) could not be moved.")) }
-        if case let .failure(error) = result { return error }
+        if case .success(false) = result {
+            return FileBrowserError(String(localized: "\((source as NSString).lastPathComponent) could not be moved."))
+        }
+        if case let .failure(error) = result {
+            return error
+        }
         return nil
     }
 
@@ -405,8 +457,12 @@ public final class RemoteBrowser: FileBrowser {
             paths.allSatisfy { shell.requestDelete(forFileAndWait: $0, withProgressBlock: { _ in }, withContinuationHandler: { true }) }
         }
         reload()
-        if case .success(false) = result { return FileBrowserError(String(localized: "Not everything could be deleted.")) }
-        if case let .failure(error) = result { return error }
+        if case .success(false) = result {
+            return FileBrowserError(String(localized: "Not everything could be deleted."))
+        }
+        if case let .failure(error) = result {
+            return error
+        }
         return nil
     }
 }

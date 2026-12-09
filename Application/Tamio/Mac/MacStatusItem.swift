@@ -7,7 +7,6 @@
 //
 
 import AppKit
-import SwiftUI
 
 @MainActor
 final class MacStatusItem: NSObject, NSPopoverDelegate {
@@ -141,25 +140,21 @@ final class MacStatusItem: NSObject, NSPopoverDelegate {
 
     // MARK: Popover
 
-    /// Gives the popover its content, `width` wide and as tall as it needs.
-    func setContent(_ content: some View, width: CGFloat) {
-        let hosting = NSHostingController(rootView: content)
-        let size = hosting.sizeThatFits(in: NSSize(width: width, height: CGFloat.greatestFiniteMagnitude))
-        let contentSize = NSSize(width: width, height: min(size.height, 900))
-        hosting.view.frame = NSRect(origin: .zero, size: contentSize)
-        hosting.view.autoresizingMask = [.width, .height]
+    /// Gives the popover a pure AppKit `NSViewController` content, `width` wide.
+    func setContentController(_ contentController: NSViewController, width: CGFloat, height: CGFloat = 460) {
+        let contentSize = NSSize(width: width, height: min(height, 900))
+        contentController.view.frame = NSRect(origin: .zero, size: contentSize)
+        contentController.view.autoresizingMask = [.width, .height]
 
         let holder = NSView(frame: NSRect(origin: .zero, size: contentSize))
-        // As in an AppKit popover, whose window is never the main one: the
-        // material at rest, whichever app is in front.
         let backdrop = Mac.makeBackdrop(frame: holder.bounds)
         backdrop.state = .inactive
         holder.addSubview(backdrop)
-        holder.addSubview(hosting.view)
+        holder.addSubview(contentController.view)
 
         let controller = NSViewController()
         controller.view = holder
-        controller.addChild(hosting)
+        controller.addChild(contentController)
         let popover = NSPopover()
         popover.behavior = .transient
         popover.contentSize = contentSize
@@ -170,7 +165,11 @@ final class MacStatusItem: NSObject, NSPopoverDelegate {
 
     func toggle() {
         guard let popover else { return }
-        if popover.isShown { close() } else { show() }
+        if popover.isShown {
+            close()
+        } else {
+            show()
+        }
     }
 
     func show() {
@@ -194,12 +193,16 @@ final class MacStatusItem: NSObject, NSPopoverDelegate {
         MainActor.assumeIsolated {
             stopWatchingOutsideClicks()
             // The popover must not keep the keyboard once it closes.
-            if NSApp.isActive, NSApp.keyWindow == nil { Mac.mainWindow?.makeKey() }
+            if NSApp.isActive, NSApp.keyWindow == nil {
+                Mac.mainWindow?.makeKey()
+            }
         }
     }
 
     private func stopWatchingOutsideClicks() {
-        if let outsideClicks { NSEvent.removeMonitor(outsideClicks) }
+        if let outsideClicks {
+            NSEvent.removeMonitor(outsideClicks)
+        }
         outsideClicks = nil
     }
 }

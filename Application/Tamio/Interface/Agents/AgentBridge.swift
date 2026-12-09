@@ -8,9 +8,10 @@
 //  Starts the server when Settings › MCP has it on, which is the default.
 //
 
+import Combine
+import Foundation
 import MachineStatus
 import MachineStatusView
-import SwiftUI
 import TamioModule
 
 @MainActor
@@ -54,7 +55,11 @@ final class AgentBridge: ObservableObject, AgentEnvironment {
     }
 
     private func apply() {
-        if isEnabled { AgentSocket.shared.start() } else { AgentSocket.shared.stop() }
+        if isEnabled {
+            AgentSocket.shared.start()
+        } else {
+            AgentSocket.shared.stop()
+        }
         isRunning = AgentSocket.shared.isRunning
     }
 
@@ -81,7 +86,7 @@ final class AgentBridge: ObservableObject, AgentEnvironment {
                     String(localized: "Allow"),
                     String(localized: "Allow for 1 Hour"),
                     String(localized: "Always Allow"),
-                    String(localized: "Deny")
+                    String(localized: "Deny"),
                 ]
             ) { index, _ in
                 switch index {
@@ -108,7 +113,9 @@ final class AgentBridge: ObservableObject, AgentEnvironment {
         let status = session.status
         let root = status.fileSystem.elements.first { $0.mountPoint == "/" }
         let physical = status.network.elements.filter { !NetworkFilter.isVirtual($0.device) }
-        func number(_ value: Double) -> JSONValue { .number((value * 10).rounded() / 10) }
+        func number(_ value: Double) -> JSONValue {
+            .number((value * 10).rounded() / 10)
+        }
         return [
             "os": .string(status.system.releaseName),
             "hostname": .string(status.system.hostname),
@@ -146,7 +153,9 @@ final class AgentBridge: ObservableObject, AgentEnvironment {
 
     // MARK: - Setup
 
-    var claudeCommand: String { "claude mcp add tamio -- \"\(Self.helperPath)\"" }
+    var claudeCommand: String {
+        "claude mcp add tamio -- \"\(Self.helperPath)\""
+    }
 
     var codexConfig: String {
         """
@@ -179,7 +188,9 @@ final class AgentBridge: ObservableObject, AgentEnvironment {
         let target = skills.appendingPathComponent("tamio", isDirectory: true)
         do {
             try FileManager.default.createDirectory(at: skills, withIntermediateDirectories: true)
-            if FileManager.default.fileExists(atPath: target.path) { try FileManager.default.removeItem(at: target) }
+            if FileManager.default.fileExists(atPath: target.path) {
+                try FileManager.default.removeItem(at: target)
+            }
             try FileManager.default.copyItem(at: source, to: target)
             return nil
         } catch {

@@ -30,8 +30,8 @@ struct SyncDocument: Codable, Sendable {
 }
 
 extension SyncDocument {
-    // A document from a version that synced fewer kinds has no entry for
-    // the others.
+    /// A document from a version that synced fewer kinds has no entry for
+    /// the others.
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         machines = try container.decodeIfPresent([String: Entry<RDMachine>].self, forKey: .machines) ?? [:]
@@ -121,18 +121,33 @@ extension RDIdentity: SyncItem {
 }
 
 extension RDSnippet: SyncItem {
-    var content: RDSnippet { self }
-    func arriving(over _: RDSnippet?) -> RDSnippet { self }
+    var content: RDSnippet {
+        self
+    }
+
+    func arriving(over _: RDSnippet?) -> RDSnippet {
+        self
+    }
 }
 
 extension RDPortForward: SyncItem {
-    var content: RDPortForward { self }
-    func arriving(over _: RDPortForward?) -> RDPortForward { self }
+    var content: RDPortForward {
+        self
+    }
+
+    func arriving(over _: RDPortForward?) -> RDPortForward {
+        self
+    }
 }
 
 extension KnownHostEntry: SyncItem {
-    var content: KnownHostEntry { self }
-    func arriving(over _: KnownHostEntry?) -> KnownHostEntry { self }
+    var content: KnownHostEntry {
+        self
+    }
+
+    func arriving(over _: KnownHostEntry?) -> KnownHostEntry {
+        self
+    }
 }
 
 /// Agent activity in iCloud: the latest entries of every device, each with
@@ -145,7 +160,9 @@ enum SyncActivity {
         func shorten(_ results: [AgentActivity.Result]) -> [AgentActivity.Result] {
             results.map { result in
                 var result = result
-                if result.tail.count > tailLimit { result.tail = String(result.tail.suffix(tailLimit)) }
+                if result.tail.count > tailLimit {
+                    result.tail = String(result.tail.suffix(tailLimit))
+                }
                 return result
             }
         }
@@ -167,7 +184,9 @@ enum SyncActivity {
     ) -> (entries: [AgentActivity], arrived: [AgentActivity], dirty: Bool) {
         // A task's entry grows a step at a time: the copy changed last wins.
         var byID: [UUID: AgentActivity] = [:]
-        for entry in remote { byID[entry.id] = entry }
+        for entry in remote {
+            byID[entry.id] = entry
+        }
         for entry in local.suffix(limit) where byID[entry.id].map({ entry.lastChange > $0.lastChange }) ?? true {
             byID[entry.id] = trimmed(entry)
         }
@@ -197,7 +216,7 @@ enum SyncMerge {
         var dirty = false
     }
 
-    static func digest<Value: SyncItem>(_ value: Value) -> String {
+    static func digest(_ value: some SyncItem) -> String {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         let data = (try? encoder.encode(value.content)) ?? Data()
@@ -211,7 +230,9 @@ enum SyncMerge {
         now: Date
     ) -> Result<Value> {
         var items: [String: Value] = [:]
-        for value in local { items[value.id.uuidString] = value }
+        for value in local {
+            items[value.id.uuidString] = value
+        }
 
         // What changed here since the last sync: edited or new items, and
         // items that are gone. A change is dated after the one it follows,
@@ -225,7 +246,9 @@ enum SyncMerge {
             guard let known = state[id] else {
                 // Never synced from here (sync was just turned on): what is
                 // stored stands. Only an item the store lacks is new.
-                if remote[id] == nil { state[id] = .init(digest: digest, modified: now) }
+                if remote[id] == nil {
+                    state[id] = .init(digest: digest, modified: now)
+                }
                 continue
             }
             if known.digest != digest {

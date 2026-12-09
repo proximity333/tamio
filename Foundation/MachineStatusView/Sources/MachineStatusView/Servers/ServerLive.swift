@@ -69,6 +69,8 @@ public struct ServerLiveReader<Content: View>: View {
     private struct SessionReader<Inner: View>: View {
         @ObservedObject var session: MonitorSession
         @ViewBuilder let inner: () -> Inner
-        var body: some View { inner() }
+        var body: some View {
+            inner()
+        }
     }
 }

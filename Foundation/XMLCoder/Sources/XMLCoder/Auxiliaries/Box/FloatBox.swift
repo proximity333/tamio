@@ -11,7 +11,7 @@ struct FloatBox: Equatable, ValueBox {
 
     let unboxed: Unboxed
 
-    init<Float: BinaryFloatingPoint>(_ unboxed: Float) {
+    init(_ unboxed: some BinaryFloatingPoint) {
         self.unboxed = Unboxed(unboxed)
     }
 

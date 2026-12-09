@@ -6,8 +6,12 @@ struct ConfigKeybindingCatalog: Decodable, Sendable {
     static let shared = try! JSONDecoder().decode(Self.self, from: Data(contentsOf:
         Bundle.module.url(forResource: "keybindings", withExtension: "json")!))
 }
+
 struct ConfigAction: Decodable, Identifiable, Sendable {
-    var id: String { name }
+    var id: String {
+        name
+    }
+
     let name: String
     let description: String?
     let type: String
@@ -15,15 +19,24 @@ struct ConfigAction: Decodable, Identifiable, Sendable {
     let allowEmpty: Bool?
     let min: Double?
 }
+
 struct ConfigKeybinding: Equatable {
     var prefixes: [String] = []
     var steps: [String] = ["super+k"]
     var action = "ignore"
-    var argument: String? = nil
+    var argument: String?
     var errors: [String] = []
-    var trigger: String { prefixes.map { $0 + ":" }.joined() + steps.joined(separator: ">") }
-    var rendered: String { trigger + "=" + action + (argument.map { ":" + $0 } ?? "") }
-    var canonical: String { steps.map(Self.canonicalStep).joined(separator: ">") }
+    var trigger: String {
+        prefixes.map { $0 + ":" }.joined() + steps.joined(separator: ">")
+    }
+
+    var rendered: String {
+        trigger + "=" + action + (argument.map { ":" + $0 } ?? "")
+    }
+
+    var canonical: String {
+        steps.map(Self.canonicalStep).joined(separator: ">")
+    }
 
     init() {}
     init(_ text: String) {
@@ -36,31 +49,52 @@ struct ConfigKeybinding: Equatable {
         let tail = text[text.index(after: eq)...].trimmingCharacters(in: .whitespaces)
         if let colon = tail.firstIndex(of: ":") {
             action = String(tail[..<colon]); argument = String(tail[tail.index(after: colon)...])
-        } else { action = tail }
-        if steps.count > 1 && prefixes.contains(where: { $0 == "all" || $0 == "global" }) { errors.append("Global/all bindings cannot be sequences") }
+        } else {
+            action = tail
+        }
+        if steps.count > 1, prefixes.contains(where: { $0 == "all" || $0 == "global" }) {
+            errors.append("Global/all bindings cannot be sequences")
+        }
         for step in steps {
             let (mods, key) = Self.splitStep(step)
-            if mods.count > 4 || mods.contains(where: { !["super", "ctrl", "shift", "alt"].contains($0) }) { errors.append("Invalid modifiers in \(step)") }
-            if key.isEmpty || !(key.unicodeScalars.count == 1 || key.hasPrefix("physical:") || ConfigKeybindingCatalog.shared.keys.contains(key)) { errors.append("Invalid key: \(key)") }
+            if mods.count > 4 || mods.contains(where: { !["super", "ctrl", "shift", "alt"].contains($0) }) {
+                errors.append("Invalid modifiers in \(step)")
+            }
+            if key.isEmpty || !(key.unicodeScalars.count == 1 || key.hasPrefix("physical:") || ConfigKeybindingCatalog.shared.keys.contains(key)) {
+                errors.append("Invalid key: \(key)")
+            }
         }
         guard let definition = ConfigKeybindingCatalog.shared.actions.first(where: { $0.name == action }) else {
             errors.append("Unknown action: \(action)"); return
         }
         let arg = argument ?? ""
         switch definition.type {
-        case "none": if !arg.isEmpty { errors.append("This action takes no argument") }
-        case "free", "text": if argument == nil && definition.allowEmpty != true { errors.append("An argument is required") }
-        case "enum": if !(argument == nil && definition.allowEmpty == true) && !(definition.options ?? []).contains(arg) { errors.append("Choose a valid action argument") }
+        case "none": if !arg.isEmpty {
+                errors.append("This action takes no argument")
+            }
+        case "free", "text": if argument == nil, definition.allowEmpty != true {
+                errors.append("An argument is required")
+            }
+        case "enum": if !(argument == nil && definition.allowEmpty == true), !(definition.options ?? []).contains(arg) {
+                errors.append("Choose a valid action argument")
+            }
         case "number", "integer", "unsignedInteger":
             guard let n = Double(arg), n.isFinite else { errors.append("A numeric argument is required"); return }
-            if definition.type != "number" && n.rounded() != n { errors.append("An integer is required") }
-            if definition.type == "unsignedInteger" && n < (definition.min ?? 0) { errors.append("Argument is below its minimum") }
+            if definition.type != "number", n.rounded() != n {
+                errors.append("An integer is required")
+            }
+            if definition.type == "unsignedInteger", n < (definition.min ?? 0) {
+                errors.append("Argument is below its minimum")
+            }
         case "resize":
             let parts = arg.components(separatedBy: ",")
-            if parts.count != 2 || !["up", "down", "left", "right"].contains(parts[0]) || Int(parts.last ?? "").map({ $0 >= 0 }) != true { errors.append("Use direction,offset (for example right,10)") }
+            if parts.count != 2 || !["up", "down", "left", "right"].contains(parts[0]) || Int(parts.last ?? "").map({ $0 >= 0 }) != true {
+                errors.append("Use direction,offset (for example right,10)")
+            }
         default: break
         }
     }
+
     /// "KeyK"/"F1" style keys arrive camel-cased from some configs; the
     /// catalog spells them snake_cased. Compiled once, used per step.
     private static let lowerDigitToUpperRegex = try! NSRegularExpression(pattern: "([a-z0-9])([A-Z])")
@@ -69,9 +103,14 @@ struct ConfigKeybinding: Equatable {
     static func splitStep(_ step: String) -> ([String], String) {
         var mods: [String] = []
         var key = step
-        if step == "+" { return ([], "+") }
-        if step.hasSuffix("++") { key = "+"; mods = String(step.dropLast(2)).components(separatedBy: "+") }
-        else if let plus = step.lastIndex(of: "+") { mods = String(step[..<plus]).components(separatedBy: "+"); key = String(step[step.index(after: plus)...]) }
+        if step == "+" {
+            return ([], "+")
+        }
+        if step.hasSuffix("++") {
+            key = "+"; mods = String(step.dropLast(2)).components(separatedBy: "+")
+        } else if let plus = step.lastIndex(of: "+") {
+            mods = String(step[..<plus]).components(separatedBy: "+"); key = String(step[step.index(after: plus)...])
+        }
         let aliases = ["cmd": "super", "command": "super", "control": "ctrl", "opt": "alt", "option": "alt"]
         mods = mods.filter { !$0.isEmpty }.map { aliases[$0.lowercased()] ?? $0.lowercased() }
         let lowered = key.lowercased()
@@ -85,6 +124,7 @@ struct ConfigKeybinding: Equatable {
         }
         return (mods, key.lowercased())
     }
+
     static func canonicalStep(_ text: String) -> String {
         let (mods, key) = splitStep(text)
         return (mods.sorted() + [key]).joined(separator: "+")

@@ -55,7 +55,7 @@ public struct LabeledMetric: View {
     }
 
     @_disfavoredOverload
-    public init<S: StringProtocol>(_ label: S, value: String, unit: String = "", swatch: Color? = nil) {
+    public init(_ label: some StringProtocol, value: String, unit: String = "", swatch: Color? = nil) {
         self.label = CapsLabel(label)
         self.value = value
         self.unit = unit
@@ -84,7 +84,10 @@ public struct SubMetricRow: View {
 
     public struct Item: Identifiable {
         /// Stable across rebuilds; one row must not repeat a label.
-        public var id: String { label }
+        public var id: String {
+            label
+        }
+
         let label: String
         let value: String
         let unit: String
@@ -120,7 +123,10 @@ public struct SubMetricRow: View {
 public struct FactsRow: View {
     public struct Fact: Identifiable {
         /// Stable across rebuilds; one row must not repeat a label.
-        public var id: String { label }
+        public var id: String {
+            label
+        }
+
         let label: String
         let value: String
         let monospaced: Bool
@@ -225,8 +231,12 @@ public enum RXFormat {
 
     /// "2 min ago", "Yesterday" style relative dates; "Never" before 1971.
     public static func relative(_ date: Date) -> String {
-        if date.timeIntervalSince1970 < 86400 * 365 { return String(localized: "Never") }
-        if abs(date.timeIntervalSinceNow) < 60 { return String(localized: "Now") }
+        if date.timeIntervalSince1970 < 86400 * 365 {
+            return String(localized: "Never")
+        }
+        if abs(date.timeIntervalSinceNow) < 60 {
+            return String(localized: "Now")
+        }
         return relativeFormatter.localizedString(for: date, relativeTo: Date())
     }
 }

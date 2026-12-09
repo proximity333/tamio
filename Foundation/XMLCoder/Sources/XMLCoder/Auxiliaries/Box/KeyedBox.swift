@@ -18,7 +18,7 @@ struct KeyedBox {
     var attributes = Attributes()
 
     var unboxed: (elements: Elements, attributes: Attributes) {
-        return (
+        (
             elements: elements,
             attributes: attributes
         )
@@ -30,10 +30,7 @@ struct KeyedBox {
 }
 
 extension KeyedBox {
-    init<E, A>(elements: E, attributes: A)
-        where E: Sequence, E.Element == (Key, Element),
-        A: Sequence, A.Element == (Key, Attribute)
-    {
+    init(elements: some Sequence<(Key, Element)>, attributes: some Sequence<(Key, Attribute)>) {
         let elements = Elements(elements)
         let attributes = Attributes(attributes)
         self.init(elements: elements, attributes: attributes)

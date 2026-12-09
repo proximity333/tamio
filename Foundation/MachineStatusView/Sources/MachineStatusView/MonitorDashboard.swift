@@ -4,8 +4,8 @@
 //
 
 import MachineStatus
-import TamioModule
 import SwiftUI
+import TamioModule
 
 /// The monitor's card grid. Two columns when there is room (Load, Processor,
 /// Memory and Containers on the left; Receive and Transmit, Disks, Network

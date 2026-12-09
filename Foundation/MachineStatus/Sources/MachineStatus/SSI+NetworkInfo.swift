@@ -14,7 +14,9 @@ public extension ServerStatus {
 
         public struct NetworkInfoElement: Codable, Equatable, Hashable, Identifiable {
             /// Stable across refreshes: the parser keeps one row per device.
-            public var id: String { device }
+            public var id: String {
+                device
+            }
 
             public let device: String
             public let rxBytesPerSec: Int

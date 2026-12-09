@@ -156,7 +156,9 @@ public extension Image {
         /// sizes it as it does an SF Symbol.
         @MainActor static func appKitImage(_ systemName: String) -> NSImage? {
             guard let name = lucide[systemName], inMainBundle else { return nil }
-            if let image = images[name] { return image }
+            if let image = images[name] {
+                return image
+            }
             let image = NSImage(symbolName: "lucide.\(name)", bundle: .main, variableValue: 1)?
                 .withSymbolConfiguration(NSImage.SymbolConfiguration(scale: .medium))
             images[name] = image
@@ -175,7 +177,7 @@ public extension Label where Title == Text, Icon == Image {
     }
 
     @MainActor @_disfavoredOverload
-    init<S: StringProtocol>(_ title: S, rx systemName: String) {
+    init(_ title: some StringProtocol, rx systemName: String) {
         self.init { Text(verbatim: String(title)) } icon: { Image.labelIcon(systemName) }
     }
 }
@@ -183,7 +185,9 @@ public extension Label where Title == Text, Icon == Image {
 extension Image {
     @MainActor static func labelIcon(_ systemName: String) -> Image {
         #if os(macOS)
-            if let image = RXIcon.appKitImage(systemName) { return Image(nsImage: image) }
+            if let image = RXIcon.appKitImage(systemName) {
+                return Image(nsImage: image)
+            }
         #endif
         return Image(rx: systemName)
     }

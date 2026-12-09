@@ -28,11 +28,15 @@ final class SyncPreferencesTests: XCTestCase {
             input.minimumRounds = 1000
             guard case let .done(done) = SyncSession.run(input) else { return XCTFail("sync failed") }
             for change in done.preferences {
-                if case let .put(item) = change { values[item.key] = item.value }
+                if case let .put(item) = change {
+                    values[item.key] = item.value
+                }
             }
             state = done.state
             key = done.key
-            if let upload = done.upload { cloud = upload }
+            if let upload = done.upload {
+                cloud = upload
+            }
         }
     }
 

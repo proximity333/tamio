@@ -3,8 +3,8 @@
 //  TamioModuleTests
 //
 
-@testable import TamioModule
 import CommonCrypto
+@testable import TamioModule
 import XCTest
 
 final class AESTests: XCTestCase {
@@ -80,8 +80,12 @@ final class AESTests: XCTestCase {
     /// padding, the key doubling as IV.
     private func legacyEncrypt(_ data: Data, key encryptionKey: String) -> Data? {
         var keyString = encryptionKey
-        while keyString.count < 32 { keyString += keyString }
-        while keyString.count > 32 { keyString.removeLast() }
+        while keyString.count < 32 {
+            keyString += keyString
+        }
+        while keyString.count > 32 {
+            keyString.removeLast()
+        }
         let keyData = Data(keyString.utf8)
         let ivData = Data(keyString.prefix(kCCBlockSizeAES128).utf8)
 

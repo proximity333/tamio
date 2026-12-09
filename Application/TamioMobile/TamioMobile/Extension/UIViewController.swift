@@ -133,7 +133,9 @@ enum PresentationQueue {
     private static func flush() {
         assert(Thread.isMainThread)
         requests = requests.filter { request in
-            if attempt(request) { return false }
+            if attempt(request) {
+                return false
+            }
             if Date() >= request.deadline {
                 NSLog("PresentationQueue: no window accepted %@ in time; the present is dropped", request.controller)
                 request.completion?(false)

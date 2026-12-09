@@ -1,5 +1,5 @@
-import TamioDesign
 import SwiftUI
+import TamioDesign
 #if os(macOS)
     import AppKit
 #endif
@@ -31,24 +31,36 @@ enum KeybindingNames {
 
     static func key(_ raw: String, bundle: Bundle = .module) -> String {
         var name = raw
-        if name.hasPrefix("physical:") { name.removeFirst("physical:".count) }
+        if name.hasPrefix("physical:") {
+            name.removeFirst("physical:".count)
+        }
         if let symbol = symbols[name] {
             if ["space", "page_up", "page_down", "home", "end", "insert"].contains(name) {
                 return ConfigLayout.tr("keybinding.key.\(name)", default: symbol, bundle: bundle)
             }
             return symbol
         }
-        if let digit = numberWords.firstIndex(of: name) { return "\(digit)" }
-        if name.hasPrefix("key_"), name.count == 5 { return name.dropFirst(4).uppercased() }
-        if name.hasPrefix("digit_") { return String(name.dropFirst(6)) }
-        if name.hasPrefix("f"), Int(name.dropFirst()) != nil { return name.uppercased() }
+        if let digit = numberWords.firstIndex(of: name) {
+            return "\(digit)"
+        }
+        if name.hasPrefix("key_"), name.count == 5 {
+            return name.dropFirst(4).uppercased()
+        }
+        if name.hasPrefix("digit_") {
+            return String(name.dropFirst(6))
+        }
+        if name.hasPrefix("f"), Int(name.dropFirst()) != nil {
+            return name.uppercased()
+        }
         if name.hasPrefix("numpad_") {
             let subkey = key(String(name.dropFirst(7)), bundle: bundle)
             let format = ConfigLayout.tr("keybinding.key.keypad_format", default: "Keypad %@", bundle: bundle)
             return String(format: format, subkey)
         }
-        if name.unicodeScalars.count == 1 { return name.uppercased() }
-        let english = name.split(separator: "_").map { $0.capitalized }.joined(separator: " ")
+        if name.unicodeScalars.count == 1 {
+            return name.uppercased()
+        }
+        let english = name.split(separator: "_").map(\.capitalized).joined(separator: " ")
         return ConfigLayout.tr("keybinding.key.\(name)", default: english, bundle: bundle)
     }
 
@@ -96,7 +108,7 @@ enum KeybindingNames {
     ]
 
     static func action(_ name: String, bundle: Bundle = .module) -> String {
-        let english = titles[name] ?? name.split(separator: "_").map { $0.capitalized }.joined(separator: " ")
+        let english = titles[name] ?? name.split(separator: "_").map(\.capitalized).joined(separator: " ")
         return ConfigLayout.tr("keybinding.action.\(name)", default: english, bundle: bundle)
     }
 
@@ -211,7 +223,9 @@ struct ConfigKeybindingList: View {
         scope = model.scope("keybind")
     }
 
-    private var entries: [String] { model.document.values("keybind") }
+    private var entries: [String] {
+        model.document.values("keybind")
+    }
 
     /// The shortcuts read once: those to list, how many are not Tamio's to
     /// offer, and the key sequences more than one of them uses.
@@ -244,7 +258,9 @@ struct ConfigKeybindingList: View {
         private var value: Listing?
 
         func listing(entries: [String], filter: String) -> Listing {
-            if let value, self.entries == entries, self.filter == filter { return value }
+            if let value, self.entries == entries, self.filter == filter {
+                return value
+            }
             let built = Listing(entries: entries, filter: filter)
             self.entries = entries
             self.filter = filter
@@ -303,7 +319,11 @@ struct ConfigKeybindingList: View {
             ConfigKeybindingBuilder(raw: $draft) {
                 model.edit { document in
                     var values = document.values("keybind")
-                    if let editIndex, values.indices.contains(editIndex) { values[editIndex] = draft } else { values.append(draft) }
+                    if let editIndex, values.indices.contains(editIndex) {
+                        values[editIndex] = draft
+                    } else {
+                        values.append(draft)
+                    }
                     document.set("keybind", values)
                 }
                 editing = false
@@ -331,7 +351,9 @@ struct ConfigKeybindingList: View {
         HStack(spacing: RX.Space.s3) {
             HStack(spacing: 4) {
                 ForEach(Array(binding.steps.enumerated()), id: \.offset) { offset, step in
-                    if offset > 0 { Text(ConfigLayout.tr("keybinding.then", default: "then")).font(.rxHelp).foregroundStyle(.rxInkSecondary) }
+                    if offset > 0 {
+                        Text(ConfigLayout.tr("keybinding.then", default: "then")).font(.rxHelp).foregroundStyle(.rxInkSecondary)
+                    }
                     KeyCaps(text: KeybindingNames.step(step))
                 }
             }
@@ -373,8 +395,13 @@ struct ConfigKeybindingBuilder: View {
     @State private var recordingStep: Int?
     @State private var showsSyntax = false
 
-    private var parsed: ConfigKeybinding { ConfigKeybinding(raw) }
-    private var definition: ConfigAction? { ConfigKeybindingCatalog.shared.actions.first { $0.name == parsed.action } }
+    private var parsed: ConfigKeybinding {
+        ConfigKeybinding(raw)
+    }
+
+    private var definition: ConfigAction? {
+        ConfigKeybindingCatalog.shared.actions.first { $0.name == parsed.action }
+    }
 
     private func edit(_ mutation: (inout ConfigKeybinding) -> Void) {
         var next = parsed
@@ -453,7 +480,9 @@ struct ConfigKeybindingBuilder: View {
         Binding(get: { parsed.prefixes.contains(name) }, set: { on in
             edit {
                 $0.prefixes.removeAll { $0 == name || $0 == "global" || $0 == "all" }
-                if on { $0.prefixes.append(name) }
+                if on {
+                    $0.prefixes.append(name)
+                }
             }
         })
     }
@@ -472,7 +501,11 @@ struct ConfigKeybindingBuilder: View {
                     .background(KeyRecorder(
                         active: recordingStep == index,
                         record: { recorded in
-                            edit { if $0.steps.indices.contains(index) { $0.steps[index] = recorded } }
+                            edit {
+                                if $0.steps.indices.contains(index) {
+                                    $0.steps[index] = recorded
+                                }
+                            }
                             recordingStep = nil
                         },
                         cancel: { recordingStep = nil }
@@ -490,7 +523,11 @@ struct ConfigKeybindingBuilder: View {
                     RXChip("\(modifier.symbol) \(KeybindingNames.modifierName(modifier.id))", isOn: mods.contains(modifier.id)) {
                         edit {
                             var (current, key) = ConfigKeybinding.splitStep($0.steps[index])
-                            if current.contains(modifier.id) { current.removeAll { $0 == modifier.id } } else { current.append(modifier.id) }
+                            if current.contains(modifier.id) {
+                                current.removeAll { $0 == modifier.id }
+                            } else {
+                                current.append(modifier.id)
+                            }
                             $0.steps[index] = (current.sorted() + [key]).joined(separator: "+")
                         }
                     }
@@ -522,7 +559,9 @@ struct ConfigKeybindingBuilder: View {
             case "enum":
                 RXField(ConfigLayout.tr("keybinding.field.option", default: "Option")) {
                     Picker(ConfigLayout.tr("keybinding.field.option", default: "Option"), selection: argument) {
-                        if definition.allowEmpty == true { Text(ConfigLayout.tr("option.default", default: "Default")).tag("") }
+                        if definition.allowEmpty == true {
+                            Text(ConfigLayout.tr("option.default", default: "Default")).tag("")
+                        }
                         ForEach(definition.options ?? [], id: \.self) { Text(KeybindingNames.option($0)).tag($0) }
                     }
                     .labelsHidden()
@@ -546,7 +585,8 @@ struct ConfigKeybindingBuilder: View {
                 }
             default:
                 RXField(definition.type == "text" ? ConfigLayout.tr("keybinding.field.text_to_type", default: "Text to type") : ConfigLayout.tr("keybinding.field.sequence", default: "Sequence"),
-                        help: definition.type == "text" ? "\(ConfigLayout.tr("keybinding.help.escapes_allowed", default: "Escapes such as \\n and \\x1b are allowed."))" : nil) {
+                        help: definition.type == "text" ? "\(ConfigLayout.tr("keybinding.help.escapes_allowed", default: "Escapes such as \\n and \\x1b are allowed."))" : nil)
+                {
                     TextField(definition.type == "text" ? ConfigLayout.tr("keybinding.placeholder.text", default: "Text") : ConfigLayout.tr("keybinding.placeholder.sequence", default: "Sequence"), text: argument)
                         .textFieldStyle(.rxMono)
                 }
@@ -573,11 +613,20 @@ struct ConfigKeybindingBuilder: View {
         final class Coordinator {
             var monitor: Any?
             var record: ((String) -> Void)?
-            deinit { if let monitor { NSEvent.removeMonitor(monitor) } }
+            deinit {
+                if let monitor {
+                    NSEvent.removeMonitor(monitor)
+                }
+            }
         }
 
-        func makeCoordinator() -> Coordinator { Coordinator() }
-        func makeNSView(context _: Context) -> NSView { NSView() }
+        func makeCoordinator() -> Coordinator {
+            Coordinator()
+        }
+
+        func makeNSView(context _: Context) -> NSView {
+            NSView()
+        }
 
         func updateNSView(_: NSView, context: Context) {
             let coordinator = context.coordinator
@@ -586,7 +635,9 @@ struct ConfigKeybindingBuilder: View {
                 coordinator.monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak coordinator] event in
                     guard let coordinator, let step = Self.step(for: event) else { return event }
                     coordinator.record?(step)
-                    if let monitor = coordinator.monitor { NSEvent.removeMonitor(monitor) }
+                    if let monitor = coordinator.monitor {
+                        NSEvent.removeMonitor(monitor)
+                    }
                     coordinator.monitor = nil
                     return nil
                 }
@@ -607,10 +658,18 @@ struct ConfigKeybindingBuilder: View {
         private static func step(for event: NSEvent) -> String? {
             let flags = event.modifierFlags
             var mods: [String] = []
-            if flags.contains(.control) { mods.append("ctrl") }
-            if flags.contains(.option) { mods.append("alt") }
-            if flags.contains(.shift) { mods.append("shift") }
-            if flags.contains(.command) { mods.append("super") }
+            if flags.contains(.control) {
+                mods.append("ctrl")
+            }
+            if flags.contains(.option) {
+                mods.append("alt")
+            }
+            if flags.contains(.shift) {
+                mods.append("shift")
+            }
+            if flags.contains(.command) {
+                mods.append("super")
+            }
             let key: String
             if let special = specialKeys[event.keyCode] {
                 key = special
@@ -636,9 +695,11 @@ struct ConfigKeybindingBuilder: View {
             var cancelled: (() -> Void)?
             /// Mirrors `active` so a queued focus grab dies once recording ended.
             var armed = false
-            override var canBecomeFirstResponder: Bool { true }
+            override var canBecomeFirstResponder: Bool {
+                true
+            }
 
-            override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+            override func pressesBegan(_ presses: Set<UIPress>, with _: UIPressesEvent?) {
                 for press in presses {
                     if let key = press.key, let step = KeyRecorder.step(for: key) {
                         record?(step)
@@ -652,19 +713,27 @@ struct ConfigKeybindingBuilder: View {
                 let resigned = super.resignFirstResponder()
                 // A tap into another field ends the recording like Cancel
                 // instead of the next body pass grabbing the focus back.
-                if resigned { DispatchQueue.main.async { self.cancelled?() } }
+                if resigned {
+                    DispatchQueue.main.async { self.cancelled?() }
+                }
                 return resigned
             }
         }
 
-        func makeUIView(context _: Context) -> Catcher { Catcher() }
+        func makeUIView(context _: Context) -> Catcher {
+            Catcher()
+        }
 
         func updateUIView(_ view: Catcher, context _: Context) {
             view.record = record
             view.cancelled = cancel
             view.armed = active
             if active, !view.isFirstResponder {
-                DispatchQueue.main.async { if view.armed { view.becomeFirstResponder() } }
+                DispatchQueue.main.async {
+                    if view.armed {
+                        view.becomeFirstResponder()
+                    }
+                }
             } else if !active, view.isFirstResponder {
                 _ = view.resignFirstResponder()
             }
@@ -693,10 +762,18 @@ struct ConfigKeybindingBuilder: View {
         fileprivate static func step(for key: UIKey) -> String? {
             let flags = key.modifierFlags
             var mods: [String] = []
-            if flags.contains(.control) { mods.append("ctrl") }
-            if flags.contains(.alternate) { mods.append("alt") }
-            if flags.contains(.shift) { mods.append("shift") }
-            if flags.contains(.command) { mods.append("super") }
+            if flags.contains(.control) {
+                mods.append("ctrl")
+            }
+            if flags.contains(.alternate) {
+                mods.append("alt")
+            }
+            if flags.contains(.shift) {
+                mods.append("shift")
+            }
+            if flags.contains(.command) {
+                mods.append("super")
+            }
             let name: String
             if let special = specialKeys[key.keyCode] {
                 name = special

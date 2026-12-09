@@ -23,7 +23,9 @@ public struct ServerInspector: View {
     @ObservedObject private var live = LiveStatusCenter.shared
     @State private var tab: Tab = .overview
 
-    public static var width: CGFloat { 440 }
+    public static var width: CGFloat {
+        440
+    }
 
     public init(machine: RDMachine.ID, close: @escaping () -> Void) {
         self.machine = machine
@@ -35,7 +37,9 @@ public struct ServerInspector: View {
         VStack(alignment: .leading, spacing: 0) {
             // The server's name on a row of its own, whole; the tabs under it.
             HStack(alignment: .firstTextBaseline, spacing: RX.Space.s2) {
-                if let flag = read.countryFlag { Text(flag).fixedSize() }
+                if let flag = read.countryFlag {
+                    Text(flag).fixedSize()
+                }
                 RedactableText(read.name.uppercased(), redacted: store.machineRedacted == .all)
                     .font(.system(size: 13, weight: .bold))
                     .fixedSize(horizontal: false, vertical: true)
@@ -54,10 +58,10 @@ public struct ServerInspector: View {
                 .init(.containers, "Containers"),
                 .init(.activity, "Activity"),
             ], caps: false)
-            .fixedSize()
-            .padding(.horizontal, RX.Space.s4)
-            .padding(.top, RX.Space.s2)
-            .padding(.bottom, RX.Space.s3)
+                .fixedSize()
+                .padding(.horizontal, RX.Space.s4)
+                .padding(.top, RX.Space.s2)
+                .padding(.bottom, RX.Space.s3)
             if tab == .activity {
                 ServerActivity(machine: machine)
             } else if let session = live.session(for: machine) {
@@ -162,7 +166,9 @@ private struct InspectorOverview: View {
     func fact(_ label: LocalizedStringKey, _ value: String, unit: String = "", dot: Color? = nil) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 4) {
-                if let dot { RoundedRectangle(cornerRadius: 1.5).fill(dot).frame(width: 3, height: 9) }
+                if let dot {
+                    RoundedRectangle(cornerRadius: 1.5).fill(dot).frame(width: 3, height: 9)
+                }
                 Text(label)
                     .textCase(.uppercase)
                     .font(.system(size: 10, weight: .medium))
@@ -317,8 +323,12 @@ private struct InspectorOverview: View {
 
     func compact(_ value: Int) -> String {
         let number = Double(value)
-        if number >= 1_000_000 { return String(format: "%.1fM", number / 1_000_000) }
-        if number >= 1000 { return String(format: "%.1fK", number / 1000) }
+        if number >= 1_000_000 {
+            return String(format: "%.1fM", number / 1_000_000)
+        }
+        if number >= 1000 {
+            return String(format: "%.1fK", number / 1000)
+        }
         return "\(value)"
     }
 
@@ -329,7 +339,9 @@ private struct InspectorOverview: View {
     /// The I/O of the disk a mount is on; only the root's when there is one disk.
     func ioDevice(for disk: ServerStatus.FileSystemInfo.FileSystemInfoElement, in status: ServerStatus) -> ServerStatus.DiskIOInfo.Device? {
         let devices = status.diskIO.devices
-        if devices.count == 1, disk.mountPoint == "/" { return devices.first }
+        if devices.count == 1, disk.mountPoint == "/" {
+            return devices.first
+        }
         return nil
     }
 
@@ -443,7 +455,9 @@ private struct FillPill: View {
 private final class ProcessModel: ObservableObject {
     private static var models: [RDMachine.ID: ProcessModel] = [:]
     static func of(_ machine: RDMachine.ID) -> ProcessModel {
-        if let model = models[machine] { return model }
+        if let model = models[machine] {
+            return model
+        }
         let model = ProcessModel()
         models[machine] = model
         return model
@@ -454,7 +468,9 @@ private final class ProcessModel: ObservableObject {
         let cpu: Double
         let rssKB: Double
         let command: String
-        var id: Int { pid }
+        var id: Int {
+            pid
+        }
     }
 
     @Published private(set) var rows: [Row] = []
@@ -475,7 +491,9 @@ private final class ProcessModel: ObservableObject {
             guard fields.count == 4, let pid = Int(fields[0]) else { return nil }
             return Row(pid: pid, cpu: Double(fields[1]) ?? 0, rssKB: Double(fields[2]) ?? 0, command: String(fields[3]))
         }
-        if parsed != rows { rows = parsed }
+        if parsed != rows {
+            rows = parsed
+        }
         loaded = true
     }
 }
@@ -495,14 +513,19 @@ private struct ProcessList: View {
 
     @State private var sort: Sort = .cpu
 
-    private var rows: [Row] { model.rows }
-    private var loaded: Bool { model.loaded }
+    private var rows: [Row] {
+        model.rows
+    }
+
+    private var loaded: Bool {
+        model.loaded
+    }
 
     var sorted: [Row] {
         switch sort {
-        case .cpu: return rows.sorted { $0.cpu > $1.cpu }
-        case .memory: return rows.sorted { $0.rssKB > $1.rssKB }
-        case .name: return rows.sorted { $0.command.localizedStandardCompare($1.command) == .orderedAscending }
+        case .cpu: rows.sorted { $0.cpu > $1.cpu }
+        case .memory: rows.sorted { $0.rssKB > $1.rssKB }
+        case .name: rows.sorted { $0.command.localizedStandardCompare($1.command) == .orderedAscending }
         }
     }
 
@@ -619,7 +642,7 @@ public struct AgentActivityRow: View {
                     .fixedSize()
             }
             Text(verbatim: [entry.client, entry.device, showsHosts ? entry.hostNames.joined(separator: ", ") : nil, entry.outcome]
-                .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                .compactMap(\.self).filter { !$0.isEmpty }.joined(separator: " · "))
                 .font(.rxHelp)
                 .foregroundStyle(entry.outcome.hasPrefix("declined") ? Color.rxWarning : Color.rxInkSecondary)
                 .fixedSize(horizontal: false, vertical: true)

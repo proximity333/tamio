@@ -1,6 +1,6 @@
-import TamioDesign
 import Runestone
 import SwiftUI
+import TamioDesign
 import UIKit
 
 /// Editor colours drawn from the app's tokens, so the editor reads as part of
@@ -51,7 +51,9 @@ final class EditorTheme: Runestone.Theme {
 
     func textColor(for highlightName: String) -> UIColor? {
         // Captures are dotted, most specific last (e.g. "string.special").
-        if highlightName.hasPrefix("variable.builtin") { return constant }
+        if highlightName.hasPrefix("variable.builtin") {
+            return constant
+        }
         switch highlightName.split(separator: ".").first.map(String.init) ?? highlightName {
         case "keyword", "include", "conditional", "repeat", "exception", "storageclass": return keyword
         case "string", "character", "escape": return string

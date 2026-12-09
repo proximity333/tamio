@@ -45,7 +45,9 @@ enum SyncKeychain {
     static func save(_ passphrase: String) -> Bool {
         let data = Data(passphrase.utf8)
         let update = SecItemUpdate(query as CFDictionary, [kSecValueData as String: data] as CFDictionary)
-        if update == errSecSuccess { return true }
+        if update == errSecSuccess {
+            return true
+        }
         guard update == errSecItemNotFound else { return false }
         var item = query
         item[kSecValueData as String] = data

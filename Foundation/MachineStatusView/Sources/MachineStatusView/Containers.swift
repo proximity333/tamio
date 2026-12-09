@@ -18,32 +18,37 @@ import TamioModule
 /// A server's containers, as last read: kept while no surface shows them.
 /// `docker ps` comes back at once and is shown; `docker stats`, which takes
 /// a few seconds, fills in the figures after.
+///
+/// Public for the AppKit monitor, which drives the reading and hides the
+/// hosted card until a reading says the server runs Docker.
 @MainActor
-final class ContainerModel: ObservableObject {
+public final class ContainerModel: ObservableObject {
     private static var models: [RDMachine.ID: ContainerModel] = [:]
-    static func of(_ machine: RDMachine.ID) -> ContainerModel {
-        if let model = models[machine] { return model }
+    public static func of(_ machine: RDMachine.ID) -> ContainerModel {
+        if let model = models[machine] {
+            return model
+        }
         let model = ContainerModel(machine: machine)
         models[machine] = model
         return model
     }
 
-    typealias Container = ContainerRow.Container
+    public typealias Container = ContainerRow.Container
 
     let machine: RDMachine.ID
-    @Published private(set) var containers: [Container] = []
-    @Published private(set) var problem: String?
-    @Published private(set) var loaded = false
+    @Published public private(set) var containers: [Container] = []
+    @Published public private(set) var problem: String?
+    @Published public private(set) var loaded = false
     /// Docker isn't installed at all. The monitor hides its card then: a
     /// server that runs no containers is not one to keep an empty box for.
-    @Published private(set) var dockerAbsent = false
+    @Published public private(set) var dockerAbsent = false
     private var reading = false
 
     init(machine: RDMachine.ID) {
         self.machine = machine
     }
 
-    func refresh(_ session: MonitorSession) async {
+    public func refresh(_ session: MonitorSession) async {
         guard !reading else { return }
         reading = true
         defer { reading = false }
@@ -99,12 +104,18 @@ final class ContainerModel: ObservableObject {
     private func publish(_ list: [Container]) {
         problem = list.isEmpty ? String(localized: "No containers on this server.") : nil
         let sorted = list.sorted { lhs, rhs in
-            if lhs.running != rhs.running { return lhs.running }
+            if lhs.running != rhs.running {
+                return lhs.running
+            }
             let left = Double(lhs.cpu.dropLast()) ?? 0, right = Double(rhs.cpu.dropLast()) ?? 0
-            if left != right { return left > right }
+            if left != right {
+                return left > right
+            }
             return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
         }
-        if sorted != containers { containers = sorted }
+        if sorted != containers {
+            containers = sorted
+        }
         loaded = true
     }
 
@@ -113,33 +124,43 @@ final class ContainerModel: ObservableObject {
     /// How many are up and how many are not: the states Docker answers with
     /// `created`, `exited`, `paused`, `dead` and `restarting` all count as
     /// stopped, so the two add up to the list's length.
-    var running: Int { containers.filter(\.running).count }
-    var stopped: Int { containers.count - running }
+    var running: Int {
+        containers.filter(\.running).count
+    }
+
+    var stopped: Int {
+        containers.count - running
+    }
 }
 
 // MARK: - The rows
 
 /// One container: its name and state with a menu of what to do with it, and a
 /// ring for its CPU beside its memory, block and network figures.
-struct ContainerRow: View {
-    struct Container: Identifiable, Equatable {
-        let id: String
-        let name: String
-        let state: String
-        let status: String
-        var cpu = ""
-        var memory = ""
-        var blockIO = ""
-        var netIO = ""
-        var running: Bool { state == "running" }
-        var unhealthy: Bool { status.contains("unhealthy") }
+public struct ContainerRow: View {
+    public struct Container: Identifiable, Equatable {
+        public let id: String
+        public let name: String
+        public let state: String
+        public let status: String
+        public var cpu = ""
+        public var memory = ""
+        public var blockIO = ""
+        public var netIO = ""
+        public var running: Bool {
+            state == "running"
+        }
+
+        public var unhealthy: Bool {
+            status.contains("unhealthy")
+        }
     }
 
     @ObservedObject var session: MonitorSession
     let container: Container
     @Environment(\.serverActions) private var actions
 
-    var body: some View {
+    public var body: some View {
         VStack(alignment: .leading, spacing: RX.Space.s2) {
             HStack {
                 Text(container.name).font(.rxBodyStrong).lineLimit(1)
@@ -294,40 +315,38 @@ public struct ContainersCard: View {
     }
 
     public var body: some View {
-        Group {
-            if model.loaded, !model.dockerAbsent {
-                VStack(alignment: .leading, spacing: 0) {
-                    if let problem = model.problem {
-                        CardHead("Containers")
-                        HelpText(problem)
+        if model.loaded, !model.dockerAbsent {
+            VStack(alignment: .leading, spacing: 0) {
+                if let problem = model.problem {
+                    CardHead("Containers")
+                    HelpText(problem)
+                        .padding(.top, RX.Space.s2)
+                } else {
+                    // A container host runs a dozen of these and every
+                    // row is two lines tall, so the list opens the way the
+                    // network card's virtual group does: the counts stay
+                    // in view, the rows wait for a click.
+                    DisclosureGroup(isExpanded: $showsContainers) {
+                        ContainerRows(session: session, containers: model.containers)
                             .padding(.top, RX.Space.s2)
-                    } else {
-                        // A container host runs a dozen of these and every
-                        // row is two lines tall, so the list opens the way the
-                        // network card's virtual group does: the counts stay
-                        // in view, the rows wait for a click.
-                        DisclosureGroup(isExpanded: $showsContainers) {
-                            ContainerRows(session: session, containers: model.containers)
-                                .padding(.top, RX.Space.s2)
-                        } label: {
-                            VStack(alignment: .leading, spacing: RX.Space.s3) {
-                                HStack(spacing: RX.Space.s2) {
-                                    CapsLabel("Containers")
-                                    Spacer(minLength: RX.Space.s2)
-                                    Text(verbatim: "\(model.containers.count)")
-                                        .font(.system(size: 11).monospacedDigit())
-                                        .foregroundStyle(.rxInkSecondary)
-                                }
-                                SubMetricRow([
-                                    .init("Running", value: "\(model.running)", swatch: .rxSuccess),
-                                    .init("Stopped", value: "\(model.stopped)", swatch: .rxInkTertiary),
-                                ])
+                    } label: {
+                        VStack(alignment: .leading, spacing: RX.Space.s3) {
+                            HStack(spacing: RX.Space.s2) {
+                                CapsLabel("Containers")
+                                Spacer(minLength: RX.Space.s2)
+                                Text(verbatim: "\(model.containers.count)")
+                                    .font(.system(size: 11).monospacedDigit())
+                                    .foregroundStyle(.rxInkSecondary)
                             }
+                            SubMetricRow([
+                                .init("Running", value: "\(model.running)", swatch: .rxSuccess),
+                                .init("Stopped", value: "\(model.stopped)", swatch: .rxInkTertiary),
+                            ])
                         }
                     }
                 }
-                .rxCard()
             }
+            .rxCard()
         }
     }
 }

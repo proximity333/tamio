@@ -51,7 +51,9 @@ final class TamioMobileUITests: XCTestCase {
         XCTAssertTrue(app.buttons["General"].firstMatch.waitForExistence(timeout: 5))
         for title in expected {
             let row = app.buttons[title].firstMatch
-            if !row.exists { app.swipeUp() }
+            if !row.exists {
+                app.swipeUp()
+            }
             XCTAssertTrue(row.exists, "Settings lists \(title)")
         }
         screenshot("Settings")
@@ -72,7 +74,9 @@ final class TamioMobileUITests: XCTestCase {
     func testKeyboardShortcutsReadAsKeyCaps() {
         openSettings()
         let keyboard = app.buttons["Keyboard"].firstMatch
-        if !keyboard.exists { app.swipeUp() }
+        if !keyboard.exists {
+            app.swipeUp()
+        }
         keyboard.tap()
         XCTAssertTrue(app.staticTexts["Copy"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["⌘C"].firstMatch.exists)

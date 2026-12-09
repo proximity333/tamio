@@ -46,7 +46,9 @@ public extension ServerStatus {
             guard let inet = fields.firstIndex(of: "inet"), inet + 1 < fields.count, fields.count > 1 else { continue }
             let device = String(fields[1]).trimmingCharacters(in: CharacterSet(charactersIn: ":"))
             let address = fields[inet + 1].split(separator: "/").first.map(String.init) ?? ""
-            if result[device] == nil, !address.isEmpty { result[device] = address }
+            if result[device] == nil, !address.isEmpty {
+                result[device] = address
+            }
         }
         return result
     }

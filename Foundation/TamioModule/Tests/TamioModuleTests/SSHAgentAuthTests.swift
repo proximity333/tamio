@@ -17,7 +17,9 @@
         private var directory: URL!
         private var port = 0
         private var processes: [Process] = []
-        private var agentSocket: String { directory.appendingPathComponent("a.sock").path }
+        private var agentSocket: String {
+            directory.appendingPathComponent("a.sock").path
+        }
 
         override func setUpWithError() throws {
             for tool in ["/usr/sbin/sshd", "/usr/bin/ssh-agent", "/usr/bin/ssh-add", "/usr/bin/ssh-keygen"] {
@@ -52,10 +54,16 @@
         }
 
         override func tearDown() {
-            for process in processes where process.isRunning { process.terminate() }
+            for process in processes where process.isRunning {
+                process.terminate()
+            }
             processes.forEach { $0.waitUntilExit() }
-            if port > 0 { KnownHosts.shared.forget(host: "127.0.0.1", port: port) }
-            if let directory { try? FileManager.default.removeItem(at: directory) }
+            if port > 0 {
+                KnownHosts.shared.forget(host: "127.0.0.1", port: port)
+            }
+            if let directory {
+                try? FileManager.default.removeItem(at: directory)
+            }
         }
 
         func testAKeyTheAgentHoldsSignsIn() throws {
@@ -73,8 +81,8 @@
             shell.destroyPermanently()
         }
 
-        // sshd takes RSA keys only with SHA-2 signatures, as OpenSSH has
-        // since 8.8.
+        /// sshd takes RSA keys only with SHA-2 signatures, as OpenSSH has
+        /// since 8.8.
         func testAnRSAKeyTheAgentHoldsSignsIn() throws {
             try authorizeNewKey("rsa", type: "rsa")
             try addToAgent("rsa")
@@ -95,10 +103,10 @@
             }
         }
 
-        // The SSH library's own order of host key kinds has changed between
-        // versions (1.10 asked for ECDSA first, 1.11 for Ed25519), and the
-        // server presents the first kind asked for. A key saved under either
-        // order has to be the one presented, or it looks changed.
+        /// The SSH library's own order of host key kinds has changed between
+        /// versions (1.10 asked for ECDSA first, 1.11 for Ed25519), and the
+        /// server presents the first kind asked for. A key saved under either
+        /// order has to be the one presented, or it looks changed.
         func testTheSavedHostKeyIsPresentedWhateverTheLibraryPrefers() throws {
             try addToAgent("accepted")
             let first = signIn(with: agentIdentity())
@@ -110,7 +118,7 @@
             KnownHosts.shared.forget(host: "127.0.0.1", port: port)
             let other = learned.type == "ssh-ed25519" ? "host_ecdsa.pub" : "host.pub"
             let line = try String(contentsOfFile: path(other), encoding: .utf8).split(separator: " ")
-            let otherKey = KnownHosts.HostKey(type: String(line[0]), key: try XCTUnwrap(Data(base64Encoded: String(line[1]))))
+            let otherKey = try KnownHosts.HostKey(type: String(line[0]), key: XCTUnwrap(Data(base64Encoded: String(line[1]))))
             XCTAssertNotEqual(otherKey.type, learned.type)
             XCTAssertTrue(KnownHosts.shared.accepts(otherKey, host: "127.0.0.1", port: port))
 

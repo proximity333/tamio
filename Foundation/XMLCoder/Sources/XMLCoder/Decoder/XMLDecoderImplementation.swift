@@ -18,16 +18,16 @@ class XMLDecoderImplementation: Decoder {
     let options: XMLDecoder.Options
 
     /// The path to the current point in encoding.
-    public internal(set) var codingPath: [CodingKey]
+    internal(set) var codingPath: [CodingKey]
 
-    public var nodeDecodings: [(CodingKey) -> XMLDecoder.NodeDecoding?]
+    var nodeDecodings: [(CodingKey) -> XMLDecoder.NodeDecoding?]
 
     /// Contextual user-provided information for use during encoding.
-    public var userInfo: [CodingUserInfoKey: Any] {
+    var userInfo: [CodingUserInfoKey: Any] {
         options.userInfo
     }
 
-    // The error context length
+    /// The error context length
     open var errorContextLength: UInt = 0
 
     // MARK: - Initialization
@@ -47,7 +47,7 @@ class XMLDecoderImplementation: Decoder {
 
     // MARK: - Decoder Methods
 
-    internal func topContainer() throws -> Box {
+    func topContainer() throws -> Box {
         guard let topContainer = storage.topContainer() else {
             throw DecodingError.valueNotFound(Box.self, DecodingError.Context(
                 codingPath: codingPath,
@@ -70,7 +70,7 @@ class XMLDecoderImplementation: Decoder {
         return topContainer
     }
 
-    public func container<Key>(keyedBy keyType: Key.Type) throws -> KeyedDecodingContainer<Key> {
+    func container<Key>(keyedBy keyType: Key.Type) throws -> KeyedDecodingContainer<Key> {
         if let keyed = try topContainer() as? SharedBox<KeyedBox> {
             return KeyedDecodingContainer(XMLKeyedDecodingContainer<Key>(
                 referencing: self,
@@ -84,7 +84,7 @@ class XMLDecoderImplementation: Decoder {
         }
     }
 
-    public func unkeyedContainer() throws -> UnkeyedDecodingContainer {
+    func unkeyedContainer() throws -> UnkeyedDecodingContainer {
         let topContainer = try topContainer()
 
         guard !topContainer.isNull else {
@@ -117,7 +117,7 @@ class XMLDecoderImplementation: Decoder {
         }
     }
 
-    public func singleValueContainer() throws -> SingleValueDecodingContainer {
+    func singleValueContainer() throws -> SingleValueDecodingContainer {
         self
     }
 
@@ -193,7 +193,7 @@ class XMLDecoderImplementation: Decoder {
 
 extension XMLDecoderImplementation {
     /// Returns the given box unboxed from a container.
-    private func typedBox<T, B: Box>(_ box: Box, for valueType: T.Type) throws -> B {
+    private func typedBox<B: Box>(_ box: Box, for valueType: (some Any).Type) throws -> B {
         let error = DecodingError.valueNotFound(valueType, DecodingError.Context(
             codingPath: codingPath,
             debugDescription: "Expected \(valueType) but found null instead."
@@ -334,7 +334,6 @@ extension XMLDecoderImplementation {
             storage.push(container: box)
             defer { storage.popContainer() }
             return try Date(from: self)
-
         case .secondsSince1970:
             let stringBox: StringBox = try typedBox(box, for: Date.self)
             let string = stringBox.unboxed
@@ -442,7 +441,7 @@ extension XMLDecoderImplementation {
             decoded = decimal as? T
         } else if
             type == String.self || type == NSString.self,
-            let value = (try unbox(box) as String) as? T
+            let value = try (unbox(box) as String) as? T
         {
             decoded = value
         } else {
@@ -479,17 +478,17 @@ extension XMLDecoderImplementation {
     var keyTransform: (String) -> String {
         switch options.keyDecodingStrategy {
         case .convertFromSnakeCase:
-            return XMLDecoder.KeyDecodingStrategy._convertFromSnakeCase
+            XMLDecoder.KeyDecodingStrategy._convertFromSnakeCase
         case .convertFromCapitalized:
-            return XMLDecoder.KeyDecodingStrategy._convertFromCapitalized
+            XMLDecoder.KeyDecodingStrategy._convertFromCapitalized
         case .convertFromUppercase:
-            return XMLDecoder.KeyDecodingStrategy._convertFromUppercase
+            XMLDecoder.KeyDecodingStrategy._convertFromUppercase
         case .convertFromKebabCase:
-            return XMLDecoder.KeyDecodingStrategy._convertFromKebabCase
+            XMLDecoder.KeyDecodingStrategy._convertFromKebabCase
         case .useDefaultKeys:
-            return { key in key }
+            { key in key }
         case let .custom(converter):
-            return { key in
+            { key in
                 converter(self.codingPath + [XMLKey(stringValue: key, intValue: nil)]).stringValue
             }
         }

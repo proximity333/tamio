@@ -39,7 +39,9 @@ enum AgentRunner {
         guard let range = text.range(of: marker, options: .backwards) else { return (text, nil) }
         let code = Int(text[range.upperBound...].trimmingCharacters(in: .whitespacesAndNewlines))
         var output = String(text[..<range.lowerBound])
-        if output.hasSuffix("\n") { output.removeLast() }
+        if output.hasSuffix("\n") {
+            output.removeLast()
+        }
         return (output, code)
     }
 
@@ -57,15 +59,19 @@ enum AgentRunner {
             func start(_ index: Int) {
                 let job = jobs[index]
                 group.addTask {
-                    (index, await runOne(script: script, machine: job.machine, identity: job.identity, connectTimeout: job.timeout, timeout: timeout))
+                    await (index, runOne(script: script, machine: job.machine, identity: job.identity, connectTimeout: job.timeout, timeout: timeout))
                 }
             }
-            while next < min(limit, jobs.count) { start(next); next += 1 }
+            while next < min(limit, jobs.count) {
+                start(next); next += 1
+            }
             for await (index, result) in group {
                 results[index] = result
-                if next < jobs.count { start(next); next += 1 }
+                if next < jobs.count {
+                    start(next); next += 1
+                }
             }
-            return results.compactMap { $0 }
+            return results.compactMap(\.self)
         }
     }
 
@@ -93,7 +99,7 @@ enum AgentRunner {
                     // A server set to take no credentials says what it wants instead.
                     let username = machine.loginUsername(with: identity)
                     result.error = ["Could not sign in as \(username).", machine.signsInWithoutCredentials ? shell.getLastError() : nil]
-                        .compactMap { $0 }.joined(separator: " ")
+                        .compactMap(\.self).joined(separator: " ")
                     return continuation.resume(returning: result)
                 }
                 let lock = NSLock()

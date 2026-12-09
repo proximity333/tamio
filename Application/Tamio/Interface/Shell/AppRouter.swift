@@ -6,10 +6,10 @@
 //
 
 import Combine
+import Foundation
 import MachineStatusView
 import TamioModule
 import TamioTerminal
-import SwiftUI
 
 enum Route: Hashable {
     case home
@@ -36,10 +36,13 @@ final class AppRouter: ObservableObject {
                 lastPlace = route
             } else if let owner = owner(of: route) {
                 lastRoute[owner] = route
-                if case let .terminal(id) = route { lastTerminal[owner] = id }
+                if case let .terminal(id) = route {
+                    lastTerminal[owner] = id
+                }
             }
         }
     }
+
     /// The page each server (or Quick Connect terminal) showed last, so its
     /// sidebar row returns to the same tool.
     private var lastRoute: [SessionOwner: Route] = [:]
@@ -51,6 +54,7 @@ final class AppRouter: ObservableObject {
         let open = terminals(of: owner)
         return open.first { $0.id == lastTerminal[owner] } ?? open.first
     }
+
     /// The last page that is not a session; closing a session returns here.
     private(set) var lastPlace: Route = .home
     /// The sidebar is shown. Changed through `toggleSidebar()`, which moves
@@ -61,8 +65,9 @@ final class AppRouter: ObservableObject {
     /// to fill the window, or back to show the sidebar where it stands.
     func toggleSidebar() {
         SidebarSlide.shared.begin()
-        withAnimation(SidebarSlide.animation) { sidebarOpen.toggle() }
+        sidebarOpen.toggle()
     }
+
     /// The server editor panel at the trailing edge of the window: a new
     /// server, or one being edited. Nil when the panel is closed.
     @Published var serverEditor: ServerEditorTarget?
@@ -71,6 +76,7 @@ final class AppRouter: ObservableObject {
         get { serverEditor == .new }
         set { serverEditor = newValue ? .new : nil }
     }
+
     /// Settings category to show when Settings opens.
     /// Settings follows this itself, so a change of category does not go
     /// through every view that watches the router.
@@ -156,7 +162,9 @@ final class AppRouter: ObservableObject {
             neighbour = after ?? before
         }
         knownSessionOrder = newOrder
-        if closed { route = neighbour ?? lastPlace }
+        if closed {
+            route = neighbour ?? lastPlace
+        }
     }
 
     private var opensAutomatically: Bool {
@@ -174,8 +182,8 @@ final class AppRouter: ObservableObject {
             return
         }
         TerminalManager.shared.createSession(withMachineObject: machineObject, force: force) { [weak self] context in
-            guard let self, force || self.opensAutomatically else { return }
-            self.route = .terminal(context.id)
+            guard let self, force || opensAutomatically else { return }
+            route = .terminal(context.id)
         }
     }
 
@@ -198,7 +206,9 @@ final class AppRouter: ObservableObject {
 
     func openTerminal(command: SSHCommandReader) {
         let context = TerminalManager.shared.createSession(withCommand: command)
-        if opensAutomatically { route = .terminal(context.id) }
+        if opensAutomatically {
+            route = .terminal(context.id)
+        }
     }
 
     func openMonitor(machine: RDMachine.ID) {
@@ -282,8 +292,8 @@ final class AppRouter: ObservableObject {
     func terminals(of owner: SessionOwner) -> [TerminalManager.Context] {
         TerminalManager.shared.sessionContexts.filter { context in
             switch owner {
-            case let .server(id): return context.remoteType == .machine && context.machine.id == id
-            case let .command(id): return context.id == id
+            case let .server(id): context.remoteType == .machine && context.machine.id == id
+            case let .command(id): context.id == id
             }
         }
     }
@@ -336,7 +346,9 @@ final class AppRouter: ObservableObject {
         guard !remaining.contains(order[index]) else { return }
         let before = order[..<index].last { remaining.contains($0) }
         let after = order[(index + 1)...].first { remaining.contains($0) }
-        if let neighbour = after ?? before { route = neighbour }
+        if let neighbour = after ?? before {
+            route = neighbour
+        }
     }
 
     /// Closes every session of a server or Quick Connect terminal.
@@ -369,7 +381,9 @@ enum ServerEditorTarget: Hashable {
     case edit(RDMachine.ID)
 
     var machine: RDMachine.ID? {
-        if case let .edit(id) = self { return id }
+        if case let .edit(id) = self {
+            return id
+        }
         return nil
     }
 }
@@ -384,8 +398,8 @@ enum SessionOwner: Hashable {
 extension Route {
     var isSession: Bool {
         switch self {
-        case .terminal, .monitor, .transfer: return true
-        default: return false
+        case .terminal, .monitor, .transfer: true
+        default: false
         }
     }
 }

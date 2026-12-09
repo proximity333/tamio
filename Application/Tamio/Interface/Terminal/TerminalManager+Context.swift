@@ -46,7 +46,9 @@ final class TerminalSurfaceBridge: TerminalSessionSurface {
 extension TerminalManager {
     final class Context: TamioModule.TerminalContext {
         private let surfaceBridge: TerminalSurfaceBridge
-        var termInterface: TamioTerminalView { surfaceBridge.termInterface }
+        var termInterface: TamioTerminalView {
+            surfaceBridge.termInterface
+        }
 
         init(machine: RDMachine) {
             surfaceBridge = TerminalSurfaceBridge()
@@ -59,7 +61,7 @@ extension TerminalManager {
         }
 
         /// A shell on this Mac.
-        init(localShell: Void) {
+        init(localShell _: Void) {
             surfaceBridge = TerminalSurfaceBridge(localShell: true)
             super.init(localSurface: surfaceBridge)
         }

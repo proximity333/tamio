@@ -14,21 +14,67 @@ the user. To release, rename that heading to the version and date
 ## [Unreleased]
 
 ### Changed
-- **The terminal runs on a newer Ghostty core.** libghostty moves from the
-  2026-10-07 build to 2026-12-07, and the updater to Sparkle 2.10.1.
+- **The rebuilt interface keeps the Assistant and WebDAV sync.** The Assistant
+  keeps its sidebar row and ⌘6; WebDAV stays the sync backend under Settings ›
+  General › Sync on the Mac and iOS. The monitor keeps its Containers card and
+  the network card's virtual-interface group, and Files keeps the typed path
+  bar and Go to Folder.
+
+### Added
+- **Multi-select and quick session closing on iOS and iPadOS.** Home and Servers on iPhone and iPad now support Select mode (and two-finger pan selection on Servers) with batch Open Terminal and Delete actions, server cards and rows show country flags, iPad sidebar session rows include a direct close (`×`) button, and the iPhone Sessions tab adds a Close All action.
+
+### Changed
+- **Faster navigation and cleaner iPad layouts on iOS and iPadOS.** The iPad split view caches open Terminal, Monitor, and File Transfer screens across sidebar switches, Monitor adapts to a two-column grid on wide iPads while reusing disk rows in place, Home and Snippets only invalidate layout on actual width changes, Servers refreshes live metrics in place on a timer, and deleting a server closes its open terminals and transfers.
+
+### Fixed
+- **iPad detail grids and charts stay clear of the sidebar and show visible tracks.** Pinned Home, Snippets, and File Transfer detail views to safe-area horizontal bounds on iPad, improved iPad sidebar selection contrast, restored visible track contrast and dynamic Y-axis label margins in UIKit charts, and fixed a debug-only `CFString` retain leak in `AES.swift`.
+
+## [0.3.2] - 2026-12-08
+
+### Added
+- **Hover close button and multi-select for sidebar sessions.** Hovering over any session row in the sidebar reveals a quick close (`×`) button; `⌘`-click and `⇧`-click select multiple session tabs so you can right-click to close them in one step.
+- **Multi-select and batch delete on Servers and Home.** Both the Servers list and Home card grid now support `⌘`-click, `⇧`-click, and `⌘A` multi-selection, with right-click context menus (and Delete/`⌘⌫`) to open terminals, copy addresses, or delete multiple servers at once.
+
+## [0.3.1] - 2026-12-08
+
+### Fixed
+- **Home and Snippets card grids resize cleanly without extra gaps.** Replaced `NSCollectionViewFlowLayout` with a deterministic grid layout that tracks the scroll view's live width on window enlarge/shrink, added balanced bottom padding on Home server cards, and moved Home and Monitor scroll areas below the toolbar so scrolled content never bleeds behind toolbar controls.
+- **Monitor, Identities, and Port Forward layouts align edge-to-edge.** Replaced loose `NSStackView` column sizing in Monitor and Identities with explicit Auto Layout constraints so every card fills its column cleanly, restored visible progress bar tracks and Y-axis label margins in Monitor charts, vertically centered Port Forward table rows, and added padding to `RXTagView` so tags like `Local` are never clipped.
+
+## [0.3.0] - 2026-12-08
+
+### Changed
+- **Rebuilt the Mac and iOS/iPadOS interfaces in pure AppKit and UIKit.** Every
+  screen on macOS (`Application/Tamio`) and iOS/iPadOS (`Application/TamioMobile`)
+  now uses native AppKit/UIKit controls (`NSTableView`/`UITableView`,
+  `NSCollectionView`/`UICollectionView`, CoreGraphics gauges and charts, native
+  Runestone editing, and direct Ghostty mounting) with no SwiftUI hosting bridges,
+  eliminating UI lag during sidebar slides, scrolling, and page switches.
+- **Updated Ghostty and Sparkle.** Ghostty (`libghostty-spm`) is updated to
+  `2.2.2026120701` (with `font-thicken` defaulting to off for cleaner Latin and
+  CJK strokes), and Sparkle is updated to `2.10.1`.
 
 ### Fixed
 - **Server status no longer holds on to every reading it took.** Each round
   of status left its finished command, and everything that command printed,
   on the connection until the connection closed; with a few dozen servers
   that came to hundreds of megabytes within hours, and more work for every
-  round after. A finished command is now let go at once.
-- **Opening Servers on macOS 15 no longer crashes** when the toolbar lays out the privacy menu's icon.
+  round after. A finished command is now let go at once. ([#23](https://github.com/missuo/tamio/pull/23))
 - **Tamio no longer grows by hundreds of megabytes over days.** Each time a
   connection was dropped on a link that had gone quiet (the Mac slept, the
   network changed, a server stopped answering), about 96 KB of it stayed in
   memory for good; server status reconnects all day, so a Mac left running
-  reached 500 MB and more. The connection is now let go of in full.
+  reached 500 MB and more. The connection is now let go of in full. ([#22](https://github.com/missuo/tamio/pull/22))
+- **Opening Servers on macOS 15 no longer crashes** when the toolbar lays out the
+  privacy menu's icon. ([#20](https://github.com/missuo/tamio/pull/20))
+- **Clicking the Dock icon restores a minimized main window.** When the main
+  window was minimized (including with "Minimize windows into application icon"
+  enabled), clicking Tamio's Dock icon or running `open -a Tamio` now
+  deminiaturizes the window and brings it to the front. ([#21](https://github.com/missuo/tamio/issues/21))
+- **Smoother sidebar transitions and cleaner toolbar icons.** Group tabs no longer
+  overlap the sidebar, toolbar icons no longer carry Liquid Glass capsules or clip
+  at the edges, and sidebar and table rows stay steady when showing or hiding the
+  sidebar.
 
 ## [0.2.45] - 2026-11-27
 

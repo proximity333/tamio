@@ -22,7 +22,9 @@ import SwiftUI
         }
 
         public func updateNSView(_ view: GlassBackdropView, context: Context) {
-            if view.glass != context.environment.rxGlass { view.glass = context.environment.rxGlass }
+            if view.glass != context.environment.rxGlass {
+                view.glass = context.environment.rxGlass
+            }
         }
     }
 
@@ -45,7 +47,9 @@ import SwiftUI
         }
 
         @available(*, unavailable)
-        required init?(coder _: NSCoder) { nil }
+        required init?(coder _: NSCoder) {
+            nil
+        }
 
         override public func viewDidChangeEffectiveAppearance() {
             super.viewDidChangeEffectiveAppearance()
@@ -67,7 +71,9 @@ import SwiftUI
         public init() {}
 
         public final class DragView: NSView {
-            override public var mouseDownCanMoveWindow: Bool { true }
+            override public var mouseDownCanMoveWindow: Bool {
+                true
+            }
 
             override public func mouseDown(with event: NSEvent) {
                 if event.clickCount == 2 {
@@ -78,7 +84,10 @@ import SwiftUI
             }
         }
 
-        public func makeNSView(context _: Context) -> NSView { DragView() }
+        public func makeNSView(context _: Context) -> NSView {
+            DragView()
+        }
+
         public func updateNSView(_: NSView, context _: Context) {}
     }
 
@@ -105,7 +114,9 @@ import SwiftUI
             override public func didMoveToWindow() {
                 super.didMoveToWindow()
                 clearAncestors()
-                if let window { RXWindowBackground.install?(window) }
+                if let window {
+                    RXWindowBackground.install?(window)
+                }
             }
 
             override public func layoutSubviews() {
@@ -123,7 +134,9 @@ import SwiftUI
             private func clearAncestors() {
                 var next = superview
                 while let view = next {
-                    if view.backgroundColor != .clear { view.backgroundColor = .clear }
+                    if view.backgroundColor != .clear {
+                        view.backgroundColor = .clear
+                    }
                     view.isOpaque = false
                     next = view.superview
                 }
@@ -161,11 +174,10 @@ public struct RXFlowLayout: Layout {
     public func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
         var y = bounds.minY
         for row in arrange(width: bounds.width, subviews: subviews) {
-            var x: CGFloat
-            switch alignment {
-            case .trailing: x = bounds.maxX - row.width
-            case .center: x = bounds.minX + (bounds.width - row.width) / 2
-            default: x = bounds.minX
+            var x: CGFloat = switch alignment {
+            case .trailing: bounds.maxX - row.width
+            case .center: bounds.minX + (bounds.width - row.width) / 2
+            default: bounds.minX
             }
             for index in row.indices {
                 let size = subviews[index].sizeThatFits(.unspecified)
@@ -196,7 +208,9 @@ public struct RXFlowLayout: Layout {
             current.height = max(current.height, size.height)
             current.indices.append(index)
         }
-        if !current.indices.isEmpty { rows.append(current) }
+        if !current.indices.isEmpty {
+            rows.append(current)
+        }
         return rows
     }
 }
@@ -214,7 +228,7 @@ public struct RXChip: View {
     }
 
     @_disfavoredOverload
-    public init<S: StringProtocol>(_ title: S, isOn: Bool, action: @escaping () -> Void) {
+    public init(_ title: some StringProtocol, isOn: Bool, action: @escaping () -> Void) {
         self.title = Text(verbatim: String(title))
         self.isOn = isOn
         self.action = action
@@ -261,9 +275,15 @@ public extension View {
 /// Caps section header for grouped lists.
 public struct RXSectionHeader: View {
     let label: CapsLabel
-    public init(_ title: LocalizedStringKey) { self.label = CapsLabel(title) }
+    public init(_ title: LocalizedStringKey) {
+        label = CapsLabel(title)
+    }
+
     @_disfavoredOverload
-    public init<S: StringProtocol>(_ title: S) { self.label = CapsLabel(title) }
+    public init(_ title: some StringProtocol) {
+        label = CapsLabel(title)
+    }
+
     public var body: some View {
         label
             .textCase(nil)

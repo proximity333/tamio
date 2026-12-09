@@ -45,7 +45,9 @@ public struct RXTabs<Value: Hashable>: View {
                 .accessibilityHidden(true)
             ForEach(options.indices, id: \.self) { index in
                 RXTab(option: options[index], selected: options[index].value == selection) {
-                    if options[index].value != selection { select(options[index].value) }
+                    if options[index].value != selection {
+                        select(options[index].value)
+                    }
                 }
             }
         }
@@ -93,7 +95,11 @@ private struct OptionalHelp: ViewModifier {
     let text: Text?
 
     func body(content: Content) -> some View {
-        if let text { content.help(text) } else { content }
+        if let text {
+            content.help(text)
+        } else {
+            content
+        }
     }
 }
 

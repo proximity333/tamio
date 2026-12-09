@@ -17,55 +17,79 @@ import SwiftUI
 public struct TamioTerminalView {
     nonisolated let session: TamioTerminalSession
 
-    nonisolated public init() { session = TamioTerminalSession() }
+    public nonisolated init() {
+        session = TamioTerminalSession()
+    }
 
     /// A terminal running a shell on this Mac, Ghostty's own way, instead of
     /// showing an SSH session's output: the user's login shell in their home
     /// folder. Input and output never pass through Tamio.
-    nonisolated public init(localShell: Bool) { session = TamioTerminalSession(localShell: localShell) }
+    public nonisolated init(localShell: Bool) {
+        session = TamioTerminalSession(localShell: localShell)
+    }
 
-    nonisolated public func write(_ string: String) { session.output.write(Data(string.utf8)) }
+    public nonisolated func write(_ string: String) {
+        session.output.write(Data(string.utf8))
+    }
 
-    nonisolated public func setTerminalFontSize(with size: Int, preferConfigured: Bool = false) {
+    public nonisolated func setTerminalFontSize(with size: Int, preferConfigured: Bool = false) {
         session.callbacks.setFontSize(size)
         let session = session
         DispatchQueue.main.async { session.applyFontSize(preferConfigured: preferConfigured) }
     }
 
-    nonisolated public func requestTerminalSize() -> CGSize { session.callbacks.terminalSize }
+    public nonisolated func requestTerminalSize() -> CGSize {
+        session.callbacks.terminalSize
+    }
 
     /// For a terminal kept mounted while another page is shown: a hidden
     /// terminal stops rendering and gives up keyboard focus (so typing never
     /// lands in a session you can't see); shown again, it takes focus back.
-    @MainActor public func setActive(_ active: Bool) { session.setActive(active) }
+    @MainActor public func setActive(_ active: Bool) {
+        session.setActive(active)
+    }
+
+    #if os(macOS)
+        /// Native AppKit container hosting Ghostty's `AppTerminalView` directly
+        /// along with the native remote-clipboard notice overlay (zero SwiftUI).
+        @MainActor public func makeNativeContainerView() -> NSView {
+            session.nativeContainerView()
+        }
+    #else
+        /// Native UIKit container hosting Ghostty's `UITerminalView` directly
+        /// along with the native remote-clipboard notice overlay (zero SwiftUI).
+        @MainActor public func makeNativeUIKitContainerView() -> UIView {
+            session.nativeUIKitContainerView()
+        }
+    #endif
 
     @discardableResult
-    nonisolated public func setupBufferChain(callback: ((String) -> Void)?) -> Self {
+    public nonisolated func setupBufferChain(callback: ((String) -> Void)?) -> Self {
         session.callbacks.setInput(callback)
         return self
     }
 
     @discardableResult
-    nonisolated public func setupTitleChain(callback: ((String) -> Void)?) -> Self {
+    public nonisolated func setupTitleChain(callback: ((String) -> Void)?) -> Self {
         session.callbacks.setTitle(callback)
         return self
     }
 
     @discardableResult
-    nonisolated public func setupBellChain(callback: (() -> Void)?) -> Self {
+    public nonisolated func setupBellChain(callback: (() -> Void)?) -> Self {
         session.callbacks.setBell(callback)
         return self
     }
 
     @discardableResult
-    nonisolated public func setupSizeChain(callback: ((CGSize) -> Void)?) -> Self {
+    public nonisolated func setupSizeChain(callback: ((CGSize) -> Void)?) -> Self {
         session.callbacks.setResize(callback)
         return self
     }
 
     /// Called when a local shell has exited.
     @discardableResult
-    nonisolated public func setupCloseChain(callback: (() -> Void)?) -> Self {
+    public nonisolated func setupCloseChain(callback: (() -> Void)?) -> Self {
         session.callbacks.setClose(callback)
         return self
     }
@@ -85,12 +109,18 @@ private struct TerminalSurfaceHost {
 
 #if os(macOS)
     extension TerminalSurfaceHost: NSViewRepresentable {
-        func makeNSView(context _: Context) -> AppTerminalView { session.platformView() }
+        func makeNSView(context _: Context) -> AppTerminalView {
+            session.platformView()
+        }
+
         func updateNSView(_: AppTerminalView, context _: Context) {}
     }
 #else
     extension TerminalSurfaceHost: UIViewRepresentable {
-        func makeUIView(context _: Context) -> UITerminalView { session.platformView() }
+        func makeUIView(context _: Context) -> UITerminalView {
+            session.platformView()
+        }
+
         func updateUIView(_: UITerminalView, context _: Context) {}
     }
 #endif
@@ -118,13 +148,66 @@ final class TamioTerminalSession: @unchecked Sendable {
     }
 
     @MainActor func platformView() -> PlatformTerminalView {
-        if let presentation { return presentation.view }
+        if let presentation {
+            return presentation.view
+        }
         let presentation = TerminalPresentation(session: self)
         self.presentation = presentation
         return presentation.view
     }
 
-    @MainActor func applyFontSize(preferConfigured: Bool) { presentation?.applyFontSize(preferConfigured: preferConfigured) }
+    #if os(macOS)
+        @MainActor func nativeContainerView() -> NSView {
+            let container = NSView(frame: .zero)
+            let surface = platformView()
+            surface.removeFromSuperview()
+            surface.translatesAutoresizingMaskIntoConstraints = false
+            container.addSubview(surface)
+            let noticeBar = RemoteClipboardNoticeBarNSView(notice: clipboardNotice)
+            noticeBar.translatesAutoresizingMaskIntoConstraints = false
+            container.addSubview(noticeBar)
+            NSLayoutConstraint.activate([
+                surface.topAnchor.constraint(equalTo: container.topAnchor),
+                surface.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+                surface.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+                surface.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+                noticeBar.topAnchor.constraint(equalTo: container.topAnchor, constant: 8),
+                noticeBar.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+                noticeBar.widthAnchor.constraint(lessThanOrEqualToConstant: 520),
+                noticeBar.leadingAnchor.constraint(greaterThanOrEqualTo: container.leadingAnchor, constant: 8),
+                noticeBar.trailingAnchor.constraint(lessThanOrEqualTo: container.trailingAnchor, constant: -8),
+            ])
+            return container
+        }
+    #else
+        @MainActor func nativeUIKitContainerView() -> UIView {
+            let container = UIView(frame: .zero)
+            container.backgroundColor = .clear
+            let surface = platformView()
+            surface.removeFromSuperview()
+            surface.translatesAutoresizingMaskIntoConstraints = false
+            container.addSubview(surface)
+            let noticeBar = RemoteClipboardNoticeBarUIView(notice: clipboardNotice)
+            noticeBar.translatesAutoresizingMaskIntoConstraints = false
+            container.addSubview(noticeBar)
+            NSLayoutConstraint.activate([
+                surface.topAnchor.constraint(equalTo: container.topAnchor),
+                surface.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+                surface.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+                surface.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+                noticeBar.topAnchor.constraint(equalTo: container.safeAreaLayoutGuide.topAnchor, constant: 8),
+                noticeBar.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+                noticeBar.widthAnchor.constraint(lessThanOrEqualToConstant: 520),
+                noticeBar.leadingAnchor.constraint(greaterThanOrEqualTo: container.leadingAnchor, constant: 12),
+                noticeBar.trailingAnchor.constraint(lessThanOrEqualTo: container.trailingAnchor, constant: -12),
+            ])
+            return container
+        }
+    #endif
+
+    @MainActor func applyFontSize(preferConfigured: Bool) {
+        presentation?.applyFontSize(preferConfigured: preferConfigured)
+    }
 
     @MainActor func setActive(_ active: Bool) {
         let view = platformView()
@@ -144,7 +227,9 @@ final class TamioTerminalSession: @unchecked Sendable {
             }
         #else
             // Taking focus would raise the software keyboard; only let it go.
-            if !active, view.isFirstResponder { view.resignFirstResponder() }
+            if !active, view.isFirstResponder {
+                view.resignFirstResponder()
+            }
         #endif
     }
 }
@@ -161,8 +246,8 @@ private final class TerminalPresentation: NSObject, TerminalSurfaceTitleDelegate
     private var initialFontPreferenceApplied = false
     private var didAttach = false
 
-    // SSH workers may release the last session reference. Ghostty's coordinator
-    // requires main-actor teardown, including destruction of this view's fields.
+    /// SSH workers may release the last session reference. Ghostty's coordinator
+    /// requires main-actor teardown, including destruction of this view's fields.
     isolated deinit {
         NotificationCenter.default.removeObserver(self)
         clipboardNotice.cancel()
@@ -191,9 +276,13 @@ private final class TerminalPresentation: NSObject, TerminalSurfaceTitleDelegate
     }
 
     func applyFontSize(preferConfigured: Bool) {
-        if preferConfigured && initialFontPreferenceApplied { return }
+        if preferConfigured, initialFontPreferenceApplied {
+            return
+        }
         initialFontPreferenceApplied = true
-        if preferConfigured { applyConfiguredFontSize(); return }
+        if preferConfigured {
+            applyConfiguredFontSize(); return
+        }
         // Changing configuration.fontSize would recreate the surface and erase
         // scrollback. A binding action updates the existing surface in place.
         _ = view.performBindingAction("set_font_size:\(Self.surfaceFontSize(Double(callbacks.fontSize)))")
@@ -220,15 +309,28 @@ private final class TerminalPresentation: NSObject, TerminalSurfaceTitleDelegate
         _ = view.performBindingAction("set_font_size:\(Self.surfaceFontSize(size))")
     }
 
-    func terminalDidAttachSurface(_ surface: TerminalSurface) {
-        if !didAttach { applyConfiguredFontSize(); didAttach = true }
+    func terminalDidAttachSurface(_: TerminalSurface) {
+        if !didAttach {
+            applyConfiguredFontSize(); didAttach = true
+        }
         output.setAttached(true)
     }
 
-    func terminalDidDetachSurface() { output.setAttached(false) }
-    func terminalDidChangeTitle(_ title: String) { callbacks.receiveTitle(title) }
-    func terminalDidRingBell() { callbacks.receiveBell() }
-    func terminalDidClose(processAlive _: Bool) { callbacks.receiveClose() }
+    func terminalDidDetachSurface() {
+        output.setAttached(false)
+    }
+
+    func terminalDidChangeTitle(_ title: String) {
+        callbacks.receiveTitle(title)
+    }
+
+    func terminalDidRingBell() {
+        callbacks.receiveBell()
+    }
+
+    func terminalDidClose(processAlive _: Bool) {
+        callbacks.receiveClose()
+    }
 
     func terminalDidRequestClipboardConfirmation(_ request: TerminalClipboardConfirmationRequest) {
         switch request.kind {
@@ -295,7 +397,9 @@ private final class TerminalPresentation: NSObject, TerminalSurfaceTitleDelegate
         /// text view is first responder by default, and while it holds Return,
         /// Paste only answered to a click.
         private final class PastePreviewTextView: NSTextView {
-            override var acceptsFirstResponder: Bool { false }
+            override var acceptsFirstResponder: Bool {
+                false
+            }
         }
     #endif
 }

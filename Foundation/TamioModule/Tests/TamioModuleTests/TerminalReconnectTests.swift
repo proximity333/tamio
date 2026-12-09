@@ -18,13 +18,27 @@
             private var text = ""
             private var input: ((String) -> Void)?
 
-            var output: String { lock.withLock { text } }
-            func write(_ string: String) { lock.withLock { text += string } }
+            var output: String {
+                lock.withLock { text }
+            }
+
+            func write(_ string: String) {
+                lock.withLock { text += string }
+            }
+
             func setupBellChain(_: @escaping () -> Void) {}
-            func setupBufferChain(_ callback: @escaping (String) -> Void) { lock.withLock { input = callback } }
+            func setupBufferChain(_ callback: @escaping (String) -> Void) {
+                lock.withLock { input = callback }
+            }
+
             func setupTitleChain(_: @escaping (String) -> Void) {}
-            func setupSizeChain(_ callback: @escaping (CGSize) -> Void) { callback(CGSize(width: 80, height: 24)) }
-            func type(_ string: String) { lock.withLock { input }?(string) }
+            func setupSizeChain(_ callback: @escaping (CGSize) -> Void) {
+                callback(CGSize(width: 80, height: 24))
+            }
+
+            func type(_ string: String) {
+                lock.withLock { input }?(string)
+            }
         }
 
         private var directory: URL!
@@ -58,9 +72,9 @@
             """.write(toFile: path("sshd_config"), atomically: true, encoding: .utf8)
             try startSSHD()
 
-            identity = RDIdentity(privateKey: try String(contentsOfFile: path("user"), encoding: .utf8),
-                                  publicKey: try String(contentsOfFile: path("user.pub"), encoding: .utf8),
-                                  authenticAutomatically: false)
+            identity = try RDIdentity(privateKey: String(contentsOfFile: path("user"), encoding: .utf8),
+                                      publicKey: String(contentsOfFile: path("user.pub"), encoding: .utf8),
+                                      authenticAutomatically: false)
             identity.name = "reconnect-test"
             machine = RDMachine(remoteAddress: "127.0.0.1", remotePort: String(port), name: "reconnect-test")
             machine.username = NSUserName()
@@ -74,10 +88,18 @@
         override func tearDown() {
             TerminalContext.reconnectDelay = savedDelay
             stopSSHD()
-            if let machine { TamioStore.shared.machineGroup.delete(machine.id) }
-            if let identity { TamioStore.shared.identityGroup.delete(identity.id) }
-            if port > 0 { KnownHosts.shared.forget(host: "127.0.0.1", port: port) }
-            if let directory { try? FileManager.default.removeItem(at: directory) }
+            if let machine {
+                TamioStore.shared.machineGroup.delete(machine.id)
+            }
+            if let identity {
+                TamioStore.shared.identityGroup.delete(identity.id)
+            }
+            if port > 0 {
+                KnownHosts.shared.forget(host: "127.0.0.1", port: port)
+            }
+            if let directory {
+                try? FileManager.default.removeItem(at: directory)
+            }
         }
 
         func testADroppedConnectionIsMadeAgain() throws {
@@ -139,7 +161,9 @@
             // Every process of the server's holding the port, the listener
             // and the connection's own child, whatever their ancestry: a
             // child missed would keep the session alive, and nothing drops.
-            for pid in processes(onPort: port) where pid != getpid() { kill(pid, SIGKILL) }
+            for pid in processes(onPort: port) where pid != getpid() {
+                kill(pid, SIGKILL)
+            }
             kill(process.processIdentifier, SIGKILL)
             process.waitUntilExit()
             sshd = nil
@@ -176,7 +200,9 @@
             }
         }
 
-        private func path(_ name: String) -> String { directory.appendingPathComponent(name).path }
+        private func path(_ name: String) -> String {
+            directory.appendingPathComponent(name).path
+        }
 
         private func run(_ tool: String, _ arguments: String...) throws {
             let process = Process()

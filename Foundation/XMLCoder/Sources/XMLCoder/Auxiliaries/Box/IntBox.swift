@@ -11,7 +11,7 @@ struct IntBox: Equatable {
 
     let unboxed: Unboxed
 
-    init<Integer: SignedInteger>(_ unboxed: Integer) {
+    init(_ unboxed: some SignedInteger) {
         self.unboxed = Unboxed(unboxed)
     }
 

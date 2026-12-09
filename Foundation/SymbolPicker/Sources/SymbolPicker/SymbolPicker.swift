@@ -9,10 +9,12 @@ import SwiftUI
 
 #if os(iOS) || os(tvOS)
     import UIKit
-    internal typealias PlatformColor = UIColor
+
+    typealias PlatformColor = UIColor
 #elseif os(macOS)
     import AppKit
-    internal typealias PlatformColor = NSColor
+
+    typealias PlatformColor = NSColor
 #else
 //    fatalError("platform not supported")
 #endif
@@ -94,7 +96,7 @@ public struct SymbolPicker: View {
         #endif
     }
 
-    internal func dynamicColor(light: PlatformColor, dark: PlatformColor) -> Color {
+    func dynamicColor(light: PlatformColor, dark: PlatformColor) -> Color {
         #if os(iOS) || os(tvOS)
             let color = PlatformColor { $0.userInterfaceStyle == .dark ? dark : light }
             if #available(iOS 15.0, *) {
