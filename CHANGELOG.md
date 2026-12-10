@@ -13,6 +13,22 @@ the user. To release, rename that heading to the version and date
 
 ## [Unreleased]
 
+### Added
+- **Menu bar icon and Dock-free background residency on macOS.** Tamio now shows a persistent icon in the macOS menu bar with quick access to Open Tamio, New Local Terminal, active Sessions, Servers, Settings, and Quit Tamio. Closing the main window hides Tamio from the Dock while keeping open terminals, port forwards, and the MCP server running in the background; reopening from the menu bar restores the window and Dock icon.
+
+### Changed
+- **Home's group filter on iOS and iPadOS is a menu at the top left.** The All / group strip above the cards is gone; a button where Select used to be shows the current group and opens a menu of All and every group, the current one checked. It appears only once a server has a group, and Home's cards now always fill the screen like Servers.
+
+### Removed
+- **Removed the Select multi-select button on iOS and iPadOS.** Home and Servers keep a cleaner navigation bar without batch selection controls on mobile.
+
+### Fixed
+- **Returning to Tamio on iOS no longer reconnects every server from scratch.** Switching apps or entering background now pauses live-status polling without tearing down `MonitorSession` connections or wiping cached readings, and `sceneWillResignActive` (Control Center, Notification Center, Face ID) no longer stops live updates.
+- **iOS identities no longer show "Unknown Error" or an "Ungrouped" header.** Updated `RDIdentity.shortDescription()` to describe username-less SSH keys using `authDescription` (such as `Key pair · ed25519`) instead of falling back to `"Unknown Error"`, and hid the `"Ungrouped"` section header on iOS when an identity has no group.
+- **iOS terminal stays above the keyboard and closes in one step.** Pinned the terminal surface's bottom edge to `keyboardLayoutGuide` so raising the software keyboard resizes the terminal above it instead of covering input, and confirming "Close Session" now ends the session and dismisses the terminal screen immediately instead of requiring a second tap.
+- **iOS and iPadOS launch cleanly without a black screen.** Declared `UISceneDelegateClassName` (`TamioSceneDelegate`) explicitly in `UIApplicationSceneManifest`, added a scene-connection fallback when upgrading over persisted SwiftUI sessions, and fixed `RXUIEmptyStateView` centering inside table and collection `backgroundView` containers.
+- **The empty Home page on iOS centres its message like the other tabs.** Without server groups, Home's card list now fills the screen under the navigation and search bars as Servers and Snippets do, so "Save a server to reach it in one click" no longer sits about 85 points lower than their empty states.
+
 ## [0.3.3] - 2026-12-09
 
 ### Changed
