@@ -13,6 +13,8 @@ the user. To release, rename that heading to the version and date
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-10
+
 ### Added
 - **Menu bar icon and Dock-free background residency on macOS.** Tamio now shows a persistent icon in the macOS menu bar with quick access to Open Tamio, New Local Terminal, active Sessions, Servers, Settings, and Quit Tamio. Closing the main window hides Tamio from the Dock while keeping open terminals, port forwards, and the MCP server running in the background; reopening from the menu bar restores the window and Dock icon.
 
