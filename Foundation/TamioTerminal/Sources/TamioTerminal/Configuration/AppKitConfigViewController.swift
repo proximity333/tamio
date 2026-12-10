@@ -435,6 +435,9 @@
                                setting.key.lowercased().contains(needle)
                                || setting.name.lowercased().contains(needle)
                                || setting.description.lowercased().contains(needle)
+                               || ConfigLayout.title(setting).lowercased().contains(needle)
+                               || ConfigLayout.summary(setting).lowercased().contains(needle)
+                               || ConfigLayout.description(setting).lowercased().contains(needle)
                             {
                                 matched.append(makeSettingRow(setting))
                             }
@@ -508,7 +511,7 @@
                 let pop = NSPopUpButton()
                 let opts = setting.widget?.options ?? []
                 for opt in opts {
-                    pop.addItem(withTitle: opt.name)
+                    pop.addItem(withTitle: ConfigLayout.optionName(setting.key, value: opt.value, fallback: opt.name))
                     pop.lastItem?.representedObject = opt.value
                 }
                 if let idx = opts.firstIndex(where: { $0.value == effective }) {
@@ -617,8 +620,8 @@
                 control = field
             }
 
-            let desc = setting.description.isEmpty ? nil : setting.description
-            return RXFormRowView(title: setting.name, description: desc, control: control)
+            let desc = ConfigLayout.description(setting)
+            return RXFormRowView(title: ConfigLayout.title(setting), description: desc.isEmpty ? nil : desc, control: control)
         }
 
         private static func parseHexColor(_ raw: String) -> NSColor? {

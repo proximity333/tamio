@@ -117,6 +117,10 @@ final class ConfigurationTests: XCTestCase {
             let zhSummary = ConfigLayout.summary(key, bundle: zhBundle)
             XCTAssertFalse(zhSummary.isEmpty, "Missing Chinese summary for \(key)")
             XCTAssertNotEqual(zhSummary, englishSummary, "Chinese summary for \(key) should not match English fallback")
+
+            let setting = try XCTUnwrap(ConfigCatalog.shared.setting(key: key))
+            let zhDescription = ConfigLayout.description(setting, bundle: zhBundle)
+            XCTAssertNotEqual(zhDescription, setting.description, "Chinese description for \(key) should not match English fallback")
         }
 
         for category in ConfigLayout.categories {

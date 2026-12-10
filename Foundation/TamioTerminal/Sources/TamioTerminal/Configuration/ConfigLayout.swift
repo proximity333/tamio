@@ -314,6 +314,11 @@ struct ConfigLayout {
         return summary(setting, bundle: bundle)
     }
 
+    /// The catalog's full description, translated where a translation exists.
+    static func description(_ setting: ConfigSetting, bundle: Bundle = .module) -> String {
+        tr("setting.\(setting.key).description", default: setting.description, bundle: bundle)
+    }
+
     /// Human names for option values the catalog leaves raw.
     static let optionNames: [String: [String: String]] = [
         "cursor-style": ["block": "Block", "bar": "Bar", "underline": "Underline", "block_hollow": "Hollow block"],

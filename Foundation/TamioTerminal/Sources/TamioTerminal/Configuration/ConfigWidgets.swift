@@ -109,7 +109,7 @@ struct ConfigSettingRow: View {
                                     .font(.system(size: 11, design: .monospaced))
                                     .foregroundStyle(.rxInkSecondary)
                                     .textSelection(.enabled)
-                                Text(.init(setting.description)).font(.rxBody)
+                                Text(ConfigLayout.description(setting)).font(.rxBody)
                                 if let note = setting.note {
                                     HelpText(note.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression))
                                 }
@@ -193,7 +193,7 @@ struct ConfigWidgetView: View {
     @ViewBuilder private var catalogWidget: some View {
         switch widget?.type ?? (setting.repeatable == true ? "repeatable-text" : "text") {
         case "switch":
-            Toggle(setting.name, isOn: Binding(get: { effective.lowercased() == "true" }, set: { value.wrappedValue = String($0) }))
+            Toggle(ConfigLayout.title(setting), isOn: Binding(get: { effective.lowercased() == "true" }, set: { value.wrappedValue = String($0) }))
                 .labelsHidden()
                 .rxSwitchToggle()
                 .controlSize(.small)
@@ -237,7 +237,7 @@ struct ConfigWidgetView: View {
         case "feature-list":
             RXFlowLayout(spacing: 6) {
                 ForEach(widget?.features ?? []) { feature in
-                    RXChip(feature.label, isOn: featureValue(feature)) {
+                    RXChip(ConfigLayout.tr("feature.\(setting.key).\(feature.id)", default: feature.label), isOn: featureValue(feature)) {
                         var state = Dictionary(uniqueKeysWithValues: (widget?.features ?? []).map { ($0.id, featureValue($0)) })
                         state[feature.id] = !featureValue(feature)
                         value.wrappedValue = (widget?.features ?? []).filter { state[$0.id] != $0.defaultValue }
@@ -267,7 +267,7 @@ struct ConfigWidgetView: View {
     }
 
     private var optionPicker: some View {
-        Picker(setting.name, selection: value) {
+        Picker(ConfigLayout.title(setting), selection: value) {
             Text(ConfigLayout.tr("option.default", default: "Default")).tag("")
             Divider()
             ForEach(widget?.options ?? []) { option in
@@ -287,7 +287,7 @@ struct ConfigWidgetView: View {
                 .multilineTextAlignment(.trailing)
                 .textFieldStyle(.rx)
                 .frame(width: 96)
-            Stepper(setting.name, onIncrement: { step(1) }, onDecrement: { step(-1) })
+            Stepper(ConfigLayout.title(setting), onIncrement: { step(1) }, onDecrement: { step(-1) })
                 .labelsHidden()
                 .help(rangeHelp)
         }
@@ -295,10 +295,10 @@ struct ConfigWidgetView: View {
 
     private var rangeHelp: String {
         switch (widget?.min, widget?.max) {
-        case let (min?, max?): "From \(min.formatted()) to \(max.formatted())"
-        case let (min?, nil): "At least \(min.formatted())"
-        case let (nil, max?): "At most \(max.formatted())"
-        default: "Adjust"
+        case let (min?, max?): String(format: ConfigLayout.tr("help.range_both", default: "From %@ to %@"), min.formatted(), max.formatted())
+        case let (min?, nil): String(format: ConfigLayout.tr("help.range_min", default: "At least %@"), min.formatted())
+        case let (nil, max?): String(format: ConfigLayout.tr("help.range_max", default: "At most %@"), max.formatted())
+        default: ConfigLayout.tr("help.range_adjust", default: "Adjust")
         }
     }
 
@@ -314,7 +314,7 @@ struct ConfigWidgetView: View {
                 .font(.rxHelp)
                 .foregroundStyle(.rxInkSecondary)
                 .fixedSize()
-            ColorPicker(setting.name, selection: Binding(get: { Color(configHex: model.document.effectiveColor(setting.key, dark: scheme == .dark)) }, set: { value.wrappedValue = $0.configHex }), supportsOpacity: false)
+            ColorPicker(ConfigLayout.title(setting), selection: Binding(get: { Color(configHex: model.document.effectiveColor(setting.key, dark: scheme == .dark)) }, set: { value.wrappedValue = $0.configHex }), supportsOpacity: false)
                 .labelsHidden()
                 .frame(width: 44)
             TextField("#RRGGBB", text: Binding(get: {
@@ -431,7 +431,8 @@ struct ConfigPairInput: View {
     }
 
     private var names: [String] {
-        scroll ? ["Trackpad", "Wheel"] : labels
+        scroll ? [ConfigLayout.tr("pair.trackpad", default: "Trackpad"), ConfigLayout.tr("pair.wheel", default: "Wheel")]
+            : labels.map { ConfigLayout.tr("pair.\($0.lowercased())", default: $0) }
     }
 
     var body: some View {
@@ -469,7 +470,7 @@ struct ConfigPairInput: View {
 
     @ViewBuilder private var linkButton: some View {
         if !scroll {
-            RXIconButton(linked ? "Unlink: set \(names[0]) and \(names[1]) separately" : "Link: use one value for both",
+            RXIconButton(linked ? String(format: ConfigLayout.tr("Unlink: set %@ and %@ separately", default: "Unlink: set %@ and %@ separately"), names[0], names[1]) : ConfigLayout.tr("Link: use one value for both", default: "Link: use one value for both"),
                          systemImage: linked ? "link" : "link.badge.plus", kind: .plain)
             {
                 write(parts[0], parts[1], !linked)

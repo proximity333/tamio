@@ -173,6 +173,7 @@
                             case let .setting(key):
                                 if let s = ConfigCatalog.shared.setting(key: key),
                                    s.key.lowercased().contains(needle) || s.name.lowercased().contains(needle) || s.description.lowercased().contains(needle)
+                                   || ConfigLayout.title(s).lowercased().contains(needle) || ConfigLayout.summary(s).lowercased().contains(needle) || ConfigLayout.description(s).lowercased().contains(needle)
                                 {
                                     rows.append(.setting(s))
                                 }
@@ -228,8 +229,9 @@
             let effective = currentText.isEmpty ? defaultText : currentText
             let widgetType = setting.widget?.type ?? "text"
 
-            let titleLabel = UILabel.rxLabel(setting.name, font: .rxBodyStrong, color: .rxInk, lines: 0)
-            let descLabel: UILabel? = setting.description.isEmpty ? nil : UILabel.rxLabel(setting.description, font: .rxHelp, color: .rxInkSecondary, lines: 0)
+            let titleLabel = UILabel.rxLabel(ConfigLayout.title(setting), font: .rxBodyStrong, color: .rxInk, lines: 0)
+            let desc = ConfigLayout.description(setting)
+            let descLabel: UILabel? = desc.isEmpty ? nil : UILabel.rxLabel(desc, font: .rxHelp, color: .rxInkSecondary, lines: 0)
 
             let control: UIView
             var stackUnder = false
@@ -248,8 +250,8 @@
             case "select", "enum", "radio":
                 let opts = setting.widget?.options ?? []
                 let btn = makeMenuButton(
-                    currentTitle: opts.first(where: { $0.value == effective })?.name ?? effective,
-                    items: opts.map { ($0.name, $0.value) },
+                    currentTitle: opts.first(where: { $0.value == effective }).map { ConfigLayout.optionName(setting.key, value: $0.value, fallback: $0.name) } ?? effective,
+                    items: opts.map { (ConfigLayout.optionName(setting.key, value: $0.value, fallback: $0.name), $0.value) },
                     selected: effective
                 ) { [weak self] value in
                     self?.model.edit { $0.set(setting.key, [value]) }

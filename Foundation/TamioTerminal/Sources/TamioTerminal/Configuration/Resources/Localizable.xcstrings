@@ -8035,6 +8035,1270 @@
           }
         }
       }
+    },
+    "feature.font-synthetic-style.bold": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bold"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗体"
+          }
+        }
+      }
+    },
+    "feature.font-synthetic-style.bold-italic": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bold italic"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗斜体"
+          }
+        }
+      }
+    },
+    "feature.font-synthetic-style.italic": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Italic"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斜体"
+          }
+        }
+      }
+    },
+    "help.range_adjust": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjust"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整"
+          }
+        }
+      }
+    },
+    "help.range_both": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@ to %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 %@ 到 %@"
+          }
+        }
+      }
+    },
+    "help.range_max": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At most %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "至多 %@"
+          }
+        }
+      }
+    },
+    "help.range_min": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At least %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "至少 %@"
+          }
+        }
+      }
+    },
+    "pair.bottom": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottom"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下"
+          }
+        }
+      }
+    },
+    "pair.left": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左"
+          }
+        }
+      }
+    },
+    "pair.right": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右"
+          }
+        }
+      }
+    },
+    "pair.top": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上"
+          }
+        }
+      }
+    },
+    "pair.trackpad": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trackpad"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触控板"
+          }
+        }
+      }
+    },
+    "pair.wheel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚轮"
+          }
+        }
+      }
+    },
+    "setting.adjust-box-thickness.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thickness in pixels or percentage adjustment of box drawing characters."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "盒绘制字符的粗细调整，单位为像素或百分比。"
+          }
+        }
+      }
+    },
+    "setting.adjust-cell-height.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjust the cell height determined by the font. The font will be centered vertically in the cell. Values can be integers or percentages."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整由字体决定的单元格高度。字体将在单元格内垂直居中。值可为整数或百分比。"
+          }
+        }
+      }
+    },
+    "setting.adjust-cell-width.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjust the cell width determined by the font. Values can be integers (1, -1) or a percentage (20%, -15%). Represents the amount to change the original value, not the absolute value."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整由字体决定的单元格宽度。值可为整数（1、-1）或百分比（20%、-15%）。表示相对原值的改变量，而非绝对值。"
+          }
+        }
+      }
+    },
+    "setting.adjust-cursor-height.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Height in pixels or percentage adjustment of the cursor. Currently applies to all cursor types: bar, rect, and outlined rect."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标的高度调整，单位为像素或百分比。目前适用于所有光标类型：bar、rect 和 outlined rect。"
+          }
+        }
+      }
+    },
+    "setting.adjust-cursor-thickness.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thickness in pixels or percentage adjustment of the bar cursor and outlined rect cursor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "条形光标与空心矩形光标的粗细调整，单位为像素或百分比。"
+          }
+        }
+      }
+    },
+    "setting.adjust-font-baseline.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance in pixels or percentage adjustment from the bottom of the cell to the text baseline. Increase to move baseline UP, decrease to move baseline DOWN."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从单元格底部到文本基线的距离调整，单位为像素或百分比。增大值使基线上移，减小值使基线下移。"
+          }
+        }
+      }
+    },
+    "setting.adjust-overline-position.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance in pixels or percentage adjustment from the top of the cell to the top of the overline. Increase to move overline DOWN, decrease to move overline UP."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从单元格顶部到上划线顶部的距离调整，单位为像素或百分比。增大值使上划线下移，减小值使上划线上移。"
+          }
+        }
+      }
+    },
+    "setting.adjust-overline-thickness.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thickness in pixels or percentage adjustment of the overline."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上划线的粗细调整，单位为像素或百分比。"
+          }
+        }
+      }
+    },
+    "setting.adjust-strikethrough-position.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance in pixels or percentage adjustment from the top of the cell to the top of the strikethrough. Increase to move strikethrough DOWN, decrease to move strikethrough UP."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从单元格顶部到删除线顶部的距离调整，单位为像素或百分比。增大值使删除线下移，减小值使删除线上移。"
+          }
+        }
+      }
+    },
+    "setting.adjust-strikethrough-thickness.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thickness in pixels or percentage adjustment of the strikethrough."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除线的粗细调整，单位为像素或百分比。"
+          }
+        }
+      }
+    },
+    "setting.adjust-underline-position.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance in pixels or percentage adjustment from the top of the cell to the top of the underline. Increase to move underline DOWN, decrease to move underline UP."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从单元格顶部到下划线顶部的距离调整，单位为像素或百分比。增大值使下划线下移，减小值使下划线上移。"
+          }
+        }
+      }
+    },
+    "setting.adjust-underline-thickness.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thickness in pixels of the underline."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下划线的粗细，单位为像素。"
+          }
+        }
+      }
+    },
+    "setting.background-opacity-cells.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies background opacity to cells with an explicit background color set. Normally, `background-opacity` is only applied to the window background. Setting this to true will apply it to all cells regardless of whether they have an explicit background color."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对设置了显式背景色的单元格也应用背景不透明度。通常 `background-opacity` 只作用于窗口背景。设为 true 后，无论单元格是否有显式背景色都会应用。"
+          }
+        }
+      }
+    },
+    "setting.background-opacity.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The opacity level of the background. A value of 1 is fully opaque and 0 is fully transparent. On macOS, background opacity is disabled when in native fullscreen. On macOS, changing this requires restarting Ghostty completely."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景的不透明度。值为 1 时完全不透明，为 0 时完全透明。在 macOS 上，原生全屏时背景不透明度会被禁用。在 macOS 上，修改此项需要完全重启 Ghostty。"
+          }
+        }
+      }
+    },
+    "setting.background.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background color for the window. Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口的背景色。可指定为十六进制（`#RRGGBB` 或 `RRGGBB`）或 X11 颜色名称。"
+          }
+        }
+      }
+    },
+    "setting.bold-color.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifies the color used for bold text in the terminal.\n\n- Set to a specific color (`#RRGGBB`) - Always use this color for default bold text. Sets remaining bold colors to `bright`.\n- Set to `bright` - Use bright color palette for bold text (replaces deprecated `bold-is-bright`).\n- Unset (default) - Use the normal foreground color for bold text.\n\nNote: The previous `bold-is-bright` configuration is deprecated and replaced by `bold-color = bright`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改终端中粗体文本使用的颜色。\n\n- 设为具体颜色（`#RRGGBB`）- 默认粗体文本始终使用该颜色。其余粗体颜色设为 `bright`。\n- 设为 `bright` - 粗体文本使用亮色调色板（替代已弃用的 `bold-is-bright`）。\n- 不设置（默认）- 粗体文本使用正常前景色。\n\n注意：旧的 `bold-is-bright` 配置已弃用，由 `bold-color = bright` 替代。"
+          }
+        }
+      }
+    },
+    "setting.clipboard-paste-bracketed-safe.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If true, bracketed pastes will be considered safe. Bracketed pastes are pastes while the running program has bracketed paste mode enabled."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "若为 true，括号粘贴将被视为安全。括号粘贴指运行中的程序启用了括号粘贴模式时的粘贴。"
+          }
+        }
+      }
+    },
+    "setting.clipboard-paste-protection.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Require confirmation before pasting text that appears unsafe. Helps prevent 'copy/paste attacks' where a user may accidentally execute unsafe commands by pasting text with newlines."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴看起来不安全的文本前要求确认。有助于防止“复制/粘贴攻击”——用户可能因粘贴含换行符的文本而意外执行不安全命令。"
+          }
+        }
+      }
+    },
+    "setting.clipboard-trim-trailing-spaces.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trims trailing whitespace on data that is copied to the clipboard. Only applies to trailing whitespace on lines that have other characters. Completely blank lines always have their whitespace trimmed."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修剪复制到剪贴板的数据的行尾空白。仅适用于含有其他字符的行的行尾空白。完全空白的行总是修剪其空白。"
+          }
+        }
+      }
+    },
+    "setting.copy-on-select.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whether to automatically copy selected text to the clipboard.\n\n- `true` - Copy to the selection clipboard (default on Linux and macOS)\n- `false` - Disable copy on select\n- `clipboard` - Copy to both the selection clipboard and system clipboard\n\nMiddle-click paste always uses the selection clipboard."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "是否自动将选中的文本复制到剪贴板。\n\n- `true` - 复制到选择剪贴板（Linux 和 macOS 的默认值）\n- `false` - 禁用选中即复制\n- `clipboard` - 同时复制到选择剪贴板和系统剪贴板\n\n中键粘贴始终使用选择剪贴板。"
+          }
+        }
+      }
+    },
+    "setting.cursor-click-to-move.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enables the ability to move the cursor at prompts by using alt+click (Linux) or option+click (macOS). Requires shell integration (OSC 133) and only works in primary screen mode."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用在提示符处通过 alt+点击（Linux）或 option+点击（macOS）移动光标的能力。需要 shell 集成（OSC 133），且仅在主屏幕模式下有效。"
+          }
+        }
+      }
+    },
+    "setting.cursor-color.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The color of the cursor. If not set, a default will be chosen. Specified as hex or named X11 color. Since 1.2.0, can be set to `cell-foreground` or `cell-background`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标的颜色。不设置时自动选择默认值。可指定为十六进制或 X11 颜色名称。自 1.2.0 起，可设为 `cell-foreground` 或 `cell-background`。"
+          }
+        }
+      }
+    },
+    "setting.cursor-opacity.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The opacity level of the cursor. A value of 1 is fully opaque and 0 is fully transparent. A sufficiently small value such as 0.3 may be effectively invisible."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标的不透明度。值为 1 时完全不透明，为 0 时完全透明。足够小的值（如 0.3）可能实际上不可见。"
+          }
+        }
+      }
+    },
+    "setting.cursor-style-blink.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sets the default blinking state of the cursor. If not set (`undefined`/unset), Ghostty will respect DEC Mode 12 (AT&T cursor blink) as an alternate approach to turning blinking on/off. If set to any value, DEC mode 12 will be ignored but DECSCUSR will still be respected.\n\nValues: `true`, `false`, or leave unset (null/undefined) to follow DEC Mode 12."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置光标的默认闪烁状态。不设置（`undefined`/未设置）时，Ghostty 会遵循 DEC Mode 12（AT&T 光标闪烁）作为开关闪烁的另一种方式。设为任何值后，DEC mode 12 将被忽略，但 DECSCUSR 仍会被遵循。\n\n取值：`true`、`false`，或保持未设置（null/undefined）以遵循 DEC Mode 12。"
+          }
+        }
+      }
+    },
+    "setting.cursor-style.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The style of the cursor. Sets the default style; running programs can override using escape sequences (CSI q). Shell integration will automatically set the cursor to a bar at a prompt (disable via `shell-integration-features = no-cursor`).\n\nValues: `block`, `bar`, `underline`, `block_hollow`"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标的样式。设置默认样式；运行中的程序可通过转义序列（CSI q）覆盖。shell 集成会在提示符处自动将光标设为条形（可通过 `shell-integration-features = no-cursor` 禁用）。\n\n取值：`block`、`bar`、`underline`、`block_hollow`"
+          }
+        }
+      }
+    },
+    "setting.cursor-text.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The color of the text under the cursor. If not set, a default will be chosen. Specified as hex or named X11 color. Since 1.2.0, can be set to `cell-foreground` or `cell-background`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标下文本的颜色。不设置时自动选择默认值。可指定为十六进制或 X11 颜色名称。自 1.2.0 起，可设为 `cell-foreground` 或 `cell-background`。"
+          }
+        }
+      }
+    },
+    "setting.enquiry-response.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "String to send when ENQ (0x05) is received from the running command. Defaults to an empty string."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收到运行中命令发来的 ENQ（0x05）时发送的字符串。默认为空字符串。"
+          }
+        }
+      }
+    },
+    "setting.font-codepoint-map.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Force one or a range of Unicode codepoints to map to a specific named font. Syntax: `codepoint=fontname` where codepoint is either a single codepoint (`U+ABCD`) or a range (`U+ABCD-U+DEFG`). Multiple ranges for the same font can be separated by commas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强制一个或一段 Unicode 码位映射到指定的命名字体。语法：`codepoint=fontname`，其中 codepoint 为单个码位（`U+ABCD`）或范围（`U+ABCD-U+DEFG`）。同一字体的多个范围可用逗号分隔。"
+          }
+        }
+      }
+    },
+    "setting.font-family-bold-italic.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The font family to use for bold italic text. Falls back to `font-family` if not set or not found."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗斜体文本使用的字体族。不设置或找不到时回退到 `font-family`。"
+          }
+        }
+      }
+    },
+    "setting.font-family-bold.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The font family to use for bold text. Falls back to `font-family` if not set or not found."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗体文本使用的字体族。不设置或找不到时回退到 `font-family`。"
+          }
+        }
+      }
+    },
+    "setting.font-family-italic.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The font family to use for italic text. Falls back to `font-family` if not set or not found."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斜体文本使用的字体族。不设置或找不到时回退到 `font-family`。"
+          }
+        }
+      }
+    },
+    "setting.font-family.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The font families to use. You can generate the list of valid values using the CLI: `ghostty +list-fonts`.\n\nThis configuration can be repeated multiple times to specify preferred fallback fonts when the requested codepoint is not available in the primary font. This is particularly useful for multiple languages, symbolic fonts, etc.\n\nIf you want to overwrite a previous set value rather than append a fallback, specify the value as `\"\"` (empty string) to reset the list."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用的字体族。可用 CLI 生成有效值列表：`ghostty +list-fonts`。\n\n此配置可重复多次，以指定主字体缺少所需码位时的首选回退字体。对多语言、符号字体等尤其有用。\n\n若要覆盖之前设置的值而非追加回退，将值指定为 `\"\"`（空字符串）以重置列表。"
+          }
+        }
+      }
+    },
+    "setting.font-feature.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply a font feature. To enable multiple font features you can repeat this multiple times or use a comma-separated list.\n\nSyntax: `feat`, `+feat`, `-feat`, `feat on`, `feat off`, `feat=1`, `feat=0`.\n\nTo disable programming ligatures, use `-calt`. To generally disable most ligatures, use `-calt, -liga, -dlig`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用字体特性。要启用多个字体特性，可重复多次或使用逗号分隔的列表。\n\n语法：`feat`、`+feat`、`-feat`、`feat on`、`feat off`、`feat=1`、`feat=0`。\n\n要禁用编程连字，使用 `-calt`。要普遍禁用大多数连字，使用 `-calt, -liga, -dlig`。"
+          }
+        }
+      }
+    },
+    "setting.font-size.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Font size in points. This value can be a non-integer and the nearest integer pixel size will be selected.\n\nDefaults to 13 on macOS and 12 on other platforms."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字号，单位为磅。值可为非整数，将选取最接近的整数像素尺寸。\n\nmacOS 默认 13，其他平台默认 12。"
+          }
+        }
+      }
+    },
+    "setting.font-style-bold-italic.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Named font style for bold italic text. Set to `false` to completely disable the style."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗斜体文本的命名字体样式。设为 `false` 可完全禁用该样式。"
+          }
+        }
+      }
+    },
+    "setting.font-style-bold.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Named font style for bold text. For example for `Iosevka Heavy` use a style of `Heavy`. Set to `false` to completely disable the style."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗体文本的命名字体样式。例如 `Iosevka Heavy` 使用样式 `Heavy`。设为 `false` 可完全禁用该样式。"
+          }
+        }
+      }
+    },
+    "setting.font-style-italic.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Named font style for italic text. Set to `false` to completely disable the style."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斜体文本的命名字体样式。设为 `false` 可完全禁用该样式。"
+          }
+        }
+      }
+    },
+    "setting.font-style.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Named font style for the main font. For example for `Iosevka Heavy` use a style of `Heavy`. Set to `false` to completely disable the style."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主字体的命名字体样式。例如 `Iosevka Heavy` 使用样式 `Heavy`。设为 `false` 可完全禁用该样式。"
+          }
+        }
+      }
+    },
+    "setting.font-synthetic-style.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control whether Ghostty should synthesize a style if the requested style is not available in the specified font-family.\n\nSet to `false` or `true` to disable or enable synthetic styles completely. You can enable or disable specific styles using `bold`, `italic`, and `bold-italic` (to enable) or `no-bold`, `no-italic`, and `no-bold-italic` (to disable). Multiple styles can be combined with commas.\n\nAvailable style keys are: `bold`, `italic`, `bold-italic`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "控制当指定字体族中没有所需样式时，Ghostty 是否合成该样式。\n\n设为 `false` 或 `true` 可完全禁用或启用合成样式。可用 `bold`、`italic`、`bold-italic`（启用）或 `no-bold`、`no-italic`、`no-bold-italic`（禁用）来开关特定样式。多个样式可用逗号组合。\n\n可用的样式键：`bold`、`italic`、`bold-italic`。"
+          }
+        }
+      }
+    },
+    "setting.font-thicken-strength.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strength of thickening when `font-thicken` is enabled. Valid values are integers between 0 and 255. 0 does not correspond to no thickening — it corresponds to the lightest available thickening. Has no effect when `font-thicken` is false. macOS only."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用 `font-thicken` 时的加粗强度。有效值为 0 到 255 的整数。0 并不对应不加粗——它对应最轻的可用加粗。`font-thicken` 为 false 时无效。仅 macOS。"
+          }
+        }
+      }
+    },
+    "setting.font-thicken.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw fonts with a thicker stroke, if supported. Currently only supported on macOS."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以较粗的笔画绘制字体（若支持）。目前仅支持 macOS。"
+          }
+        }
+      }
+    },
+    "setting.font-variation-bold-italic.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variable font variations for bold italic text. See `font-variation`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗斜体文本的可变字体变体。参见 `font-variation`。"
+          }
+        }
+      }
+    },
+    "setting.font-variation-bold.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variable font variations for bold text. See `font-variation`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗体文本的可变字体变体。参见 `font-variation`。"
+          }
+        }
+      }
+    },
+    "setting.font-variation-italic.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variable font variations for italic text. See `font-variation`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斜体文本的可变字体变体。参见 `font-variation`。"
+          }
+        }
+      }
+    },
+    "setting.font-variation.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A repeatable configuration to set one or more font variations values for a variable font. Format: `id=value` where `id` is the axis identifier (always 4 characters, e.g. `wght`). Common axes: `wght` (weight), `slnt` (slant), `ital` (italic), `opsz` (optical size), `wdth` (width)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可重复的配置，为可变字体设置一个或多个字体变体值。格式：`id=value`，其中 `id` 为轴标识符（始终 4 个字符，如 `wght`）。常见轴：`wght`（字重）、`slnt`（倾斜）、`ital`（斜体）、`opsz`（光学尺寸）、`wdth`（宽度）。"
+          }
+        }
+      }
+    },
+    "setting.foreground.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foreground color for the window. Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口的前景色。可指定为十六进制（`#RRGGBB` 或 `RRGGBB`）或 X11 颜色名称。"
+          }
+        }
+      }
+    },
+    "setting.grapheme-width-method.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The method to use for calculating the cell width of a grapheme cluster.\n\n- `unicode` - Use the Unicode standard (default, correct but may cause cursor-desync with legacy programs).\n- `legacy` - Use a legacy method such as wcswidth (maximizes compatibility with legacy programs).\n\nIf a running program explicitly enables terminal mode 2027, then `unicode` width will be forced regardless of this configuration."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "计算字素簇单元格宽度所用的方法。\n\n- `unicode` - 使用 Unicode 标准（默认，正确但可能与旧式程序产生光标不同步）。\n- `legacy` - 使用 wcswidth 等旧式方法（最大化与旧式程序的兼容性）。\n\n若运行中的程序显式启用终端模式 2027，则无论此配置如何都强制使用 `unicode` 宽度。"
+          }
+        }
+      }
+    },
+    "setting.image-storage-limit.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The total amount of bytes that can be used for image data (e.g. the Kitty image protocol) per terminal screen. Maximum value is 4,294,967,295 (4GiB). Default is 320MB. If set to zero, all image protocols are disabled. Separate for primary and alternate screens."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个终端屏幕可用于图像数据（如 Kitty 图像协议）的总字节数。最大值为 4,294,967,295（4GiB）。默认 320MB。设为零则禁用所有图像协议。主屏幕与备用屏幕分别计算。"
+          }
+        }
+      }
+    },
+    "setting.keybind.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key bindings. Format: `trigger=action`. Duplicate triggers overwrite previous values.\n\nTrigger: `+`-separated list of keys and modifiers (e.g. `ctrl+a`, `ctrl+shift+b`).\n\nPhysical keys can be specified using W3C key codes (e.g. `KeyA`, `key_a`).\n\nSpecial trigger prefix values:\n- `all:` - Apply to all terminal surfaces\n- `global:` - Make keybind global (system-wide)\n- `unconsumed:` - Don't consume the input\n- `performable:` - Only consume if action is performable\n\nSpecial values:\n- `keybind=clear` - Clear all keybindings\n\nChained actions (since 1.3.0): Use `chain=action` as subsequent keybind entries.\n\nKey tables (since 1.3.0): Use `<table>/<binding>` syntax."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "键位绑定。格式：`trigger=action`。重复的触发键会覆盖先前的值。\n\n触发键：以 `+` 分隔的按键与修饰键列表（如 `ctrl+a`、`ctrl+shift+b`）。\n\n物理按键可用 W3C 键码指定（如 `KeyA`、`key_a`）。\n\n特殊触发键前缀：\n- `all:` - 应用于所有终端表面\n- `global:` - 使键位绑定全局生效（系统范围）\n- `unconsumed:` - 不消费输入\n- `performable:` - 仅在动作可执行时消费\n\n特殊值：\n- `keybind=clear` - 清除所有键位绑定\n\n链式动作（自 1.3.0）：后续键位绑定条目使用 `chain=action`。\n\n键表（自 1.3.0）：使用 `<table>/<binding>` 语法。"
+          }
+        }
+      }
+    },
+    "setting.link-url.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable URL matching. URLs are matched on hover with control (Linux) or command (macOS) pressed and open using the default system application. The URL matcher is always lowest priority of any configured links."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用 URL 匹配。按住 control（Linux）或 command（macOS）悬停时匹配 URL，并用系统默认应用打开。URL 匹配器的优先级始终低于任何已配置的链接。"
+          }
+        }
+      }
+    },
+    "setting.minimum-contrast.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The minimum contrast ratio between the foreground and background colors. A value between 1 and 21. A value of 1 allows no contrast (e.g. black on black). Based on the WCAG 2.0 specification. Does not apply to Emoji or images."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前景色与背景色之间的最小对比度。取值 1 到 21。值为 1 时允许无对比（如黑底黑字）。基于 WCAG 2.0 规范。不适用于 Emoji 或图像。"
+          }
+        }
+      }
+    },
+    "setting.mouse-scroll-multiplier.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multiplier for scrolling distance with the mouse wheel. Can be prefixed with `precision:` or `discrete:` to set the multiplier only for specific device types, comma-separated. If no prefix is used, the multiplier applies to all devices.\n\nDefault is 3 for discrete devices and 1 for precision devices. Value will be clamped to [0.01, 10000]."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标滚轮滚动距离的倍率。可加 `precision:` 或 `discrete:` 前缀，仅对特定设备类型设置倍率，逗号分隔。不加前缀时倍率适用于所有设备。\n\n离散设备默认 3，精确设备默认 1。值会被限制在 [0.01, 10000]。"
+          }
+        }
+      }
+    },
+    "setting.mouse-shift-capture.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Determines whether running programs can detect the shift key pressed with a mouse click. Typically, shift extends mouse selection.\n\n- `false` - Shift not sent with mouse protocol, will extend selection. Program can override with XTSHIFTESCAPE.\n- `true` - Shift sent with mouse protocol. Program can override with XTSHIFTESCAPE.\n- `never` - Same as false but program cannot override with XTSHIFTESCAPE.\n- `always` - Same as true but program cannot override with XTSHIFTESCAPE."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "决定运行中的程序能否检测到鼠标点击时按下的 shift 键。通常 shift 用于扩展鼠标选择。\n\n- `false` - shift 不随鼠标协议发送，用于扩展选择。程序可用 XTSHIFTESCAPE 覆盖。\n- `true` - shift 随鼠标协议发送。程序可用 XTSHIFTESCAPE 覆盖。\n- `never` - 同 false，但程序不能用 XTSHIFTESCAPE 覆盖。\n- `always` - 同 true，但程序不能用 XTSHIFTESCAPE 覆盖。"
+          }
+        }
+      }
+    },
+    "setting.palette.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color palette for the 256 color form. Syntax: `N=COLOR` where N is 0-255 and COLOR is an RGB color code (`#AABBCC`) or named X11 color. The palette index can be in decimal, binary (0b), octal (0o), or hexadecimal (0x)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "256 色模式的调色板。语法：`N=COLOR`，其中 N 为 0-255，COLOR 为 RGB 颜色码（`#AABBCC`）或 X11 颜色名称。调色板索引可用十进制、二进制（0b）、八进制（0o）或十六进制（0x）。"
+          }
+        }
+      }
+    },
+    "setting.scrollback-limit.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The size of the scrollback buffer in bytes. This also includes the active screen. When the limit is reached, the oldest lines are removed. Scrollback exists completely in memory. Allocated lazily. Per terminal surface, not for the entire application."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回滚缓冲区的字节大小。也包含活动屏幕。达到上限时移除最旧的行。回滚完全存在于内存中。按需分配。按终端表面计算，而非整个应用。"
+          }
+        }
+      }
+    },
+    "setting.selection-background.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background color for selection. If not set, the selection color is the inverted window background/foreground. Specified as hex or named X11 color. Since 1.2.0, can be set to `cell-foreground` or `cell-background`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选区的背景色。不设置时，选区颜色为窗口背景/前景的反色。可指定为十六进制或 X11 颜色名称。自 1.2.0 起，可设为 `cell-foreground` 或 `cell-background`。"
+          }
+        }
+      }
+    },
+    "setting.selection-clear-on-copy.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whether to clear selected text after copying. When true, the selection will be automatically cleared after any `copy_to_clipboard` keyboard binding. Does not apply to `copy-on-select` copies."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制后是否清除选中文本。为 true 时，任何 `copy_to_clipboard` 键位绑定后选区会自动清除。不适用于 `copy-on-select` 的复制。"
+          }
+        }
+      }
+    },
+    "setting.selection-clear-on-typing.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whether to clear selected text when typing. If false, the selected text will not be cleared when typing. Selection can still be manually cleared by clicking once or pressing `escape`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入时是否清除选中文本。为 false 时，输入不会清除选中文本。仍可通过单击或按 `escape` 手动清除选区。"
+          }
+        }
+      }
+    },
+    "setting.selection-foreground.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foreground color for selection. If not set, the selection color is the inverted window background/foreground. Specified as hex or named X11 color. Since 1.2.0, can be set to `cell-foreground` or `cell-background`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选区的前景色。不设置时，选区颜色为窗口背景/前景的反色。可指定为十六进制或 X11 颜色名称。自 1.2.0 起，可设为 `cell-foreground` 或 `cell-background`。"
+          }
+        }
+      }
+    },
+    "setting.theme.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A theme to use. Can be a built-in theme name, custom theme name, or absolute path to a custom theme file.\n\nTo specify different themes for light/dark mode: `light:theme-name,dark:theme-name`.\n\nTo see available themes, run `ghostty +list-themes`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用的主题。可为内置主题名、自定义主题名或自定义主题文件的绝对路径。\n\n为浅色/深色模式指定不同主题：`light:theme-name,dark:theme-name`。\n\n查看可用主题请运行 `ghostty +list-themes`。"
+          }
+        }
+      }
+    },
+    "setting.title.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The title Ghostty will use for the window. Forces the title at all times; Ghostty will ignore set title escape sequences from programs. For a blank title, set to one or more spaces (quoted)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghostty 用于窗口的标题。始终强制该标题；Ghostty 会忽略程序设置的标题转义序列。要空白标题，设为一个或多个空格（加引号）。"
+          }
+        }
+      }
+    },
+    "setting.vt-kam-allowed.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If true, allows the 'KAM' mode (ANSI mode 2) to be used within the terminal. KAM disables keyboard input at the request of the application. Not common and not recommended."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "若为 true，允许在终端内使用 KAM 模式（ANSI mode 2）。KAM 应应用请求禁用键盘输入。不常见，也不推荐。"
+          }
+        }
+      }
+    },
+    "setting.window-padding-balance.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If true, extra padding from viewport not divisible by cell size is automatically balanced between all four edges. The other `window-padding` options are applied first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "若为 true，视口中不能被单元格尺寸整除的多余内边距会自动在四边之间平衡。其他 `window-padding` 选项先应用。"
+          }
+        }
+      }
+    },
+    "setting.window-padding-color.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The color of the padding area of the window.\n\n- `background` - The background color specified in `background`\n- `extend` - Extend the background color of the nearest grid cell (with heuristics)\n- `extend-always` - Same as `extend` but always extends without applying heuristics"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口内边距区域的颜色。\n\n- `background` - `background` 中指定的背景色\n- `extend` - 延伸最近网格单元的背景色（带启发式判断）\n- `extend-always` - 同 `extend`，但始终延伸，不做启发式判断"
+          }
+        }
+      }
+    },
+    "setting.window-padding-x.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horizontal window padding between terminal cells and left/right window borders. Value is in points (scaled for DPI). Can specify two comma-separated values for different left/right padding: `window-padding-x = 2,4`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端单元格与窗口左右边框之间的水平内边距。值以磅为单位（按 DPI 缩放）。可用逗号分隔的两个值指定不同的左/右内边距：`window-padding-x = 2,4`。"
+          }
+        }
+      }
+    },
+    "setting.window-padding-y.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertical window padding between terminal cells and top/bottom window borders. Value is in points (scaled for DPI). Can specify two comma-separated values for different top/bottom padding: `window-padding-y = 2,4`."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端单元格与窗口上下边框之间的垂直内边距。值以磅为单位（按 DPI 缩放）。可用逗号分隔的两个值指定不同的上/下内边距：`window-padding-y = 2,4`。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
