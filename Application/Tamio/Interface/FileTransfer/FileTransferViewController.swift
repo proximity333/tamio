@@ -42,6 +42,7 @@ final class FileTransferViewController: NSViewController, TamioPageController {
 
     private var isActivePage = false
     private var followedSerial: Int?
+    private var didBalanceSplit = false
     private var cancellables = Set<AnyCancellable>()
 
     init(context: FileTransferContext) {
@@ -86,8 +87,15 @@ final class FileTransferViewController: NSViewController, TamioPageController {
 
         addChild(leftPane)
         addChild(rightPane)
-        splitView.addArrangedSubview(leftPane.view)
-        splitView.addArrangedSubview(rightPane.view)
+        // Plain subviews, not arranged ones: an arranged subview is sized by
+        // its content's constraints, so the divider set below would not hold
+        // and one pane could be pushed to its content's width.
+        splitView.addSubview(leftPane.view)
+        splitView.addSubview(rightPane.view)
+        for pane in [leftPane.view, rightPane.view] {
+            pane.translatesAutoresizingMaskIntoConstraints = true
+            pane.autoresizingMask = []
+        }
 
         transferBar.translatesAutoresizingMaskIntoConstraints = false
 
@@ -131,11 +139,17 @@ final class FileTransferViewController: NSViewController, TamioPageController {
         updateBackground()
     }
 
-    override func viewDidAppear() {
-        super.viewDidAppear()
-        let half = floor(splitView.bounds.width / 2)
-        if half > 100 {
-            splitView.setPosition(half, ofDividerAt: 0)
+    /// Puts the divider in the middle once the split view has its real width.
+    /// A page entered from the tool switcher is laid out after it appears, and
+    /// the split view lays its panes out at their content's widths after this
+    /// pass, so the divider is moved once that pass is done.
+    override func viewDidLayout() {
+        super.viewDidLayout()
+        guard !didBalanceSplit, splitView.bounds.width > 200 else { return }
+        didBalanceSplit = true
+        DispatchQueue.main.async { [weak self] in
+            guard let self, splitView.bounds.width > 200 else { return }
+            splitView.setPosition(floor(splitView.bounds.width / 2), ofDividerAt: 0)
         }
     }
 

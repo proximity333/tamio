@@ -13,6 +13,9 @@ the user. To release, rename that heading to the version and date
 
 ## [Unreleased]
 
+### Fixed
+- **The Files page opens with both panes the same width.** Entering Files from a server's tool switcher left the remote pane squeezed to the width of its columns, with almost all of the window given to the local one; the divider now starts in the middle, and the panes keep their share as the window grows.
+
 ## [0.3.4] - 2026-12-10
 
 ### Added
