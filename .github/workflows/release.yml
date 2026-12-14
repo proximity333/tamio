@@ -49,10 +49,7 @@ concurrency:
 
 jobs:
   release:
-    # GitHub's hosted macOS pool was out of capacity for hours on 2026-12-14,
-    # and jobs queued for it were dropped after fifteen minutes; a runner of the
-    # repository's own with the same label builds the release meanwhile.
-    runs-on: [self-hosted, macos-26]
+    runs-on: macos-26
     timeout-minutes: 120
     env:
       IS_TAG: ${{ startsWith(github.ref, 'refs/tags/v') }}
