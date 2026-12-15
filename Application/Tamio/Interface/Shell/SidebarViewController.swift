@@ -133,7 +133,6 @@ final class SidebarViewController: NSViewController {
         contentStack.translatesAutoresizingMaskIntoConstraints = false
 
         let homeRow = makePlaceRow(.home, title: String(localized: "Home"), icon: "house")
-        let assistantRow = makePlaceRow(.assistant, title: String(localized: "Assistant"), icon: "sparkles")
         let manageHeader = SidebarSectionHeaderView(String(localized: "Manage"))
         let serversRow = makePlaceRow(.servers, title: String(localized: "Servers"), icon: "server.rack", badgeRef: serversBadge)
         let identitiesRow = makePlaceRow(.identities, title: String(localized: "Identities"), icon: "key", badgeRef: identitiesBadge)
@@ -144,7 +143,7 @@ final class SidebarViewController: NSViewController {
         sessionsStack.alignment = .leading
         sessionsStack.spacing = 0
 
-        for item: NSView in [homeRow, assistantRow, manageHeader, serversRow, identitiesRow, snippetsRow, portForwardRow, sessionsHeader, sessionsStack] {
+        for item: NSView in [homeRow, manageHeader, serversRow, identitiesRow, snippetsRow, portForwardRow, sessionsHeader, sessionsStack] {
             contentStack.addArrangedSubview(item)
             item.widthAnchor.constraint(equalTo: contentStack.widthAnchor).isActive = true
         }

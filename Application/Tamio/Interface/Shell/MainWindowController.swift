@@ -573,7 +573,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
 
     private func resolveController(for route: Route) -> NSViewController? {
         switch route {
-        case .home, .assistant, .servers, .identities, .snippets, .portForward:
+        case .home, .servers, .identities, .snippets, .portForward:
             if let existing = placeControllers[route] {
                 return existing
             }

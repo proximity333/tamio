@@ -65,6 +65,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         #endif
         // Before the store: it reads the master key as it loads.
         Mac.installLegacyKeyStore()
+        // The assistant this build replaced left conversations and API keys
+        // behind; they are deleted once.
+        AssistantRemoval.runOnce()
         _ = TamioStore.shared
         // iCloud sync is hidden while WebDAV is the offered backend; its
         // CloudSync code stays in TamioModule.
@@ -302,9 +305,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         })
         viewMenu.addItem(RXMenuItem(title: String(localized: "Port Forward"), keyEquivalent: "5", modifiers: .command) {
             MainWindow.show(); AppRouter.shared.route = .portForward
-        })
-        viewMenu.addItem(RXMenuItem(title: String(localized: "Assistant"), keyEquivalent: "6", modifiers: .command) {
-            MainWindow.show(); AppRouter.shared.route = .assistant
         })
         viewMenu.addItem(.separator())
         let fullScreen = viewMenu.addItem(withTitle: String(localized: "Toggle Full Screen"), action: #selector(NSWindow.toggleFullScreen(_:)), keyEquivalent: "f")

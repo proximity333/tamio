@@ -3,13 +3,11 @@
 //  Tamio (macOS)
 //
 //  100% pure AppKit factory resolving every Route and sheet to its native
-//  NSViewController. The one exception is the Assistant: its page is still
-//  SwiftUI, hosted in an NSHostingController until it is rebuilt in AppKit.
+//  NSViewController.
 //
 
 import AppKit
 import MachineStatusView
-import SwiftUI
 import TamioModule
 
 @MainActor
@@ -18,8 +16,6 @@ enum PageFactory {
         switch route {
         case .home:
             HomeViewController()
-        case .assistant:
-            NSHostingController(rootView: MacAssistantView().environmentObject(TamioStore.shared))
         case .servers:
             ServersViewController()
         case .identities:

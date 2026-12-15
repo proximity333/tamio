@@ -176,7 +176,7 @@ public final class AgentServer {
 
     // MARK: - Tools
 
-    /// Tool schemas exposed by the MCP server, shared with in-app AI assistants.
+    /// Tool schemas exposed by the MCP server.
     public static var toolDefinitions: [JSONValue] {
         AgentTools.definitions
     }
