@@ -13,6 +13,8 @@ the user. To release, rename that heading to the version and date
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-15
+
 ### Removed
 - **The in-app AI assistant is gone.** The Assistant page, its conversations, model providers and ops skills were removed; what it had stored — chats, attachments and the API keys in the Keychain — is deleted on the first launch after the update. Agents work on your servers through the MCP server, whose approvals and activity stay in Settings › MCP.
 
