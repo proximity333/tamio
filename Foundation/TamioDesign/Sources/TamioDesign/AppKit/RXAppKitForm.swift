@@ -188,9 +188,11 @@
             for (index, row) in rows.enumerated() {
                 row.translatesAutoresizingMaskIntoConstraints = false
                 rowsStack.addArrangedSubview(row)
+                row.widthAnchor.constraint(equalTo: rowsStack.widthAnchor).isActive = true
                 if index < rows.count - 1 {
                     let line = RXHairlineView()
                     rowsStack.addArrangedSubview(line)
+                    line.widthAnchor.constraint(equalTo: rowsStack.widthAnchor).isActive = true
                 }
             }
 

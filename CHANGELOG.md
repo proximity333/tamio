@@ -13,6 +13,9 @@ the user. To release, rename that heading to the version and date
 
 ## [Unreleased]
 
+### Fixed
+- **MCP activity fills the Settings pane.** The activity list and every entry now span the full width of the card, instead of collapsing into a narrow column on the right; summaries, commands and metadata stay readable with only the timestamp at the right edge.
+
 ## [0.3.7] - 2026-12-31
 
 ### Fixed

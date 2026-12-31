@@ -458,7 +458,7 @@ private final class AgentActivitySectionView: RXFlippedView {
         super.init(frame: frame)
 
         rootStack.orientation = .vertical
-        rootStack.alignment = .width
+        rootStack.alignment = .leading
         rootStack.spacing = 0
         rootStack.detachesHiddenViews = true
         rootStack.translatesAutoresizingMaskIntoConstraints = false
@@ -466,7 +466,7 @@ private final class AgentActivitySectionView: RXFlippedView {
         rootStack.rxPinEdges(to: self)
 
         entriesStack.orientation = .vertical
-        entriesStack.alignment = .width
+        entriesStack.alignment = .leading
         entriesStack.spacing = 0
         entriesStack.translatesAutoresizingMaskIntoConstraints = false
 
@@ -499,12 +499,10 @@ private final class AgentActivitySectionView: RXFlippedView {
         footerWrap.addSubview(footer)
         footer.rxPinEdges(to: footerWrap, insets: NSEdgeInsets(top: RX.Space.s2, left: 0, bottom: RX.Space.s2, right: 0))
 
-        rootStack.addArrangedSubview(filterRow)
-        rootStack.addArrangedSubview(filterDivider)
-        rootStack.addArrangedSubview(entriesStack)
-        rootStack.addArrangedSubview(emptyRow)
-        rootStack.addArrangedSubview(footerWrap)
-        entriesStack.widthAnchor.constraint(equalTo: rootStack.widthAnchor).isActive = true
+        for view in [filterRow, filterDivider, entriesStack, emptyRow, footerWrap] as [NSView] {
+            rootStack.addArrangedSubview(view)
+            view.widthAnchor.constraint(equalTo: rootStack.widthAnchor).isActive = true
+        }
         filterRow.isHidden = true
         filterDivider.isHidden = true
         entriesStack.isHidden = true
