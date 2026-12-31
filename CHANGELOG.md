@@ -13,6 +13,8 @@ the user. To release, rename that heading to the version and date
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-31
+
 ### Fixed
 - **MCP activity no longer bogs down Tamio as the log grows.** Activity writes happen off the main thread and coalesce while agents are busy, synced entries merge in one pass, and the Settings › MCP activity list updates in place with long commands and task steps collapsed until clicked.
 
