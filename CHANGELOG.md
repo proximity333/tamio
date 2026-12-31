@@ -17,6 +17,7 @@ the user. To release, rename that heading to the version and date
 
 ### Fixed
 - **MCP activity no longer bogs down Tamio as the log grows.** Activity writes happen off the main thread and coalesce while agents are busy, synced entries merge in one pass, and the Settings › MCP activity list updates in place with long commands and task steps collapsed until clicked.
+- **MCP activity rows line up across the page.** Each entry now fills the available width, with its command or detail and metadata left-aligned under the summary and only the time at the right edge.
 
 ## [0.3.6] - 2026-12-15
 

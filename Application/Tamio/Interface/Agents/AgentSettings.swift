@@ -218,26 +218,35 @@ final class AgentActivityRowView: RXFlippedView {
         super.init(frame: frame)
 
         contentStack.orientation = .vertical
-        contentStack.alignment = .width
+        contentStack.alignment = .leading
         contentStack.spacing = 3
         contentStack.detachesHiddenViews = true
         contentStack.translatesAutoresizingMaskIntoConstraints = false
 
+        summaryLabel.translatesAutoresizingMaskIntoConstraints = false
+        timeLabel.translatesAutoresizingMaskIntoConstraints = false
+        metaLabel.translatesAutoresizingMaskIntoConstraints = false
+        detailLabel.translatesAutoresizingMaskIntoConstraints = false
         timeLabel.setContentHuggingPriority(.required, for: .horizontal)
         timeLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
-        let top = NSStackView(views: [summaryLabel, NSView(), timeLabel])
+        let spacer = NSView()
+        spacer.translatesAutoresizingMaskIntoConstraints = false
+        spacer.setContentHuggingPriority(.init(1), for: .horizontal)
+        let top = NSStackView(views: [summaryLabel, spacer, timeLabel])
         top.orientation = .horizontal
         top.alignment = .centerY
         top.spacing = RX.Space.s2
+        top.translatesAutoresizingMaskIntoConstraints = false
 
         detailLabel.isSelectable = true
         detailLabel.isHidden = true
 
         expandedStack.orientation = .vertical
-        expandedStack.alignment = .width
+        expandedStack.alignment = .leading
         expandedStack.spacing = 4
         expandedStack.detachesHiddenViews = true
         expandedStack.isHidden = true
+        expandedStack.translatesAutoresizingMaskIntoConstraints = false
 
         toggleButton.isBordered = false
         toggleButton.setButtonType(.momentaryPushIn)
@@ -257,11 +266,10 @@ final class AgentActivityRowView: RXFlippedView {
         ])
         toggleWrap.isHidden = true
 
-        contentStack.addArrangedSubview(top)
-        contentStack.addArrangedSubview(metaLabel)
-        contentStack.addArrangedSubview(detailLabel)
-        contentStack.addArrangedSubview(toggleWrap)
-        contentStack.addArrangedSubview(expandedStack)
+        for view in [top, metaLabel, detailLabel, toggleWrap, expandedStack] as [NSView] {
+            contentStack.addArrangedSubview(view)
+            view.widthAnchor.constraint(equalTo: contentStack.widthAnchor).isActive = true
+        }
 
         addSubview(contentStack)
         addSubview(hairline)
@@ -315,6 +323,12 @@ final class AgentActivityRowView: RXFlippedView {
         onToggleExpand?(entryID)
     }
 
+    private func appendExpanded(_ view: NSView) {
+        view.translatesAutoresizingMaskIntoConstraints = false
+        expandedStack.addArrangedSubview(view)
+        view.widthAnchor.constraint(equalTo: expandedStack.widthAnchor).isActive = true
+    }
+
     private func updateContent() {
         guard let entry else { return }
         let steps = entry.steps ?? []
@@ -363,7 +377,7 @@ final class AgentActivityRowView: RXFlippedView {
                     color: failed ? .rxWarning : .rxInkSecondary,
                     wraps: true
                 )
-                expandedStack.addArrangedSubview(header)
+                appendExpanded(header)
                 let line = NSTextField.rxLabel(
                     AgentActivity.line(step),
                     font: .monospacedSystemFont(ofSize: 11, weight: .regular),
@@ -371,7 +385,7 @@ final class AgentActivityRowView: RXFlippedView {
                     wraps: true
                 )
                 line.isSelectable = true
-                expandedStack.addArrangedSubview(line)
+                appendExpanded(line)
             }
         } else if hasResults {
             for result in entry.results {
@@ -383,7 +397,7 @@ final class AgentActivityRowView: RXFlippedView {
                     color: result.exitCode == 0 ? .rxInkSecondary : .rxDanger,
                     wraps: true
                 )
-                expandedStack.addArrangedSubview(header)
+                appendExpanded(header)
                 if !result.tail.isEmpty {
                     let tail = result.tail.split(separator: "\n").suffix(6).joined(separator: "\n")
                     if !tail.isEmpty {
@@ -394,7 +408,7 @@ final class AgentActivityRowView: RXFlippedView {
                             wraps: true
                         )
                         tailLabel.isSelectable = true
-                        expandedStack.addArrangedSubview(tailLabel)
+                        appendExpanded(tailLabel)
                     }
                 }
             }
@@ -424,6 +438,7 @@ private final class AgentActivitySectionView: RXFlippedView {
     private var refreshScheduled = false
     private var serverOptions: [ServerOption] = []
     private var rowViews: [UUID: AgentActivityRowView] = [:]
+    private var rowWidthConstraints: [UUID: NSLayoutConstraint] = [:]
     private var displayedIDs: [UUID] = []
     private var expandedIDs: Set<UUID> = []
 
@@ -453,6 +468,7 @@ private final class AgentActivitySectionView: RXFlippedView {
         entriesStack.orientation = .vertical
         entriesStack.alignment = .width
         entriesStack.spacing = 0
+        entriesStack.translatesAutoresizingMaskIntoConstraints = false
 
         let box = AgentPopUpBox { [weak self] val in
             guard let self else { return }
@@ -488,6 +504,7 @@ private final class AgentActivitySectionView: RXFlippedView {
         rootStack.addArrangedSubview(entriesStack)
         rootStack.addArrangedSubview(emptyRow)
         rootStack.addArrangedSubview(footerWrap)
+        entriesStack.widthAnchor.constraint(equalTo: rootStack.widthAnchor).isActive = true
         filterRow.isHidden = true
         filterDivider.isHidden = true
         entriesStack.isHidden = true
@@ -598,7 +615,23 @@ private final class AgentActivitySectionView: RXFlippedView {
         }
     }
 
+    private func constrainRow(_ row: AgentActivityRowView, id: UUID) {
+        guard rowWidthConstraints[id] == nil else { return }
+        row.translatesAutoresizingMaskIntoConstraints = false
+        let constraint = row.widthAnchor.constraint(equalTo: entriesStack.widthAnchor)
+        constraint.isActive = true
+        rowWidthConstraints[id] = constraint
+    }
+
+    private func releaseRowConstraint(_ id: UUID) {
+        rowWidthConstraints.removeValue(forKey: id)?.isActive = false
+    }
+
     private func clearRows() {
+        for constraint in rowWidthConstraints.values {
+            constraint.isActive = false
+        }
+        rowWidthConstraints.removeAll()
         for sub in entriesStack.arrangedSubviews {
             entriesStack.removeArrangedSubview(sub)
             sub.removeFromSuperview()
@@ -616,6 +649,7 @@ private final class AgentActivitySectionView: RXFlippedView {
 
         let removedIDs = rowViews.keys.filter { !shownIDs.contains($0) }
         for id in removedIDs {
+            releaseRowConstraint(id)
             guard let row = rowViews.removeValue(forKey: id) else { continue }
             entriesStack.removeArrangedSubview(row)
             row.removeFromSuperview()
@@ -650,8 +684,13 @@ private final class AgentActivitySectionView: RXFlippedView {
             for (index, id) in newIDs[..<frontCount].enumerated() {
                 guard let row = rowViews[id] else { continue }
                 entriesStack.insertArrangedSubview(row, at: index)
+                constrainRow(row, id: id)
             }
         } else {
+            for constraint in rowWidthConstraints.values {
+                constraint.isActive = false
+            }
+            rowWidthConstraints.removeAll()
             for sub in entriesStack.arrangedSubviews {
                 entriesStack.removeArrangedSubview(sub)
                 sub.removeFromSuperview()
@@ -659,6 +698,7 @@ private final class AgentActivitySectionView: RXFlippedView {
             for id in newIDs {
                 if let row = rowViews[id] {
                     entriesStack.addArrangedSubview(row)
+                    constrainRow(row, id: id)
                 }
             }
         }
