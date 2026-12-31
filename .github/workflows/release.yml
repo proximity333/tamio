@@ -49,9 +49,7 @@ concurrency:
 
 jobs:
   release:
-    # The hosted macOS pool is out of capacity; this repository's own runner
-    # builds the release meanwhile.
-    runs-on: [self-hosted, macos-26]
+    runs-on: macos-26
     timeout-minutes: 120
     env:
       IS_TAG: ${{ startsWith(github.ref, 'refs/tags/v') }}
