@@ -157,6 +157,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     func applicationWillTerminate(_: Notification) {
         AgentSocket.shared.stop()
+        AgentServer.shared.log.flush()
     }
 
     /// ⌘W's action, for the menu item that carries it.

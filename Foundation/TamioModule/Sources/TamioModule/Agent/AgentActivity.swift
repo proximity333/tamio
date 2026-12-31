@@ -85,10 +85,10 @@ public final class AgentActivityLog: ObservableObject {
     /// Called with each new entry; iCloud sync sends it on.
     public var onRecord: ((AgentActivity) -> Void)?
 
-    private let file: URL?
+    private let writer: ActivityFileWriter?
 
     public init(file: URL? = AgentActivityLog.defaultFile) {
-        self.file = file
+        writer = file.map { ActivityFileWriter(file: $0) }
         if let file, let data = try? Data(contentsOf: file),
            let read = try? JSONDecoder.activity.decode([AgentActivity].self, from: data)
         {
@@ -133,7 +133,9 @@ public final class AgentActivityLog: ObservableObject {
             var grouped = entries[index]
             grouped.steps = Array(((grouped.steps ?? []) + [entry.asStep]).suffix(Self.stepLimit))
             Self.fill(&grouped, adding: entry)
-            entries[index] = grouped
+            var updated = entries
+            updated[index] = grouped
+            entries = updated
             save()
             onRecord?(grouped)
             return
@@ -167,21 +169,56 @@ public final class AgentActivityLog: ObservableObject {
     /// An entry from another device, or a newer copy of one; not sent on
     /// again.
     public func merge(_ entry: AgentActivity) {
-        if let index = entries.firstIndex(where: { $0.id == entry.id }) {
-            guard entry.lastChange > entries[index].lastChange else { return }
-            entries[index] = entry
-            save()
-            return
+        merge([entry])
+    }
+
+    /// Merges a synced batch with a single publish and a single save: another
+    /// device can bring dozens of entries at once.
+    public func merge(_ incoming: [AgentActivity]) {
+        guard !incoming.isEmpty else { return }
+        var updated = entries
+        var indexByID: [UUID: Int] = [:]
+        indexByID.reserveCapacity(updated.count)
+        for (index, entry) in updated.enumerated() {
+            indexByID[entry.id] = index
         }
-        insert(entry)
+        var inserted = false
+        var changed = false
+        for entry in incoming {
+            if let index = indexByID[entry.id] {
+                guard entry.lastChange > updated[index].lastChange else { continue }
+                updated[index] = entry
+                changed = true
+            } else {
+                indexByID[entry.id] = updated.count
+                updated.append(entry)
+                inserted = true
+                changed = true
+            }
+        }
+        guard changed else { return }
+        if inserted {
+            updated.sort { $0.date < $1.date }
+        }
+        if updated.count > Self.limit {
+            updated.removeFirst(updated.count - Self.limit)
+        }
+        entries = updated
+        save()
     }
 
     private func insert(_ entry: AgentActivity) {
-        entries.append(entry)
-        entries.sort { $0.date < $1.date }
-        if entries.count > Self.limit {
-            entries.removeFirst(entries.count - Self.limit)
+        var updated = entries
+        if let last = updated.last, last.date <= entry.date {
+            updated.append(entry)
+        } else {
+            let index = updated.firstIndex { $0.date > entry.date } ?? updated.count
+            updated.insert(entry, at: index)
         }
+        if updated.count > Self.limit {
+            updated.removeFirst(updated.count - Self.limit)
+        }
+        entries = updated
         save()
     }
 
@@ -203,9 +240,87 @@ public final class AgentActivityLog: ObservableObject {
         save()
     }
 
+    /// Writes any pending changes now, for app termination.
+    public func flush() {
+        writer?.flush(entries)
+    }
+
     private func save() {
-        guard let file, let data = try? JSONEncoder.activity.encode(entries) else { return }
-        try? data.write(to: file, options: .atomic)
+        writer?.submit(entries)
+    }
+}
+
+/// Encodes and writes the log off the main thread, coalescing writes while an
+/// agent is busy so a large log never blocks the UI thread.
+private final class ActivityFileWriter: @unchecked Sendable {
+    private let file: URL
+    private let queue = DispatchQueue(label: "sb.moe.tamio.agent-activity.writer", qos: .utility)
+    private let lock = NSLock()
+    private var pending: [AgentActivity]?
+    private var scheduled = false
+    private var writing = false
+
+    /// Wait a moment before writing so a burst of steps becomes one save.
+    private static let delay: TimeInterval = 0.5
+
+    init(file: URL) {
+        self.file = file
+    }
+
+    func submit(_ entries: [AgentActivity]) {
+        lock.lock()
+        pending = entries
+        let shouldSchedule = !scheduled && !writing
+        if shouldSchedule {
+            scheduled = true
+        }
+        lock.unlock()
+        if shouldSchedule {
+            queue.asyncAfter(deadline: .now() + Self.delay) { [weak self] in
+                self?.drain()
+            }
+        }
+    }
+
+    private func drain() {
+        lock.lock()
+        scheduled = false
+        guard let snapshot = pending else {
+            lock.unlock()
+            return
+        }
+        pending = nil
+        writing = true
+        lock.unlock()
+
+        let data = try? JSONEncoder.activity.encode(snapshot)
+        if let data {
+            try? data.write(to: file, options: .atomic)
+        }
+
+        lock.lock()
+        writing = false
+        let again = pending != nil
+        if again {
+            scheduled = true
+        }
+        lock.unlock()
+        if again {
+            queue.asyncAfter(deadline: .now() + Self.delay) { [weak self] in
+                self?.drain()
+            }
+        }
+    }
+
+    /// Writes `entries` after any write already under way; used as the app quits.
+    func flush(_ entries: [AgentActivity]) {
+        lock.lock()
+        pending = nil
+        lock.unlock()
+        queue.sync {
+            guard let data = try? JSONEncoder.activity.encode(entries) else { return }
+            try? data.write(to: file, options: .atomic)
+        }
     }
 }
 

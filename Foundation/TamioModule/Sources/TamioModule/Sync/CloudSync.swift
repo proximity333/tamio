@@ -573,9 +573,7 @@ public final class CloudSync: ObservableObject {
             }
             // Another device's activity is added, not recorded: it is not
             // sent on as this device's own.
-            for entry in done.activity {
-                AgentServer.shared.log.merge(entry)
-            }
+            AgentServer.shared.log.merge(done.activity)
             state = done.state
             if let upload = done.upload {
                 do {
